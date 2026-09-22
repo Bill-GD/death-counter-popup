@@ -1,1 +1,3 @@
-- Fix not saving/updating most precise variant.
+- Add data viewer popups: all data & level data
+  - Add relevant components for popup composition
+- `FileUtils`: new method to get all directories
