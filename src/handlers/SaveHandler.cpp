@@ -121,6 +121,7 @@ LevelInfo SaveHandler::getLevelInfo() {
   return LevelInfo{
     .id = currentLevelID,
     .name = currentLevelName,
+    .type = LevelUtils::levelTypeToString(currentLevelType),
   };
 }
 
