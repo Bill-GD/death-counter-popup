@@ -55,7 +55,7 @@ bool CustomButtonSettingNode::init(const std::shared_ptr<CustomButtonSetting>& s
     return false;
   }
 
-  const auto& settingKey = this->getSetting()->getKey();
+  const auto& settingKey = getSetting()->getKey();
   m_buttonSprite = ButtonSprite::create(
     buttonTextMap.at(settingKey).c_str(),
     "goldFont.fnt",
@@ -80,7 +80,7 @@ bool CustomButtonSettingNode::init(const std::shared_ptr<CustomButtonSetting>& s
 void CustomButtonSettingNode::updateState(CCNode* invoker) {
   SettingNodeV3::updateState(invoker);
 
-  const auto shouldEnable = this->getSetting()->shouldEnable();
+  const auto shouldEnable = getSetting()->shouldEnable();
   m_button->setEnabled(shouldEnable);
   m_buttonSprite->setCascadeColorEnabled(true);
   m_buttonSprite->setCascadeOpacityEnabled(true);
@@ -89,7 +89,7 @@ void CustomButtonSettingNode::updateState(CCNode* invoker) {
 }
 
 void CustomButtonSettingNode::onButton(CCObject*) {
-  const auto& settingKey = this->getSetting()->getKey();
+  const auto& settingKey = getSetting()->getKey();
   actionMap.at(settingKey)();
 }
 
