@@ -28,6 +28,8 @@ public:
   static DeathCounter deaths;
 
   static bool isLevelSet();
+  static bool hasLinkedLevel(const std::string& levelID);
+  static std::string getLinkedLevel(const std::string& levelID);
   static void setLevel(GJGameLevel* level);
   static void incrementRun(const std::string& runKey);
   static void loadSaveData();

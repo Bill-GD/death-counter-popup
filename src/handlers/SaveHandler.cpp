@@ -21,6 +21,16 @@ bool SaveHandler::isLevelSet() {
   return !currentLevelID.empty();
 }
 
+bool SaveHandler::hasLinkedLevel(const std::string& levelID) {
+  return getLinkInfoPath(levelID).exists();
+}
+
+std::string SaveHandler::getLinkedLevel(const std::string& levelID) {
+  const auto [success, value] = FileUtils::tryReadString(getLinkInfoPath(levelID));
+  if (!success) return "";
+  return value;
+}
+
 void SaveHandler::setLevel(GJGameLevel* level) {
   shouldLoad = !level->isPlatformer();
   currentLevelID = LevelUtils::getLevelID(level);
