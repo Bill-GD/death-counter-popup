@@ -19,6 +19,16 @@ bool SaveHandler::isLevelSet() {
   return !currentLevelID.empty();
 }
 
+bool SaveHandler::hasLinkedLevel(const std::string& levelID) {
+  return getLinkInfoPath(levelID).exists();
+}
+
+std::string SaveHandler::getLinkedLevel(const std::string& levelID) {
+  const auto [success, value] = FileUtils::tryReadString(getLinkInfoPath(levelID));
+  if (!success) return "";
+  return value;
+}
+
 void SaveHandler::setLevel(GJGameLevel* level) {
   shouldLoad = !level->isPlatformer();
   currentLevelID = LevelUtils::getLevelID(level);
@@ -26,12 +36,20 @@ void SaveHandler::setLevel(GJGameLevel* level) {
   currentLevelType = level->m_levelType;
 }
 
-asp::fs::Path SaveHandler::getLevelPath(const std::string& levelID) {
+asp::fs::Path SaveHandler::getLevelDataPath(const std::string& levelID) {
   return PATH / levelID / "data";
 }
 
+asp::fs::Path SaveHandler::getLinkInfoPath(const std::string& levelID) {
+  return PATH / levelID / "link";
+}
+
+asp::fs::Path SaveHandler::getLevelInfoPath(const std::string& levelID) {
+  return PATH / levelID / "info";
+}
+
 bool SaveHandler::isSaveExists(const std::string& levelID) {
-  return getLevelPath(levelID).exists();
+  return getLevelDataPath(levelID).exists();
 }
 
 /** @param runKey This key is the most precise variant */
@@ -70,7 +88,7 @@ DeathCounter SaveHandler::getSavedData(const std::string& levelID) {
     return {};
   }
 
-  const auto [success, val] = FileUtils::tryRead(getLevelPath(levelID));
+  const auto [success, val] = FileUtils::tryRead(getLevelDataPath(levelID));
   if (!success) return {};
 
   return Utils::tryParse<DeathCounter>(val);
@@ -82,7 +100,7 @@ DeathCounter SaveHandler::getLatestLinkedData() {
   std::vector<std::pair<std::string, asp::SystemTime>> linkedLevelFiles = {};
   for (const auto& linkedLevelID : linkedLevels) {
     if (!isSaveExists(linkedLevelID)) continue;
-    const auto metadataRes = getLevelPath(linkedLevelID).metadata();
+    const auto metadataRes = getLevelDataPath(linkedLevelID).metadata();
     if (metadataRes.isErr()) {
       log::error("Couldn't read metadata of level ({})", linkedLevelID);
       continue;
@@ -154,13 +172,20 @@ void SaveHandler::saveData() {
     return;
   }
 
-  FileUtils::tryWrite(PATH / currentLevelID / "info", matjson::Value(getLevelInfo()));
+  FileUtils::tryWrite(getLevelInfoPath(currentLevelID), matjson::Value(getLevelInfo()));
   if (
-    const auto success = FileUtils::tryWrite(getLevelPath(currentLevelID), matjson::Value(deaths));
+    const auto success = FileUtils::tryWrite(getLevelDataPath(currentLevelID), matjson::Value(deaths));
     !success
   ) {
     log::warn("Failed to save for level '{}' (id={})", currentLevelName, currentLevelID);
     return;
   }
   log::info("Saved data for level '{}' (id={})", currentLevelName, currentLevelID);
+}
+
+LevelInfo SaveHandler::getLevelInfo(const std::string& levelID) {
+  const auto [success, value] = FileUtils::tryRead(getLevelInfoPath(levelID));
+  if (!success) return LevelInfo{"", "", ""};
+  const auto [id, name, type] = Utils::tryParse<LevelInfo>(value);
+  return LevelInfo{id, name, type};
 }
