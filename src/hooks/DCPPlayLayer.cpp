@@ -64,7 +64,6 @@ void DCPPlayLayer::resetLevel() {
 }
 
 void DCPPlayLayer::destroyPlayer(PlayerObject* player, GameObject* gameObject) {
-  // updateDebugLabel("death");
   PlayLayer::destroyPlayer(player, gameObject);
   if (m_fields->isPlatformer || !player->m_isDead) return;
 
@@ -73,7 +72,7 @@ void DCPPlayLayer::destroyPlayer(PlayerObject* player, GameObject* gameObject) {
   m_fields->runEndPercent = actualPercent;
   SaveHandler::incrementRun(runKey);
 
-  if (LevelUtils::isLevelCompleted(this->m_level) && !Settings::isShownForCompleted()) return;
+    if (LevelUtils::isLevelCompleted(m_level) && !Settings::isShownForCompleted()) return;
 
   const auto precisionRunKey = LevelUtils::getKeyByPrecision(runKey, Settings::getLabelPrecision());
   const auto runLabelStr = Settings::isPercentageIncluded()
@@ -99,7 +98,7 @@ void DCPPlayLayer::levelComplete() {
   SaveHandler::incrementRun(runKey);
 
   auto shouldShow = true;
-  if (LevelUtils::isLevelCompleted(this->m_level) && !Settings::isShownForCompleted()) shouldShow = false;
+  if (LevelUtils::isLevelCompleted(m_level) && !Settings::isShownForCompleted()) shouldShow = false;
 
   PlayLayer::levelComplete();
 
@@ -206,9 +205,9 @@ void DCPPlayLayer::updateLabelText(const std::string& runKey, const std::string&
 void DCPPlayLayer::spawnLabel(const std::string& runKey, const std::string& runLabelStr) {
   if (!Settings::isEnabled() || Settings::isAlwaysShown()) return;
 
-  this->removeLabel();
+  removeLabel();
   m_fields->label = getPopupLabel(runKey, runLabelStr);
-  this->getChildByID("UILayer")->addChild(m_fields->label);
+  getChildByID("UILayer")->addChild(m_fields->label);
 
   m_fields->label->runAction(getPopupSequence(true));
   m_fields->label->getChildByID("RunLabel")->runAction(getPopupSequence(false));
@@ -220,9 +219,9 @@ void DCPPlayLayer::spawnLabel(const std::string& runKey, const std::string& runL
 void DCPPlayLayer::spawnLabel(RunCounterLabel* label) {
   if (!Settings::isAlwaysShown()) return;
 
-  this->removeLabel();
+  removeLabel();
   m_fields->label = label;
-  this->getChildByID("UILayer")->addChild(m_fields->label);
+  getChildByID("UILayer")->addChild(m_fields->label);
 
   log::info("Spawned persistent label at ({}), {}°", m_fields->label->getPosition(), m_fields->label->getRotation());
 }
