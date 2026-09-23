@@ -22,7 +22,7 @@ bool SaveHandler::isLevelSet() {
 }
 
 bool SaveHandler::hasLinkedLevel(const std::string& levelID) {
-  return getLinkInfoPath(levelID).exists();
+  return pathExists(levelID, SavePathType::LINK);
 }
 
 std::string SaveHandler::getLinkedLevel(const std::string& levelID) {
