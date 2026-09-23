@@ -10,3 +10,8 @@ struct LevelInfoFromFileResult {
   std::string id;
   std::string name;
 };
+
+struct LevelTileInfo {
+  std::string id;
+  std::string name;
+};
