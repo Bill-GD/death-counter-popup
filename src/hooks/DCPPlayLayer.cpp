@@ -37,7 +37,7 @@ void DCPPlayLayer::resetLevel() {
 
 void DCPPlayLayer::destroyPlayer(PlayerObject* player, GameObject* gameObject) {
   PlayLayer::destroyPlayer(player, gameObject);
-  if (this->m_level->isPlatformer()) return;
+  if (m_level->isPlatformer()) return;
 
   m_fields->currentAttemptGameObject = gameObject;
 
@@ -53,7 +53,7 @@ void DCPPlayLayer::destroyPlayer(PlayerObject* player, GameObject* gameObject) {
     const auto runKey = getRunKey(getActualCurrentPercent(), 99.999900f);
     SaveHandler::incrementRun(runKey);
 
-    if (LevelUtils::isLevelCompleted(this->m_level) && !Settings::isShownForCompleted()) return;
+    if (LevelUtils::isLevelCompleted(m_level) && !Settings::isShownForCompleted()) return;
 
     const auto precisionRunKey = LevelUtils::getKeyByPrecision(runKey, Settings::getLabelPrecision());
     const auto runLabelStr = Settings::isPercentageIncluded()
@@ -65,12 +65,12 @@ void DCPPlayLayer::destroyPlayer(PlayerObject* player, GameObject* gameObject) {
     } else {
       spawnLabel(precisionRunKey, runLabelStr);
     }
-    m_fields->currentBest = this->m_level->m_newNormalPercent2.value();
+    m_fields->currentBest = m_level->m_newNormalPercent2.value();
   }
 }
 
 void DCPPlayLayer::levelComplete() {
-  if (this->m_level->isPlatformer()) {
+  if (m_level->isPlatformer()) {
     PlayLayer::levelComplete();
     return;
   }
@@ -79,7 +79,7 @@ void DCPPlayLayer::levelComplete() {
   SaveHandler::incrementRun(runKey);
 
   auto shouldShow = true;
-  if (LevelUtils::isLevelCompleted(this->m_level) && !Settings::isShownForCompleted()) shouldShow = false;
+  if (LevelUtils::isLevelCompleted(m_level) && !Settings::isShownForCompleted()) shouldShow = false;
 
   PlayLayer::levelComplete();
 
@@ -118,7 +118,7 @@ RunCounterLabel* DCPPlayLayer::getEmptyLabel() {
 
 RunCounterLabel* DCPPlayLayer::getPopupLabel(const std::string& runKey, const std::string& runLabelStr) {
   const auto isRun = runKey.contains('-');
-  const auto isNewBest = !isRun && this->getCurrentPercentInt() > m_fields->currentBest;
+  const auto isNewBest = !isRun && getCurrentPercentInt() > m_fields->currentBest;
   const auto useGoldFont = isNewBest && Settings::isNewBestGolden();
 
   return RunCounterLabel::create(
@@ -137,7 +137,7 @@ void DCPPlayLayer::updateLabelText(const std::string& runKey, const std::string&
   }
 
   const auto isRun = runKey.contains('-');
-  const auto isNewBest = !isRun && this->getCurrentPercentInt() > m_fields->currentBest;
+  const auto isNewBest = !isRun && getCurrentPercentInt() > m_fields->currentBest;
   const auto useGoldFont = isNewBest && Settings::isNewBestGolden();
 
   m_fields->label->updateLabel(
@@ -150,9 +150,9 @@ void DCPPlayLayer::updateLabelText(const std::string& runKey, const std::string&
 void DCPPlayLayer::spawnLabel(const std::string& runKey, const std::string& runLabelStr) {
   if (!Settings::isEnabled() || Settings::isAlwaysShown()) return;
 
-  this->removeLabel();
+  removeLabel();
   m_fields->label = getPopupLabel(runKey, runLabelStr);
-  this->getChildByID("UILayer")->addChild(m_fields->label);
+  getChildByID("UILayer")->addChild(m_fields->label);
 
   m_fields->label->runAction(getPopupSequence(true));
   m_fields->label->getChildByID("RunLabel")->runAction(getPopupSequence(false));
@@ -164,9 +164,9 @@ void DCPPlayLayer::spawnLabel(const std::string& runKey, const std::string& runL
 void DCPPlayLayer::spawnLabel(RunCounterLabel* label) {
   if (!Settings::isAlwaysShown()) return;
 
-  this->removeLabel();
+  removeLabel();
   m_fields->label = label;
-  this->getChildByID("UILayer")->addChild(m_fields->label);
+  getChildByID("UILayer")->addChild(m_fields->label);
 
   log::info("Spawned persistent label at ({}), {}°", m_fields->label->getPosition(), m_fields->label->getRotation());
 }
@@ -238,7 +238,7 @@ void DCPPlayLayer::fetchBestLabel() {
   if (!Settings::bestPercentageShown() || !m_percentageLabel) return;
 
   if (
-    const auto bestLabelNode = this->getChildByID("best-percentage-label");
+    const auto bestLabelNode = getChildByID("best-percentage-label");
     !bestLabelNode
   ) {
     m_fields->bestLabel = CCLabelBMFont::create("", "bigFont.fnt");
@@ -246,7 +246,7 @@ void DCPPlayLayer::fetchBestLabel() {
     m_fields->bestLabel->setScale(m_percentageLabel->getScale());
     m_fields->bestLabel->setAnchorPoint({0.f, 0.5f});
     m_fields->bestLabel->setZOrder(m_percentageLabel->getZOrder());
-    this->addChild(m_fields->bestLabel);
+    addChild(m_fields->bestLabel);
   } else if (m_fields->bestLabel != bestLabelNode) {
     m_fields->bestLabel = typeinfo_cast<CCLabelBMFont*>(bestLabelNode);
   }
