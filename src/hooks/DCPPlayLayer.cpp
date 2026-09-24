@@ -155,8 +155,8 @@ void DCPPlayLayer::spawnLabel(const std::string& runKey, const std::string& runL
   getChildByID("UILayer")->addChild(m_fields->label);
 
   m_fields->label->runAction(getPopupSequence(true));
-  m_fields->label->getChildByID("RunLabel")->runAction(getPopupSequence(false));
-  m_fields->label->getChildByID("CountLabel")->runAction(getPopupSequence(false));
+  m_fields->label->getChildByID("run-label")->runAction(getPopupSequence(false));
+  m_fields->label->getChildByID("count-label")->runAction(getPopupSequence(false));
 
   log::info("Spawned label at ({}), {}°", m_fields->label->getPosition(), m_fields->label->getRotation());
 }
