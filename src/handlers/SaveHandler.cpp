@@ -26,7 +26,7 @@ bool SaveHandler::hasLinkedLevel(const std::string& levelID) {
 }
 
 std::string SaveHandler::getLinkedLevel(const std::string& levelID) {
-  const auto [success, value] = FileUtils::tryReadString(getLinkInfoPath(levelID));
+  const auto [success, value] = FileUtils::tryReadString(getLevelPath(levelID, SavePathType::LINK));
   if (!success) return "";
   return value;
 }
@@ -131,7 +131,6 @@ LevelInfo SaveHandler::getLevelInfo() {
   return LevelInfo{
     .id = currentLevelID,
     .name = currentLevelName,
-    .type = LevelUtils::levelTypeToString(currentLevelType),
   };
 }
 
@@ -214,7 +213,7 @@ float SaveHandler::getSavedCurrentBest() {
   return parseRes.unwrap();
 }
 
-LevelInfoFromFileResult SaveHandler::getLevelInfoFromFile(const std::string& levelID) {
+LevelInfoFromFileResult SaveHandler::getLevelInfoFromFile(const std::string& levelID, const bool log) {
   if (!pathExists(levelID, SavePathType::INFO)) return LevelInfoFromFileResult{"", ""};
 
   const auto [levelInfoSuccess, levelInfoValue] = FileUtils::tryRead(
