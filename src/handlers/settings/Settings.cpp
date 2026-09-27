@@ -18,6 +18,7 @@ bool Settings::includePercentage{};
 bool Settings::excludeGoldenForCount{};
 bool Settings::vanillaPercentageGoldenBest{};
 bool Settings::pauseMenuDecimalPercentage{};
+bool Settings::showPopupButton{};
 
 void Settings::init() {
   enabled = Mod::get()->getSettingValue<bool>("enable");
@@ -36,6 +37,7 @@ void Settings::init() {
   excludeGoldenForCount = Mod::get()->getSettingValue<bool>("exclude-golden-for-count");
   vanillaPercentageGoldenBest = Mod::get()->getSettingValue<bool>("vanilla-percentage-golden-best");
   pauseMenuDecimalPercentage = Mod::get()->getSettingValue<bool>("pause-menu-decimal-percentage");
+  showPopupButton = Mod::get()->getSettingValue<bool>("show-popup-button");
 }
 
 void Settings::addListeners() {
@@ -55,6 +57,7 @@ void Settings::addListeners() {
   listenForSettingChanges<bool>("exclude-golden-for-count", setExcludeGoldenForCount);
   listenForSettingChanges<bool>("vanilla-percentage-golden-best", setVanillaPercentageGoldenBest);
   listenForSettingChanges<bool>("pause-menu-decimal-percentage", setPauseMenuDecimalPercentage);
+  listenForSettingChanges<bool>("show-popup-button", setShowPopupButton);
 }
 
 void Settings::setEnable(const bool value) { enabled = value; }
@@ -73,6 +76,7 @@ void Settings::setIncludePercentage(const bool value) { includePercentage = valu
 void Settings::setExcludeGoldenForCount(const bool value) { excludeGoldenForCount = value; }
 void Settings::setVanillaPercentageGoldenBest(const bool value) { vanillaPercentageGoldenBest = value; }
 void Settings::setPauseMenuDecimalPercentage(const bool value) { pauseMenuDecimalPercentage = value; }
+void Settings::setShowPopupButton(bool value) { showPopupButton = value; }
 
 bool Settings::isEnabled() { return enabled; }
 bool Settings::isNewBestGolden() { return goldenNewBest; }
@@ -89,3 +93,4 @@ bool Settings::isPercentageIncluded() { return includePercentage; }
 bool Settings::isGoldenExcludedForCount() { return excludeGoldenForCount; }
 bool Settings::isVanillaPercentageGoldenBest() { return vanillaPercentageGoldenBest; }
 bool Settings::isPauseMenuPercentageDecimal() { return pauseMenuDecimalPercentage; }
+bool Settings::popupButtonShown() { return showPopupButton; }

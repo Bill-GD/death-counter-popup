@@ -21,6 +21,7 @@ class Settings {
   static bool excludeGoldenForCount;
   static bool vanillaPercentageGoldenBest;
   static bool pauseMenuDecimalPercentage;
+  static bool showPopupButton;
 
 public:
   static void init();
@@ -42,6 +43,7 @@ public:
   static void setExcludeGoldenForCount(bool value);
   static void setVanillaPercentageGoldenBest(bool value);
   static void setPauseMenuDecimalPercentage(bool value);
+  static void setShowPopupButton(bool value);
 
   static bool isEnabled();
   static bool isNewBestGolden();
@@ -58,4 +60,5 @@ public:
   static bool isGoldenExcludedForCount();
   static bool isVanillaPercentageGoldenBest();
   static bool isPauseMenuPercentageDecimal();
+  static bool popupButtonShown();
 };

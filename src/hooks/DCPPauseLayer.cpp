@@ -3,6 +3,7 @@
 #include "handlers/SaveHandler.hpp"
 #include "handlers/settings/Settings.hpp"
 #include "utils/LevelUtils.hpp"
+#include "ui/components/DCPDataViewerButton.hpp"
 
 void DCPPauseLayer::customSetup() {
   PauseLayer::customSetup();
@@ -42,5 +43,11 @@ void DCPPauseLayer::customSetup() {
       bestLabel->setString(fmt::format("Best: {}%", percent).c_str());
       return;
     }
+  }
+
+  if (Settings::popupButtonShown()) {
+    const auto sideMenu = getChildByID("left-button-menu");
+    sideMenu->addChild(DCPDataViewerButton::create(0.75f));
+    sideMenu->updateLayout();
   }
 }
