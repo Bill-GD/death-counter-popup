@@ -15,6 +15,7 @@ std::string Settings::popupStyle{};
 bool Settings::showBestPercentage{};
 bool Settings::alwaysShow{};
 bool Settings::includePercentage{};
+bool Settings::showPopupButton{};
 
 void Settings::init() {
   enabled = Mod::get()->getSettingValue<bool>("enable");
@@ -30,6 +31,7 @@ void Settings::init() {
   showBestPercentage = Mod::get()->getSettingValue<bool>("show-best-in-percentage");
   alwaysShow = Mod::get()->getSettingValue<bool>("always-show");
   includePercentage = Mod::get()->getSettingValue<bool>("include-percentage");
+  showPopupButton = Mod::get()->getSettingValue<bool>("show-popup-button");
 }
 
 void Settings::addListeners() {
@@ -46,6 +48,7 @@ void Settings::addListeners() {
   listenForSettingChanges<bool>("show-best-in-percentage", setShowBestPercentage);
   listenForSettingChanges<bool>("always-show", setAlwaysShow);
   listenForSettingChanges<bool>("include-percentage", setIncludePercentage);
+  listenForSettingChanges<bool>("show-popup-button", setShowPopupButton);
 }
 
 void Settings::setEnable(const bool value) { enabled = value; }
@@ -61,6 +64,7 @@ void Settings::setPopupStyle(const std::string& value) { popupStyle = value; }
 void Settings::setShowBestPercentage(const bool value) { showBestPercentage = value; }
 void Settings::setAlwaysShow(const bool value) { alwaysShow = value; }
 void Settings::setIncludePercentage(const bool value) { includePercentage = value; }
+void Settings::setShowPopupButton(bool value) { showPopupButton = value; }
 
 bool Settings::isEnabled() { return enabled; }
 bool Settings::isNewBestGolden() { return goldenNewBest; }
@@ -74,3 +78,4 @@ std::string Settings::getPopupStyle() { return popupStyle; }
 bool Settings::bestPercentageShown() { return showBestPercentage; }
 bool Settings::isAlwaysShown() { return alwaysShow; }
 bool Settings::isPercentageIncluded() { return includePercentage; }
+bool Settings::popupButtonShown() { return showPopupButton; }
