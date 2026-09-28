@@ -217,17 +217,25 @@ float SaveHandler::getSavedCurrentBest() {
   return parseRes.unwrap();
 }
 
-LevelInfoFromFileResult SaveHandler::getLevelInfoFromFile(const std::string& levelID, const bool log) {
-  if (!pathExists(levelID, SavePathType::INFO)) return LevelInfoFromFileResult{"", ""};
+LevelInfoFromFileResult SaveHandler::getLevelInfoFromFile(const std::string& levelID, const bool shouldLog) {
+  if (!pathExists(levelID, SavePathType::INFO)) return LevelInfoFromFileResult{"", "", ""};
 
   const auto [levelInfoSuccess, levelInfoValue] = FileUtils::tryRead(
-    getLevelPath(levelID, SavePathType::INFO)
+    getLevelPath(levelID, SavePathType::INFO),
+    shouldLog
   );
-  if (!levelInfoSuccess) return LevelInfoFromFileResult{"", ""};
+  if (!levelInfoSuccess) return LevelInfoFromFileResult{"", "", ""};
   const auto [id, name] = Utils::tryParse<LevelInfo>(levelInfoValue);
+
+  const auto [linkLevelSuccess, linkedLevelID] = FileUtils::tryReadString(
+    getLevelPath(levelID, SavePathType::LINK),
+    shouldLog
+  );
+  if (!linkLevelSuccess) return {.id = id, .name = name, .link = ""};
 
   return LevelInfoFromFileResult{
     .id = id,
     .name = name,
+    .link = linkedLevelID,
   };
 }
