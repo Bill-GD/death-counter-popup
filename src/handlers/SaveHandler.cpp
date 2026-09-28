@@ -4,7 +4,6 @@
 #include "handlers/DataMigrationHandler.hpp"
 #include "handlers/DeathTrackerHandler.hpp"
 #include "types/LevelInfo.hpp"
-#include "utils/Constants.hpp"
 #include "utils/FileUtils.hpp"
 #include "utils/LevelUtils.hpp"
 #include "utils/Utils.hpp"
@@ -196,7 +195,7 @@ void SaveHandler::saveData() {
 }
 
 bool SaveHandler::deleteSavedData(const std::string& levelID) {
-  if (!pathExists(levelID, SavePathType::DIR)) return false;
+  if (levelID.empty() || !pathExists(levelID, SavePathType::DIR)) return false;
   const auto path = getLevelPath(levelID, SavePathType::DIR);
   const auto res = asp::fs::removeDirAll(path);
   if (res.isOk()) log::info("Deleted saved data of {}", levelID);
@@ -236,6 +235,7 @@ LevelInfoFromFileResult SaveHandler::getLevelInfoFromFile(const std::string& lev
   if (!levelInfoSuccess) return LevelInfoFromFileResult{"", "", ""};
   const auto [id, name] = Utils::tryParse<LevelInfo>(levelInfoValue);
 
+  if (!pathExists(levelID, SavePathType::LINK)) return LevelInfoFromFileResult{id, name, ""};
   const auto [linkLevelSuccess, linkedLevelID] = FileUtils::tryReadString(
     getLevelPath(levelID, SavePathType::LINK),
     shouldLog
