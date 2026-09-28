@@ -36,6 +36,7 @@ public:
   static DeathCounter getSavedData(const std::string& levelID);
   static void loadSaveData();
   static void saveData();
+  static bool deleteSavedData(const std::string& levelID);
 
   static void saveCurrentBest(float percent);
   static float getSavedCurrentBest();
