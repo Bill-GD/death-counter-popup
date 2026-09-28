@@ -9,6 +9,7 @@ using OldDeathCounter = std::map<RunKey, int>;
 struct LevelInfoFromFileResult {
   std::string id;
   std::string name;
+  std::string link;
 };
 
 struct LevelTileInfo {
@@ -18,8 +19,15 @@ struct LevelTileInfo {
 
 struct LevelIDParseResult {
   int id;
+  GJLevelType type;
   bool isDaily;
   bool isGauntlet;
+};
+
+struct FetchSavedLevelResult {
+  int id;
+  GJLevelType type;
+  GJGameLevel* level;
 };
 
 struct KeyedRunData {

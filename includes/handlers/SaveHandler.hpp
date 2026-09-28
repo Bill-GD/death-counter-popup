@@ -39,5 +39,5 @@ public:
 
   static void saveCurrentBest(float percent);
   static float getSavedCurrentBest();
-  static LevelInfoFromFileResult getLevelInfoFromFile(const std::string& levelID, bool log = true);
+  static LevelInfoFromFileResult getLevelInfoFromFile(const std::string& levelID, bool shouldLog = true);
 };
