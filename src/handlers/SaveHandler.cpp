@@ -195,6 +195,15 @@ void SaveHandler::saveData() {
   log::info("Saved data for level '{}' (id={})", currentLevelName, currentLevelID);
 }
 
+bool SaveHandler::deleteSavedData(const std::string& levelID) {
+  if (!pathExists(levelID, SavePathType::DIR)) return false;
+  const auto path = getLevelPath(levelID, SavePathType::DIR);
+  const auto res = asp::fs::removeDirAll(path);
+  if (res.isOk()) log::info("Deleted saved data of {}", levelID);
+  else log::info("Failed to delete saved data of {}", levelID);
+  return res.isOk();
+}
+
 void SaveHandler::saveCurrentBest(float percent) {
   if (currentLevelID.empty()) return;
   log::info("Saving new best of level {}", currentLevelID);
