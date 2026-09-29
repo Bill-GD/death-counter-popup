@@ -197,10 +197,13 @@ void SaveHandler::saveData() {
 bool SaveHandler::deleteSavedData(const std::string& levelID) {
   if (levelID.empty() || !pathExists(levelID, SavePathType::DIR)) return false;
   const auto path = getLevelPath(levelID, SavePathType::DIR);
-  const auto res = asp::fs::removeDirAll(path);
-  if (res.isOk()) log::info("Deleted saved data of {}", levelID);
-  else log::info("Failed to delete saved data of {}", levelID);
-  return res.isOk();
+  const auto success = FileUtils::tryRemoveDirectory(path);
+  if (success) {
+    log::info("Deleted saved data of {}", levelID);
+  } else {
+    log::info("Failed to delete saved data of {}", levelID);
+  }
+  return success;
 }
 
 void SaveHandler::saveCurrentBest(float percent) {
@@ -247,4 +250,11 @@ LevelInfoFromFileResult SaveHandler::getLevelInfoFromFile(const std::string& lev
     .name = name,
     .link = linkedLevelID,
   };
+}
+
+LevelSaveDataMetadata SaveHandler::getMetadata(const std::string& levelID) {
+  if (!pathExists(levelID, SavePathType::DIR) || !pathExists(levelID, SavePathType::DATA)) return {0, {}};
+  const auto size = FileUtils::getDirectorySize(getLevelPath(levelID, SavePathType::DIR));
+  const auto lastModifiedTime = FileUtils::getFileLastWriteTime(getLevelPath(levelID, SavePathType::DATA));
+  return {size, lastModifiedTime};
 }
