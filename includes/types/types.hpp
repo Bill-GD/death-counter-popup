@@ -17,6 +17,11 @@ struct LevelTileInfo {
   std::string name;
 };
 
+struct LevelSaveDataMetadata {
+  int size;
+  asp::SystemTime dataLastModified;
+};
+
 struct LevelIDParseResult {
   int id;
   GJLevelType type;

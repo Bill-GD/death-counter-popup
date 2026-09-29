@@ -76,3 +76,31 @@ std::vector<asp::fs::Path> FileUtils::getAllDirectories(const asp::fs::PathView&
     }
   );
 }
+
+bool FileUtils::tryRemoveDirectory(const asp::fs::PathView& directoryPath) {
+  return asp::fs::removeDirAll(directoryPath).isOk();
+}
+
+int FileUtils::getDirectorySize(const asp::fs::PathView& dir) {
+  int size = 0;
+  auto iter = asp::fs::iterDirRecursive(dir);
+  if (!iter) return size;
+
+  for (auto res : iter.unwrap()) {
+    if (!res) return size;
+    if (auto& entry = res.unwrap(); entry.isFile()) {
+      const auto metadataRes = entry.path.metadata();
+      if (metadataRes.isErr()) continue;
+      size += metadataRes.unwrap().size;
+    }
+  }
+  return size;
+}
+
+asp::SystemTime FileUtils::getFileLastWriteTime(const asp::fs::PathView& path) {
+  if (!path.isFile()) return {};
+
+  const auto metadataRes = path.metadata();
+  if (metadataRes.isErr()) return {};
+  return metadataRes.unwrap().modifiedAt.value_or(asp::SystemTime{});
+}
