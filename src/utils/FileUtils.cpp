@@ -78,6 +78,10 @@ std::vector<asp::fs::Path> FileUtils::getAllDirectories(const asp::fs::PathView&
   );
 }
 
+bool FileUtils::tryRemoveFile(const asp::fs::PathView& filePath) {
+  return asp::fs::removeFile(filePath).isOk();
+}
+
 bool FileUtils::tryRemoveDirectory(const asp::fs::PathView& directoryPath) {
   return asp::fs::removeDirAll(directoryPath).isOk();
 }

@@ -16,6 +16,7 @@ bool Settings::showBestPercentage{};
 bool Settings::alwaysShow{};
 bool Settings::includePercentage{};
 bool Settings::showPopupButton{};
+bool Settings::autoMergeDT{};
 
 void Settings::init() {
   enabled = Mod::get()->getSettingValue<bool>("enable");
@@ -32,6 +33,7 @@ void Settings::init() {
   alwaysShow = Mod::get()->getSettingValue<bool>("always-show");
   includePercentage = Mod::get()->getSettingValue<bool>("include-percentage");
   showPopupButton = Mod::get()->getSettingValue<bool>("show-popup-button");
+  autoMergeDT = Mod::get()->getSettingValue<bool>("auto-merge-dt-data");
 }
 
 void Settings::addListeners() {
@@ -49,6 +51,7 @@ void Settings::addListeners() {
   listenForSettingChanges<bool>("always-show", setAlwaysShow);
   listenForSettingChanges<bool>("include-percentage", setIncludePercentage);
   listenForSettingChanges<bool>("show-popup-button", setShowPopupButton);
+  listenForSettingChanges<bool>("auto-merge-dt-data", setAutoMergeDT);
 }
 
 void Settings::setEnable(const bool value) { enabled = value; }
@@ -64,7 +67,8 @@ void Settings::setPopupStyle(const std::string& value) { popupStyle = value; }
 void Settings::setShowBestPercentage(const bool value) { showBestPercentage = value; }
 void Settings::setAlwaysShow(const bool value) { alwaysShow = value; }
 void Settings::setIncludePercentage(const bool value) { includePercentage = value; }
-void Settings::setShowPopupButton(bool value) { showPopupButton = value; }
+void Settings::setShowPopupButton(const bool value) { showPopupButton = value; }
+void Settings::setAutoMergeDT(const bool value) { autoMergeDT = value; }
 
 bool Settings::isEnabled() { return enabled; }
 bool Settings::isNewBestGolden() { return goldenNewBest; }
@@ -79,3 +83,4 @@ bool Settings::bestPercentageShown() { return showBestPercentage; }
 bool Settings::isAlwaysShown() { return alwaysShow; }
 bool Settings::isPercentageIncluded() { return includePercentage; }
 bool Settings::popupButtonShown() { return showPopupButton; }
+bool Settings::isDTAutoMerge() { return autoMergeDT; }
