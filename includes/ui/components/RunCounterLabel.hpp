@@ -11,5 +11,5 @@ protected:
 
 public:
   static RunCounterLabel* create(const std::string& runText, const std::string& countText, float opacity, float scale, bool goldenNewBest);
-  void updateLabel(const std::string& runText, const std::string& countText);
+  void updateLabel(const std::string& runText, const std::string& countText, bool useGoldFont);
 };

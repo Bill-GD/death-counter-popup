@@ -50,15 +50,16 @@ void DCPPlayLayer::destroyPlayer(PlayerObject* player, GameObject* gameObject) {
   }
 
   if (player->m_isDead && !m_fields->isNoclipping) {
-    const auto [runKey, runLabelStr] = getRunLabelString(getActualCurrentPercent(), 99.999900f);
+    const auto runKey = getRunKey(getActualCurrentPercent(), 99.999900f);
     SaveHandler::incrementRun(runKey);
 
     if (LevelUtils::isLevelCompleted(this->m_level) && !Settings::isShownForCompleted()) return;
 
+    const auto runLabelStr = Settings::isPercentageIncluded() ? LevelUtils::addPercentageSymbol(runKey) : runKey;
     if (Settings::isAlwaysShown()) {
-      updateLabelText(runLabelStr, runKey);
+      updateLabelText(runKey, runLabelStr);
     } else {
-      spawnLabel(LevelUtils::getKeyByPrecision(runKey, Settings::getLabelPrecision()));
+      spawnLabel(runKey, runLabelStr);
     }
     m_fields->currentBest = this->m_level->m_newNormalPercent2.value();
   }
@@ -70,7 +71,7 @@ void DCPPlayLayer::levelComplete() {
     return;
   }
 
-  const auto [runKey, runLabelStr] = getRunLabelString(100.f);
+  const auto runKey = getRunKey(100.f);
   SaveHandler::incrementRun(runKey);
 
   auto shouldShow = true;
@@ -80,10 +81,11 @@ void DCPPlayLayer::levelComplete() {
 
   if (m_fields->isNoclipping) return;
 
+  const auto runLabelStr = Settings::isPercentageIncluded() ? LevelUtils::addPercentageSymbol(runKey) : runKey;
   if (Settings::isAlwaysShown()) {
-    updateLabelText(runLabelStr, runKey);
+    updateLabelText(runKey, runLabelStr);
   } else if (shouldShow) {
-    spawnLabel(LevelUtils::getKeyByPrecision(runKey, Settings::getLabelPrecision()));
+    spawnLabel(runKey, runLabelStr);
   }
 }
 
@@ -106,13 +108,13 @@ RunCounterLabel* DCPPlayLayer::getEmptyLabel() {
   return RunCounterLabel::create("(none)", "", Settings::getOpacity(), m_fields->endScale, false);
 }
 
-RunCounterLabel* DCPPlayLayer::getPopupLabel(const std::string& runKey) {
+RunCounterLabel* DCPPlayLayer::getPopupLabel(const std::string& runKey, const std::string& runLabelStr) {
   const auto isRun = runKey.contains('-');
   const auto isNewBest = !isRun && this->getCurrentPercentInt() > m_fields->currentBest;
   const auto useGoldFont = isNewBest && Settings::isNewBestGolden();
 
   return RunCounterLabel::create(
-    runKey,
+    runLabelStr,
     fmt::format("x{}", SaveHandler::deaths.at(runKey).count),
     0.f,
     0.f,
@@ -120,15 +122,28 @@ RunCounterLabel* DCPPlayLayer::getPopupLabel(const std::string& runKey) {
   );
 }
 
-void DCPPlayLayer::updateLabelText(const std::string& runLabelStr, const std::string& runKey) {
-  m_fields->label->updateLabel(runLabelStr, fmt::format("x{}", SaveHandler::deaths.at(runKey).count));
+void DCPPlayLayer::updateLabelText(const std::string& runKey, const std::string& runLabelStr) {
+  if (!m_fields->label) {
+    if (Settings::isAlwaysShown()) spawnLabel(getEmptyLabel());
+    else return;
+  }
+
+  const auto isRun = runKey.contains('-');
+  const auto isNewBest = !isRun && this->getCurrentPercentInt() > m_fields->currentBest;
+  const auto useGoldFont = isNewBest && Settings::isNewBestGolden();
+
+  m_fields->label->updateLabel(
+    runLabelStr,
+    fmt::format("x{}", SaveHandler::deaths.at(runKey).count),
+    useGoldFont
+  );
 }
 
-void DCPPlayLayer::spawnLabel(const std::string& labelStr) {
+void DCPPlayLayer::spawnLabel(const std::string& runKey, const std::string& runLabelStr) {
   if (!Settings::isEnabled() || Settings::isAlwaysShown()) return;
 
   this->removeLabel();
-  m_fields->label = getPopupLabel(labelStr);
+  m_fields->label = getPopupLabel(runKey, runLabelStr);
   this->getChildByID("UILayer")->addChild(m_fields->label);
 
   m_fields->label->runAction(getPopupSequence(true));
@@ -202,28 +217,13 @@ CCSequence* DCPPlayLayer::getPopupSequence(const bool isParent) {
   );
 }
 
-std::pair<std::string, std::string> DCPPlayLayer::getRunLabelString(
-  const float& currentPercent,
-  const float& maxClamp
-) {
-  const auto left = LevelUtils::formatPercent(m_fields->runStartPercent, maxClamp);
-  const auto right = LevelUtils::formatPercent(currentPercent, maxClamp);
-
-  std::string labelStr;
+std::string DCPPlayLayer::getRunKey(const float& currentPercent, const float& maxClamp) {
+  std::string runKey;
   if (m_fields->runStartPercent > 0.f) {
-    labelStr = left + "-";
+    runKey = LevelUtils::formatPercent(m_fields->runStartPercent, maxClamp) + "-";
   }
-  labelStr += right;
-
-  std::string labelWithPercentageStr = labelStr;
-  if (Settings::isPercentageIncluded()) {
-    if (m_fields->runStartPercent > 0.f) {
-      labelStr = left + "%-";
-    }
-    labelStr += right + "%";
-  }
-
-  return {labelStr, labelWithPercentageStr};
+  runKey += LevelUtils::formatPercent(currentPercent, maxClamp);
+  return LevelUtils::getKeyByPrecision(runKey, Settings::getLabelPrecision());
 }
 
 void DCPPlayLayer::fetchBestLabel() {

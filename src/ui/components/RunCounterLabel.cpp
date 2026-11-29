@@ -19,9 +19,33 @@ RunCounterLabel* RunCounterLabel::create(
   return nullptr;
 }
 
-void RunCounterLabel::updateLabel(const std::string& runText, const std::string& countText) {
+void RunCounterLabel::updateLabel(const std::string& runText, const std::string& countText, bool useGoldFont) {
+  const auto labelScale = Settings::getScale() + (useGoldFont ? 0.35f : 0.f);
+  const auto font = useGoldFont ? "goldFont.fnt" : "bigFont.fnt";
+
   m_runLabel->setText(runText);
+  m_runLabel->setFont(font);
+  m_runLabel->setScale(labelScale);
+  m_runLabel->setOpacity(Settings::getOpacity());
+
   m_countLabel->setText(countText);
+  m_runLabel->setFont(font);
+  m_countLabel->setScale(labelScale * 0.7f);
+  m_runLabel->setOpacity(Settings::getOpacity());
+
+  m_countLabel->setPositionX(m_runLabel->getScaledContentWidth());
+  setContentSize(
+    {
+      m_runLabel->getScaledContentWidth() + m_countLabel->getScaledContentWidth(),
+      std::max(
+        m_runLabel->getScaledContentHeight(),
+        m_countLabel->getScaledContentHeight()
+      )
+    }
+  );
+
+  setPosition(Settings::getLabelPosition());
+  setRotation(static_cast<float>(Settings::getRotation()));
 }
 
 bool RunCounterLabel::init(
@@ -54,10 +78,7 @@ bool RunCounterLabel::init(
   addChild(m_countLabel);
 
   m_runLabel->setPosition(0.f, 0.f);
-  m_countLabel->setPosition(
-    m_runLabel->getScaledContentWidth(),
-    0.f
-  );
+  m_countLabel->setPosition(m_runLabel->getScaledContentWidth(), 0.f);
 
   setContentSize(
     {

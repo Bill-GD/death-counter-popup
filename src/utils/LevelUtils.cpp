@@ -31,6 +31,14 @@ std::string LevelUtils::formatPercent(const float& percent, const float& maxClam
   return fmt::format("{:.{}f}", truncated, Constants::MAX_PRECISION);
 }
 
+std::string LevelUtils::addPercentageSymbol(const std::string& runKey) {
+  auto [start, end] = Utils::splitOnce(runKey, '-');
+  if (end.empty()) {
+    return start + "%";
+  }
+  return start + "%-" + end + "%";
+}
+
 /**
  * @return Pair: 1st - formatted run key, 2nd - parent key
  */
