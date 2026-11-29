@@ -31,7 +31,7 @@ asp::fs::Path SaveHandler::getLevelPath(const std::string& levelID) {
 }
 
 bool SaveHandler::isSaveExists(const std::string& levelID) {
-  return asp::fs::exists(getLevelPath(levelID));
+  return getLevelPath(levelID).exists();
 }
 
 /** @param runKey This key is the most precise variant */
