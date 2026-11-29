@@ -1,5 +1,6 @@
 #include "utils/FileUtils.hpp"
 
+#include "asp/fs/File.hpp"
 #include "asp/fs/fs.hpp"
 
 bool FileUtils::tryWriteString(const asp::fs::PathView& filePath, const std::string& value) {
@@ -77,32 +78,31 @@ std::vector<asp::fs::Path> FileUtils::getAllDirectories(const asp::fs::PathView&
   );
 }
 
-bool FileUtils::tryRemoveDirectory(const std::filesystem::path& directoryPath) {
-  std::error_code ec;
-  const auto success = std::filesystem::remove_all(directoryPath, ec) > 0;
-  return !ec && success;
+bool FileUtils::tryRemoveDirectory(const asp::fs::PathView& directoryPath) {
+  return asp::fs::removeDirAll(directoryPath).isOk();
 }
 
-int FileUtils::getDirectorySize(const std::filesystem::path& dir) {
+int FileUtils::getDirectorySize(const asp::fs::PathView& dir) {
   int size = 0;
-  std::error_code ec;
-  for (const auto& entry : std::filesystem::recursive_directory_iterator(
-         dir,
-         std::filesystem::directory_options::skip_permission_denied,
-         ec
-       )) {
-    if (entry.is_regular_file(ec)) {
-      size += entry.file_size(ec);
+  auto iter = asp::fs::iterDirRecursive(dir);
+  if (!iter) return size;
+
+  for (auto res : iter.unwrap()) {
+    if (!res) return size;
+    if (auto& entry = res.unwrap(); entry.isFile()) {
+      const auto metadataRes = entry.path.metadata();
+      if (metadataRes.isErr()) continue;
+      size += metadataRes.unwrap().size;
     }
   }
   return size;
 }
 
-std::filesystem::file_time_type FileUtils::getFileLastWriteTime(const std::filesystem::path& path) {
-  if (!is_regular_file(path)) return {};
+asp::SystemTime FileUtils::getFileLastWriteTime(const asp::fs::PathView& path) {
+  if (!path.isFile()) return {};
 
-  std::error_code ec;
-  const auto latest = std::filesystem::last_write_time(path, ec);
-  if (ec) return {};
+  const auto metadataRes = path.metadata();
+  if (metadataRes.isErr()) return {};
+  const auto latest = metadataRes.unwrap().modifiedAt.value_or(asp::SystemTime{});
   return latest;
 }

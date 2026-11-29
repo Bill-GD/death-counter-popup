@@ -82,7 +82,9 @@ arc::Future<LeftPanel::LoadedData> LeftPanel::fetchLevelsAsync() {
       const auto allLevelIDs = ranges::filter(
         ranges::map<std::vector<std::string>>(
           allLevelDirs,
-          [](auto const& dir) { return dir.filename().string(); }
+          [](asp::fs::Path const& dir) {
+            return dir.filename().value_or(asp::fs::PathView{}).string();
+          }
         ),
         [](std::string const& id) { return !id.empty() && std::isdigit(id.at(0)); }
       );

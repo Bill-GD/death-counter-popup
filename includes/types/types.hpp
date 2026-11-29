@@ -19,7 +19,7 @@ struct LevelInfoFromFileResult {
 
 struct LevelSaveDataMetadata {
   int size;
-  std::filesystem::file_time_type dataLastModified;
+  asp::SystemTime dataLastModified;
 };
 
 struct LevelIDParseResult {
