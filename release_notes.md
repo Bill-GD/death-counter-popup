@@ -1,1 +1,1 @@
-- Fix not saving/updating most precise variant.
+- Fix checking file extension incorrectly with `asp::fs`.

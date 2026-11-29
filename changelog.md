@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.1.7
+
+- Fix file extension checking (me missing a big red box in migration docs).
+
 ## 1.1.6
 
 - Fix incorrectly updating run counter data.

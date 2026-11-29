@@ -82,8 +82,8 @@ bool DataMigrationHandler::migrateAll() {
   const auto files = FileUtils::getAllFiles(SaveHandler::PATH);
   const std::vector<asp::fs::Path> jsonFiles = ranges::filter(
     files,
-    [](auto const& file) {
-      return file.extension().value_or("") == ".json";
+    [](asp::fs::Path const& file) {
+      return file.extension().value_or("") == "json";
     }
   );
 
