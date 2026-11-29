@@ -63,13 +63,13 @@ bool RunCounterLabel::init(
   const auto font = goldenNewBest ? "goldFont.fnt" : "bigFont.fnt";
 
   m_runLabel = Label::create(runText, font);
-  m_runLabel->setID("RunLabel");
+  m_runLabel->setID("run-label");
   m_runLabel->setOpacity(opacity);
   m_runLabel->setAnchorPoint({0.f, 0.f});
   m_runLabel->setScale(labelScale);
 
   m_countLabel = Label::create(countText, font);
-  m_countLabel->setID("CountLabel");
+  m_countLabel->setID("count-label");
   m_countLabel->setOpacity(opacity);
   m_countLabel->setAnchorPoint({0.f, 0.f});
   m_countLabel->setScale(labelScale * 0.7f);
@@ -90,7 +90,6 @@ bool RunCounterLabel::init(
     }
   );
 
-  setID("RunCounterLabel");
   setPosition(Settings::getLabelPosition());
   setRotation(static_cast<float>(Settings::getRotation()));
   setScale(scale);
