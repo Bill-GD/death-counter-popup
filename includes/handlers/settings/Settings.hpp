@@ -16,6 +16,8 @@ class Settings {
   static float opacity;
   static std::string popupStyle;
   static bool showBestPercentage;
+  static bool alwaysShow;
+  static bool includePercentage;
 
 public:
   static void init();
@@ -32,6 +34,8 @@ public:
   static void setOpacity(float value);
   static void setPopupStyle(const std::string& value);
   static void setShowBestPercentage(bool value);
+  static void setAlwaysShow(bool value);
+  static void setIncludePercentage(bool value);
 
   static bool isEnabled();
   static bool isNewBestGolden();
@@ -43,4 +47,6 @@ public:
   static GLubyte getOpacity();
   static std::string getPopupStyle();
   static bool bestPercentageShown();
+  static bool isAlwaysShown();
+  static bool isPercentageIncluded();
 };

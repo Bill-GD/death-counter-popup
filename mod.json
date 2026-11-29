@@ -110,6 +110,20 @@
       "max": 1,
       "enable-if": "enable"
     },
+    "include-percentage": {
+      "type": "bool",
+      "name": "Percentage symbol in label",
+      "description": "The label includes percentage symbol.",
+      "default": false,
+      "enable-if": "enable"
+    },
+    "always-show": {
+      "type": "bool",
+      "name": "Always Present",
+      "description": "The label is always shown and disregard popup style choice. Label transform settings will be applied when re-entering level.",
+      "default": false,
+      "enable-if": "enable"
+    },
     "popup-style": {
       "type": "string",
       "name": "Popup Style",
@@ -117,7 +131,7 @@
       "default": "animated",
       "match": "[a-z]+",
       "one-of": ["animated", "fade", "flat"],
-      "enable-if": "enable"
+      "enable-if": "enable && !always-show"
     },
     "save-data-title": {
       "type": "title",

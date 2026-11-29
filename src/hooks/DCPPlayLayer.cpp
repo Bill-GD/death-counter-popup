@@ -3,6 +3,7 @@
 #include "Geode/Geode.hpp"
 #include "handlers/SaveHandler.hpp"
 #include "handlers/settings/Settings.hpp"
+#include "ui/components/RunCounterLabel.hpp"
 #include "utils/LevelUtils.hpp"
 
 using namespace geode::prelude;
@@ -16,6 +17,9 @@ bool DCPPlayLayer::init(GJGameLevel* level, const bool dontCreateObject) {
 
   const auto res = PlayLayer::init(level, dontCreateObject);
   m_fields->runStartPercent = getActualCurrentPercent();
+  if (Settings::isAlwaysShown()) {
+    spawnLabel(getEmptyLabel());
+  }
   return res;
 }
 
@@ -46,12 +50,16 @@ void DCPPlayLayer::destroyPlayer(PlayerObject* player, GameObject* gameObject) {
   }
 
   if (player->m_isDead && !m_fields->isNoclipping) {
-    const auto runLabelStr = getRunLabelString(getActualCurrentPercent(), 99.999900f);
-    SaveHandler::incrementRun(runLabelStr);
+    const auto [runKey, runLabelStr] = getRunLabelString(getActualCurrentPercent(), 99.999900f);
+    SaveHandler::incrementRun(runKey);
 
     if (LevelUtils::isLevelCompleted(this->m_level) && !Settings::isShownForCompleted()) return;
 
-    spawnLabel(LevelUtils::getKeyByPrecision(runLabelStr, Settings::getLabelPrecision()));
+    if (Settings::isAlwaysShown()) {
+      updateLabelText(runLabelStr, runKey);
+    } else {
+      spawnLabel(LevelUtils::getKeyByPrecision(runKey, Settings::getLabelPrecision()));
+    }
     m_fields->currentBest = this->m_level->m_newNormalPercent2.value();
   }
 }
@@ -62,8 +70,8 @@ void DCPPlayLayer::levelComplete() {
     return;
   }
 
-  const auto runLabelStr = getRunLabelString(100.f);
-  SaveHandler::incrementRun(runLabelStr);
+  const auto [runKey, runLabelStr] = getRunLabelString(100.f);
+  SaveHandler::incrementRun(runKey);
 
   auto shouldShow = true;
   if (LevelUtils::isLevelCompleted(this->m_level) && !Settings::isShownForCompleted()) shouldShow = false;
@@ -72,7 +80,11 @@ void DCPPlayLayer::levelComplete() {
 
   if (m_fields->isNoclipping) return;
 
-  if (shouldShow) spawnLabel(LevelUtils::getKeyByPrecision(runLabelStr, Settings::getLabelPrecision()));
+  if (Settings::isAlwaysShown()) {
+    updateLabelText(runLabelStr, runKey);
+  } else if (shouldShow) {
+    spawnLabel(LevelUtils::getKeyByPrecision(runKey, Settings::getLabelPrecision()));
+  }
 }
 
 void DCPPlayLayer::updateProgressbar() {
@@ -90,73 +102,50 @@ void DCPPlayLayer::removeLabel() {
   m_fields->label = nullptr;
 }
 
+RunCounterLabel* DCPPlayLayer::getEmptyLabel() {
+  return RunCounterLabel::create("(none)", "", Settings::getOpacity(), m_fields->endScale, false);
+}
+
+RunCounterLabel* DCPPlayLayer::getPopupLabel(const std::string& runKey) {
+  const auto isRun = runKey.contains('-');
+  const auto isNewBest = !isRun && this->getCurrentPercentInt() > m_fields->currentBest;
+  const auto useGoldFont = isNewBest && Settings::isNewBestGolden();
+
+  return RunCounterLabel::create(
+    runKey,
+    fmt::format("x{}", SaveHandler::deaths.at(runKey).count),
+    0.f,
+    0.f,
+    useGoldFont
+  );
+}
+
+void DCPPlayLayer::updateLabelText(const std::string& runLabelStr, const std::string& runKey) {
+  m_fields->label->updateLabel(runLabelStr, fmt::format("x{}", SaveHandler::deaths.at(runKey).count));
+}
+
 void DCPPlayLayer::spawnLabel(const std::string& labelStr) {
-  if (!Settings::isEnabled()) return;
+  if (!Settings::isEnabled() || Settings::isAlwaysShown()) return;
 
   this->removeLabel();
   m_fields->label = getPopupLabel(labelStr);
   this->getChildByID("UILayer")->addChild(m_fields->label);
 
-  log::info("Spawned label at ({}), {}°", m_fields->label->getPosition(), m_fields->label->getRotation());
-
   m_fields->label->runAction(getPopupSequence(true));
   m_fields->label->getChildByID("RunLabel")->runAction(getPopupSequence(false));
   m_fields->label->getChildByID("CountLabel")->runAction(getPopupSequence(false));
+
+  log::info("Spawned label at ({}), {}°", m_fields->label->getPosition(), m_fields->label->getRotation());
 }
 
-CCNode* DCPPlayLayer::getPopupLabel(const std::string& deathKey) {
-  const auto isRun = deathKey.contains('-');
-  const auto isNewBest = !isRun && this->getCurrentPercentInt() > m_fields->currentBest;
-  const auto useGoldFont = isNewBest && Settings::isNewBestGolden();
+void DCPPlayLayer::spawnLabel(RunCounterLabel* label) {
+  if (!Settings::isAlwaysShown()) return;
 
-  const auto labelScale = Settings::getScale() + (useGoldFont ? 0.35f : 0.f);
+  this->removeLabel();
+  m_fields->label = label;
+  this->getChildByID("UILayer")->addChild(m_fields->label);
 
-  const auto runLabel = Label::create(
-    deathKey,
-    useGoldFont ? "goldFont.fnt" : "bigFont.fnt"
-  );
-  runLabel->setID("RunLabel");
-  runLabel->setOpacity(0.f);
-  runLabel->setAnchorPoint({0.f, 0.f});
-  runLabel->setScale(labelScale);
-
-  const auto countLabel = Label::create(
-    fmt::format("x{}", SaveHandler::deaths.at(deathKey).count),
-    useGoldFont ? "goldFont.fnt" : "bigFont.fnt"
-  );
-  countLabel->setID("CountLabel");
-  countLabel->setOpacity(0.f);
-  countLabel->setAnchorPoint({0.f, 0.f});
-  countLabel->setScale(labelScale * 0.7f);
-
-  const auto labelNode = CCNode::create();
-
-  labelNode->addChild(runLabel);
-  labelNode->addChild(countLabel);
-
-  runLabel->setPosition(0.f, 0.f);
-  countLabel->setPosition(
-    runLabel->getScaledContentWidth(),
-    0.f
-  );
-
-  labelNode->setContentSize(
-    {
-      runLabel->getScaledContentWidth() + countLabel->getScaledContentWidth(),
-      std::max(
-        runLabel->getScaledContentHeight(),
-        countLabel->getScaledContentHeight()
-      )
-    }
-  );
-
-  labelNode->setID("RunCounterLabel");
-  labelNode->setPosition(Settings::getLabelPosition());
-  labelNode->setRotation(static_cast<float>(Settings::getRotation()));
-  labelNode->setScale(0.f);
-  labelNode->setAnchorPoint({0.5f, 0.5f});
-
-  return labelNode;
+  log::info("Spawned persistent label at ({}), {}°", m_fields->label->getPosition(), m_fields->label->getRotation());
 }
 
 CCSequence* DCPPlayLayer::getPopupSequence(const bool isParent) {
@@ -213,13 +202,28 @@ CCSequence* DCPPlayLayer::getPopupSequence(const bool isParent) {
   );
 }
 
-std::string DCPPlayLayer::getRunLabelString(const float& currentPercent, const float& maxClamp) {
+std::pair<std::string, std::string> DCPPlayLayer::getRunLabelString(
+  const float& currentPercent,
+  const float& maxClamp
+) {
+  const auto left = LevelUtils::formatPercent(m_fields->runStartPercent, maxClamp);
+  const auto right = LevelUtils::formatPercent(currentPercent, maxClamp);
+
   std::string labelStr;
   if (m_fields->runStartPercent > 0.f) {
-    labelStr = LevelUtils::formatPercent(m_fields->runStartPercent, maxClamp) + "-";
+    labelStr = left + "-";
   }
-  labelStr += LevelUtils::formatPercent(currentPercent, maxClamp);
-  return labelStr;
+  labelStr += right;
+
+  std::string labelWithPercentageStr = labelStr;
+  if (Settings::isPercentageIncluded()) {
+    if (m_fields->runStartPercent > 0.f) {
+      labelStr = left + "%-";
+    }
+    labelStr += right + "%";
+  }
+
+  return {labelStr, labelWithPercentageStr};
 }
 
 void DCPPlayLayer::fetchBestLabel() {
