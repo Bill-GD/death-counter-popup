@@ -13,6 +13,7 @@ public:
   static bool tryMove(const asp::fs::PathView& oldPath, const asp::fs::PathView& newPath);
   static std::vector<asp::fs::Path> getAllFiles(const asp::fs::PathView& directoryPath);
   static std::vector<asp::fs::Path> getAllDirectories(const asp::fs::PathView& directoryPath);
+  static bool tryRemoveFile(const asp::fs::PathView& filePath);
   static bool tryRemoveDirectory(const asp::fs::PathView& directoryPath);
 
   static int getDirectorySize(const asp::fs::PathView& dir);
