@@ -1,5 +1,6 @@
 #include "utils/FileUtils.hpp"
 
+#include "asp/fs/File.hpp"
 #include "asp/fs/fs.hpp"
 
 bool FileUtils::tryWriteString(const asp::fs::PathView& filePath, const std::string& value) {

@@ -234,22 +234,6 @@ void RightPanel::loadLevelInfo(std::string levelID) {
   const auto [savedID, name, link] = SaveHandler::getLevelInfoFromFile(m_selectedLevelID);
   const auto [size, lastModified] = SaveHandler::getMetadata(m_selectedLevelID);
 
-  // file_time_type (time_point<file_clock>) ->  time_point<system_clock> -> time_t -> std::tm
-  // more complicated & weird than js date fr fr
-  std::string lastModifiedStr = "N/A";
-  if (lastModified.time_since_epoch().count() > 0) {
-    if (
-      const auto sysTime = std::chrono::clock_cast<std::chrono::system_clock>(lastModified);
-      sysTime.time_since_epoch().count() > 0
-    ) {
-      const auto timeT = std::chrono::system_clock::to_time_t(sysTime);
-      lastModifiedStr = fmt::format(
-        "{:%Y-%m-%d %H:%M:%S}",
-        geode::localtime(timeT)
-      );
-    }
-  }
-
   std::string textContent;
   if (savedID.empty()) {
     textContent = fmt::format("Failed to read info of {}", levelID);
@@ -266,7 +250,7 @@ Last data update: {})",
       name.empty() ? "N/A" : name,
       link.empty() ? "N/A" : link,
       Utils::formatSizeString(size),
-      lastModifiedStr
+      lastModified.format("{:%Y-%m-%d %H:%M:%S}")
     );
   }
 
