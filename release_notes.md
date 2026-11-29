@@ -1,6 +1,5 @@
-- If current level is platformer, data won't be loaded, recorded or saved; no label will be shown
-- Mark all platformer as not load & not save
-- Add new file `info` to store level name, useful for later
-- Add `FileUtils::tryWriteString`
-- Add new extra feature: show current best in percentage label
-- Fix new best scale is smaller than normal
+- Update to Geode v6 (6.1.0) and GD 2.2091
+- Add settings for:
+  - Persistent label: Label doesn't disappear but no longer pops up
+  - Percentage: Label includes percentage symbol
+- Extract label to a component: `RunCounterLabel`

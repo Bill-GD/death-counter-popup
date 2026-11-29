@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.1.5
+
+- Update to Geode v6.1.0 and GD 2.2091
+- Add persistent label (check settings)
+- Add percentage symbol in label (check settings)
+
 ## 1.1.4
 
 - Block saving & loading for platformer levels
