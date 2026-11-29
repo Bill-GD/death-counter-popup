@@ -9,7 +9,7 @@ using namespace geode::prelude;
 
 bool DeathTrackerHandler::isSaveExists(const std::string& levelID) {
   const auto dirPath = PATH / levelID;
-  return asp::fs::exists(dirPath) && asp::fs::exists(dirPath / METADATA_FILENAME);
+  return dirPath.exists() && (dirPath / METADATA_FILENAME).exists();
 }
 
 std::set<std::string> DeathTrackerHandler::getLinkedLevels(const std::string& levelID) {
