@@ -97,6 +97,7 @@ bool RightPanel::init(float width, float controlHeight, float infoHeight, float 
   infoArea->setAnchorPoint({0.5f, 0.f});
 
   const auto scroll = ScrollLayer::create({width * 0.9f, infoHeight * 0.9f});
+  scroll->setAnchorPoint({0.f, 0.f});
   const auto scrollSize = scroll->getContentSize();
   scroll->m_contentLayer->setContentSize(scrollSize);
 
@@ -177,7 +178,7 @@ void RightPanel::onPlayButtonClicked(CCObject*) {
 }
 
 void RightPanel::onLinkingButtonClicked(CCObject* sender) {
-  const auto toggle = static_cast<CCMenuItemToggler*>(sender);
+  const auto toggle = typeinfo_cast<CCMenuItemToggler*>(sender);
   const bool wasEnabled = toggle->isToggled(); // state is before
 
   if (!wasEnabled && m_selectedLevelID.empty()) return;
@@ -250,7 +251,7 @@ Last data update: {})",
       name.empty() ? "N/A" : name,
       link.empty() ? "N/A" : link,
       Utils::formatSizeString(size),
-      lastModified.format("{:%Y-%m-%d %H:%M:%S}")
+      lastModified.format("{:%H:%M:%S %Y-%m-%d}")
     );
   }
 

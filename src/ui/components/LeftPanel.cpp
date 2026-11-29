@@ -39,6 +39,7 @@ bool LeftPanel::init(float width, float controlHeight, float listHeight, float g
   m_loadingSpinner->setVisible(false);
 
   const auto scroll = ScrollLayer::create({width - 10.f, listHeight - 4.f});
+  scroll->setAnchorPoint({0.f, 0.f});
   const auto scrollSize = scroll->getContentSize();
   scroll->m_contentLayer->setContentSize({scrollSize.width, scrollSize.height - 10.f});
   scroll->m_contentLayer->setLayout(ScrollLayer::createDefaultListLayout(5.f));

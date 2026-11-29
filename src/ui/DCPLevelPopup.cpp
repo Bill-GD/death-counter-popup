@@ -90,6 +90,7 @@ bool DCPLevelPopup::init(const std::string& levelID) {
   dataArea->setAnchorPoint({0.5f, 0.f});
 
   const auto scroll = ScrollLayer::create({displayWidth - 10.f, dataHeight - 4.f});
+  scroll->setAnchorPoint({0.f, 0.f});
   const auto scrollSize = scroll->getContentSize();
   scroll->m_contentLayer->setContentSize({scrollSize.width, scrollSize.height - 10.f});
   scroll->m_contentLayer->setLayout(ScrollLayer::createDefaultListLayout(5.f));
