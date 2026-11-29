@@ -1,6 +1,8 @@
 #pragma once
 
-#include <Geode/Geode.hpp>
+#include "Geode/Geode.hpp"
+
+#include "ui/components/RunCounterLabel.hpp"
 
 using namespace geode::prelude;
 
@@ -11,7 +13,7 @@ inline constexpr std::string_view POPUP_STYLE_FLAT = "flat";
 #include <Geode/modify/PlayLayer.hpp>
 class $modify(DCPPlayLayer, PlayLayer) {
   struct Fields {
-    CCNode* label = nullptr;
+    RunCounterLabel* label = nullptr;
     CCLabelBMFont* bestLabel = nullptr;
 
     float runStartPercent = 0;
@@ -32,10 +34,13 @@ class $modify(DCPPlayLayer, PlayLayer) {
   void updateProgressbar();
 
   void removeLabel();
-  CCNode* getPopupLabel(const std::string& deathKey);
+  RunCounterLabel* getEmptyLabel();
+  RunCounterLabel* getPopupLabel(const std::string& runKey);
+  void updateLabelText(const std::string& runLabelStr, const std::string& runKey);
   void spawnLabel(const std::string& labelStr);
+  void spawnLabel(RunCounterLabel* label);
   CCSequence* getPopupSequence(bool isParent);
-  std::string getRunLabelString(const float& currentPercent, const float& maxClamp = 100.f);
+  std::pair<std::string, std::string> getRunLabelString(const float& currentPercent, const float& maxClamp = 100.f);
 
   void fetchBestLabel();
   void updateBestPercentageLabel();
