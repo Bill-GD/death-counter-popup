@@ -120,7 +120,7 @@
     "always-show": {
       "type": "bool",
       "name": "Always Present",
-      "description": "The label is always shown and disregard popup style choice. Label transform settings will be applied when re-entering level.",
+      "description": "The label is always shown and disregards popup style choice. Label changes will be applied when label updates.",
       "default": false,
       "enable-if": "enable"
     },

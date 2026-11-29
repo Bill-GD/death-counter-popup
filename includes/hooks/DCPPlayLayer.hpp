@@ -35,12 +35,12 @@ class $modify(DCPPlayLayer, PlayLayer) {
 
   void removeLabel();
   RunCounterLabel* getEmptyLabel();
-  RunCounterLabel* getPopupLabel(const std::string& runKey);
-  void updateLabelText(const std::string& runLabelStr, const std::string& runKey);
-  void spawnLabel(const std::string& labelStr);
+  RunCounterLabel* getPopupLabel(const std::string& runKey, const std::string& runLabelStr);
+  void updateLabelText(const std::string& runKey, const std::string& runLabelStr);
+  void spawnLabel(const std::string& runKey, const std::string& runLabelStr);
   void spawnLabel(RunCounterLabel* label);
   CCSequence* getPopupSequence(bool isParent);
-  std::pair<std::string, std::string> getRunLabelString(const float& currentPercent, const float& maxClamp = 100.f);
+  std::string getRunKey(const float& currentPercent, const float& maxClamp = 100.f);
 
   void fetchBestLabel();
   void updateBestPercentageLabel();
