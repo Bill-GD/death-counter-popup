@@ -1,14 +1,18 @@
 # Changelog
 
+## 1.1.6
+
+- Fix incorrectly updating run counter data.
+
 ## 1.1.5
 
-- Update to Geode v6.1.0 and GD 2.2091
-- Add persistent label (check settings)
-- Add percentage symbol in label (check settings)
+- Update to Geode v6.1.0 and GD 2.2091.
+- Add persistent label (check settings).
+- Add percentage symbol in label (check settings).
 
 ## 1.1.4
 
-- Block saving & loading for platformer levels
+- Block saving & loading for platformer levels.
 - Add extra file for level name (for later or when you want to manually edit data).
 - Fix new best label is smaller than normal.
 - Extra feature: show current best in percentage label.

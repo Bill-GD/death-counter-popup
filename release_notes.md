@@ -1,5 +1,1 @@
-- Update to Geode v6 (6.1.0) and GD 2.2091
-- Add settings for:
-  - Persistent label: Label doesn't disappear but no longer pops up
-  - Percentage: Label includes percentage symbol
-- Extract label to a component: `RunCounterLabel`
+- Fix not saving/updating most precise variant.

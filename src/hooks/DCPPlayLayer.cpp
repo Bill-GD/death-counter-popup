@@ -55,11 +55,15 @@ void DCPPlayLayer::destroyPlayer(PlayerObject* player, GameObject* gameObject) {
 
     if (LevelUtils::isLevelCompleted(this->m_level) && !Settings::isShownForCompleted()) return;
 
-    const auto runLabelStr = Settings::isPercentageIncluded() ? LevelUtils::addPercentageSymbol(runKey) : runKey;
+    const auto precisionRunKey = LevelUtils::getKeyByPrecision(runKey, Settings::getLabelPrecision());
+    const auto runLabelStr = Settings::isPercentageIncluded()
+                               ? LevelUtils::addPercentageSymbol(precisionRunKey)
+                               : precisionRunKey;
+
     if (Settings::isAlwaysShown()) {
-      updateLabelText(runKey, runLabelStr);
+      updateLabelText(precisionRunKey, runLabelStr);
     } else {
-      spawnLabel(runKey, runLabelStr);
+      spawnLabel(precisionRunKey, runLabelStr);
     }
     m_fields->currentBest = this->m_level->m_newNormalPercent2.value();
   }
@@ -81,11 +85,15 @@ void DCPPlayLayer::levelComplete() {
 
   if (m_fields->isNoclipping) return;
 
-  const auto runLabelStr = Settings::isPercentageIncluded() ? LevelUtils::addPercentageSymbol(runKey) : runKey;
+  const auto precisionRunKey = LevelUtils::getKeyByPrecision(runKey, Settings::getLabelPrecision());
+  const auto runLabelStr = Settings::isPercentageIncluded()
+                             ? LevelUtils::addPercentageSymbol(precisionRunKey)
+                             : precisionRunKey;
+
   if (Settings::isAlwaysShown()) {
-    updateLabelText(runKey, runLabelStr);
+    updateLabelText(precisionRunKey, runLabelStr);
   } else if (shouldShow) {
-    spawnLabel(runKey, runLabelStr);
+    spawnLabel(precisionRunKey, runLabelStr);
   }
 }
 
@@ -223,7 +231,7 @@ std::string DCPPlayLayer::getRunKey(const float& currentPercent, const float& ma
     runKey = LevelUtils::formatPercent(m_fields->runStartPercent, maxClamp) + "-";
   }
   runKey += LevelUtils::formatPercent(currentPercent, maxClamp);
-  return LevelUtils::getKeyByPrecision(runKey, Settings::getLabelPrecision());
+  return runKey;
 }
 
 void DCPPlayLayer::fetchBestLabel() {
