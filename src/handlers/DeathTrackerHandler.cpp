@@ -1,5 +1,6 @@
 #include "handlers/DeathTrackerHandler.hpp"
 
+#include "asp/fs/fs.hpp"
 #include "utils/FileUtils.hpp"
 #include "utils/LevelUtils.hpp"
 #include "utils/Utils.hpp"
@@ -8,7 +9,7 @@ using namespace geode::prelude;
 
 bool DeathTrackerHandler::isSaveExists(const std::string& levelID) {
   const auto dirPath = PATH / levelID;
-  return std::filesystem::exists(dirPath) && std::filesystem::exists(dirPath / METADATA_FILENAME);
+  return asp::fs::exists(dirPath) && asp::fs::exists(dirPath / METADATA_FILENAME);
 }
 
 std::set<std::string> DeathTrackerHandler::getLinkedLevels(const std::string& levelID) {

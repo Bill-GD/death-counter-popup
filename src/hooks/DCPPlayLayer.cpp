@@ -7,14 +7,14 @@
 
 using namespace geode::prelude;
 
-bool DCPPlayLayer::init(GJGameLevel* level, const bool useReplay, const bool dontCreateObject) {
+bool DCPPlayLayer::init(GJGameLevel* level, const bool dontCreateObject) {
   if (level->m_levelType == GJLevelType::Main) {
     SaveHandler::setLevel(level);
     SaveHandler::loadSaveData();
   }
   m_fields->currentBest = level->m_newNormalPercent2.value();
 
-  const auto res = PlayLayer::init(level, useReplay, dontCreateObject);
+  const auto res = PlayLayer::init(level, dontCreateObject);
   m_fields->runStartPercent = getActualCurrentPercent();
   return res;
 }

@@ -1,6 +1,6 @@
 #include "utils/LevelUtils.hpp"
 
-#include "cvolton.level-id-api/include/EditorIDs.hpp"
+#include "cvolton.level-id-api/EditorIDs.hpp"
 #include "utils/Constants.hpp"
 #include "utils/Utils.hpp"
 

@@ -1,5 +1,6 @@
 #include "handlers/SaveHandler.hpp"
 
+#include "asp/fs/fs.hpp"
 #include "handlers/DataMigrationHandler.hpp"
 #include "handlers/DeathTrackerHandler.hpp"
 #include "utils/FileUtils.hpp"
@@ -25,12 +26,12 @@ void SaveHandler::setLevel(GJGameLevel* level) {
   currentLevelType = level->m_levelType;
 }
 
-std::filesystem::path SaveHandler::getLevelPath(const std::string& levelID) {
+asp::fs::Path SaveHandler::getLevelPath(const std::string& levelID) {
   return PATH / levelID / "data";
 }
 
 bool SaveHandler::isSaveExists(const std::string& levelID) {
-  return std::filesystem::exists(getLevelPath(levelID));
+  return asp::fs::exists(getLevelPath(levelID));
 }
 
 /** @param runKey This key is the most precise variant */
@@ -78,12 +79,17 @@ DeathCounter SaveHandler::getSavedData(const std::string& levelID) {
 DeathCounter SaveHandler::getLatestLinkedData() {
   const auto linkedLevels = DeathTrackerHandler::getLinkedLevels(currentLevelID);
 
-  std::vector<std::pair<std::string, std::filesystem::file_time_type>> linkedLevelFiles = {};
+  std::vector<std::pair<std::string, asp::SystemTime>> linkedLevelFiles = {};
   for (const auto& linkedLevelID : linkedLevels) {
     if (!isSaveExists(linkedLevelID)) continue;
+    const auto metadataRes = getLevelPath(linkedLevelID).metadata();
+    if (metadataRes.isErr()) {
+      log::error("Couldn't read metadata of level ({})", linkedLevelID);
+      continue;
+    }
     linkedLevelFiles.emplace_back(
       linkedLevelID,
-      std::filesystem::last_write_time(getLevelPath(linkedLevelID))
+      metadataRes.unwrap().modifiedAt.value_or(asp::SystemTime{})
     );
   }
 

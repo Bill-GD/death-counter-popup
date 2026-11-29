@@ -6,9 +6,9 @@
 using namespace geode::prelude;
 
 class DeathTrackerHandler {
-  const static inline auto PATH = Mod::get()->getSaveDir().parent_path() / "elohmrow.death_tracker" / "levels";
-  const static inline auto METADATA_FILENAME = "metadata";
-  const static inline auto GENERAL_FILENAME = "general.dt";
+  const static inline auto PATH = Mod::get()->getSaveDir().parent().value() / "elohmrow.death_tracker" / "levels";
+  static constexpr auto METADATA_FILENAME = "metadata";
+  static constexpr auto GENERAL_FILENAME = "general.dt";
 
 public:
   static bool isSaveExists(const std::string& levelID);

@@ -80,10 +80,10 @@ void DataMigrationHandler::migrateLevel(const std::string& levelID) {
 
 bool DataMigrationHandler::migrateAll() {
   const auto files = FileUtils::getAllFiles(SaveHandler::PATH);
-  const std::vector<std::filesystem::path> jsonFiles = ranges::filter(
+  const std::vector<asp::fs::Path> jsonFiles = ranges::filter(
     files,
     [](auto const& file) {
-      return file.extension().string() == ".json";
+      return file.extension().value_or("") == ".json";
     }
   );
 
@@ -93,7 +93,7 @@ bool DataMigrationHandler::migrateAll() {
   }
 
   for (const auto& filePath : jsonFiles) {
-    const auto levelID = filePath.stem().string();
+    const auto levelID = std::string(filePath.stem().value_or(""));
     migrateLevel(levelID);
   }
   return true;
