@@ -16,27 +16,14 @@ bool DCPEditLevelLayer::init(GJGameLevel* level) {
   }
 
   if (Settings::popupButtonShown()) {
-    const auto infoButtonMenu = getChildByID("info-button-menu");
+    const auto levelActionsMenu = getChildByID("level-actions-menu");
+    if (!levelActionsMenu) return true;
 
-    const auto dtButton = infoButtonMenu->getChildByID("dt-skull-button");
-    const auto infoButton = infoButtonMenu->getChildByID("info-button");
-    const auto settingsButton = infoButtonMenu->getChildByID("settings-button");
-    if (!infoButton || !settingsButton) return true;
+    const auto dcpButton = DCPDataViewerButton::create(0.7f);
+    if (!dcpButton) return true;
 
-    const auto dcpButton = DCPDataViewerButton::create(0.75f);
-    infoButtonMenu->addChild(dcpButton);
-
-    if (LevelUtils::isModLoaded("elohmrow.death_tracker") && dtButton) {
-      dcpButton->setPosition({dtButton->getPositionX(), settingsButton->getPositionY()});
-    } else {
-      dcpButton->setPosition(
-        {
-          infoButton->getPositionX() + dcpButton->getScaledContentWidth(),
-          infoButton->getPositionY()
-        }
-      );
-    }
-    infoButtonMenu->updateLayout();
+    levelActionsMenu->addChild(dcpButton);
+    levelActionsMenu->updateLayout();
   }
 
   return true;
