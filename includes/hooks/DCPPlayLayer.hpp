@@ -24,7 +24,7 @@ class $modify(DCPPlayLayer, PlayLayer) {
     Fields() {}
   };
 
-  bool init(GJGameLevel* level, bool useReplay, bool dontCreateObject);
+  bool init(GJGameLevel* level, bool dontCreateObject);
   void onQuit();
   void resetLevel() override;
   void destroyPlayer(PlayerObject* player, GameObject* gameObject) override;

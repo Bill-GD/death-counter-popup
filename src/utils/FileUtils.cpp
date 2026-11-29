@@ -1,6 +1,8 @@
 #include "utils/FileUtils.hpp"
 
-bool FileUtils::tryWriteString(const std::filesystem::path& filePath, const std::string& value) {
+#include "asp/fs/fs.hpp"
+
+bool FileUtils::tryWriteString(const asp::fs::PathView& filePath, const std::string& value) {
   for (int i = 0; i < 3; ++i) {
     auto res = file::writeString(filePath, value);
     if (res.isOk()) {
@@ -11,11 +13,11 @@ bool FileUtils::tryWriteString(const std::filesystem::path& filePath, const std:
   return false;
 }
 
-bool FileUtils::tryWrite(const std::filesystem::path& filePath, const matjson::Value& value) {
+bool FileUtils::tryWrite(const asp::fs::PathView& filePath, const matjson::Value& value) {
   return tryWriteString(filePath, value.dump(matjson::NO_INDENTATION));
 }
 
-std::pair<bool, matjson::Value> FileUtils::tryRead(const std::filesystem::path& filePath) {
+std::pair<bool, matjson::Value> FileUtils::tryRead(const asp::fs::PathView& filePath) {
   for (int i = 0; i < 3; ++i) {
     auto res = file::readJson(filePath);
     if (res.isOk()) {
@@ -26,7 +28,7 @@ std::pair<bool, matjson::Value> FileUtils::tryRead(const std::filesystem::path& 
   return {false, {}};
 }
 
-std::pair<bool, std::string> FileUtils::tryReadString(const std::filesystem::path& filePath) {
+std::pair<bool, std::string> FileUtils::tryReadString(const asp::fs::PathView& filePath) {
   for (int i = 0; i < 3; ++i) {
     auto res = file::readString(filePath);
     if (res.isOk()) {
@@ -37,18 +39,15 @@ std::pair<bool, std::string> FileUtils::tryReadString(const std::filesystem::pat
   return {false, ""};
 }
 
-bool FileUtils::tryMove(const std::filesystem::path& oldPath, const std::filesystem::path& newPath) {
-  std::error_code ec;
-  std::filesystem::rename(oldPath, newPath, ec);
-
-  if (ec) {
-    log::error("Failed to move file: {}", ec.message());
+bool FileUtils::tryMove(const asp::fs::PathView& oldPath, const asp::fs::PathView& newPath) {
+  if (const auto res = asp::fs::move(oldPath, newPath); res.isErr()) {
+    log::error("Failed to move file: {}", res.unwrapErr().message());
     return false;
   }
   return true;
 }
 
-std::vector<std::filesystem::path> FileUtils::getAllFiles(const std::filesystem::path& directoryPath) {
+std::vector<asp::fs::Path> FileUtils::getAllFiles(const asp::fs::PathView& directoryPath) {
   const auto res = file::readDirectory(directoryPath);
   if (res.isErr()) {
     log::warn("Read directory failed: {}", res.unwrapErr());
@@ -58,7 +57,7 @@ std::vector<std::filesystem::path> FileUtils::getAllFiles(const std::filesystem:
   return ranges::filter(
     files,
     [](auto const& file) {
-      return std::filesystem::is_regular_file(file);
+      return file.isFile();
     }
   );
 }

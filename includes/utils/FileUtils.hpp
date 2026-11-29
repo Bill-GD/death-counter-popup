@@ -6,10 +6,10 @@ using namespace geode::prelude;
 
 class FileUtils {
 public:
-  static bool tryWriteString(const std::filesystem::path& filePath, const std::string& value);
-  static bool tryWrite(const std::filesystem::path& filePath, const matjson::Value& value);
-  static std::pair<bool, matjson::Value> tryRead(const std::filesystem::path& filePath);
-  static std::pair<bool, std::string> tryReadString(const std::filesystem::path& filePath);
-  static bool tryMove(const std::filesystem::path& oldPath, const std::filesystem::path& newPath);
-  static std::vector<std::filesystem::path> getAllFiles(const std::filesystem::path& directoryPath);
+  static bool tryWriteString(const asp::fs::PathView& filePath, const std::string& value);
+  static bool tryWrite(const asp::fs::PathView& filePath, const matjson::Value& value);
+  static std::pair<bool, matjson::Value> tryRead(const asp::fs::PathView& filePath);
+  static std::pair<bool, std::string> tryReadString(const asp::fs::PathView& filePath);
+  static bool tryMove(const asp::fs::PathView& oldPath, const asp::fs::PathView& newPath);
+  static std::vector<asp::fs::Path> getAllFiles(const asp::fs::PathView& directoryPath);
 };

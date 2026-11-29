@@ -11,7 +11,7 @@ class SaveHandler {
   static std::string currentLevelName;
   static std::string currentLevelID;
 
-  static std::filesystem::path getLevelPath(const std::string& levelID);
+  static asp::fs::Path getLevelPath(const std::string& levelID);
   static bool isSaveExists(const std::string& levelID);
 
   static DeathCounter getSavedData(const std::string& levelID);
