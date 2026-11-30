@@ -8,7 +8,7 @@
   },
   "id": "billgd.death_counter_popup",
   "name": "Death Counter Popup",
-  "version": "v1.1.7",
+  "version": "v1.1.8",
   "developer": "BillGD",
   "description": "Shows a text popup of a run counter",
   "settings": {
@@ -28,6 +28,13 @@
       "description": "The popup text will be golden if it's a new best (only applicable to runs from 0)",
       "default": true,
       "enable-if": "enable"
+    },
+    "exclude-golden-for-count": {
+      "type": "bool",
+      "name": "Exclude Golden for Count",
+      "description": "Exclude golden font for count part in label",
+      "default": false,
+      "enable-if": "gold-new-best"
     },
     "show-for-completed": {
       "type": "bool",

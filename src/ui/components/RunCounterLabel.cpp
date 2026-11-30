@@ -20,7 +20,7 @@ RunCounterLabel* RunCounterLabel::create(
 }
 
 void RunCounterLabel::updateLabel(const std::string& runText, const std::string& countText, bool useGoldFont) {
-  const auto labelScale = Settings::getScale() + (useGoldFont ? 0.35f : 0.f);
+  const auto labelScale = Settings::getScale() + (useGoldFont ? 0.15f : 0.f);
   const auto font = useGoldFont ? "goldFont.fnt" : "bigFont.fnt";
 
   m_runLabel->setText(runText);
@@ -29,9 +29,10 @@ void RunCounterLabel::updateLabel(const std::string& runText, const std::string&
   m_runLabel->setOpacity(Settings::getOpacity());
 
   m_countLabel->setText(countText);
-  m_runLabel->setFont(font);
+  if (Settings::isGoldenExcludedForCount() && useGoldFont) m_countLabel->setFont("bigFont.fnt");
+  else m_countLabel->setFont(font);
   m_countLabel->setScale(labelScale * 0.7f);
-  m_runLabel->setOpacity(Settings::getOpacity());
+  m_countLabel->setOpacity(Settings::getOpacity());
 
   m_countLabel->setPositionX(m_runLabel->getScaledContentWidth());
   setContentSize(
