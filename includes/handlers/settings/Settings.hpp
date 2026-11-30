@@ -19,6 +19,7 @@ class Settings {
   static bool alwaysShow;
   static bool includePercentage;
   static bool excludeGoldenForCount;
+  static bool vanillaPercentageGoldenBest;
 
 public:
   static void init();
@@ -38,6 +39,7 @@ public:
   static void setAlwaysShow(bool value);
   static void setIncludePercentage(bool value);
   static void setExcludeGoldenForCount(bool value);
+  static void setVanillaPercentageGoldenBest(bool value);
 
   static bool isEnabled();
   static bool isNewBestGolden();
@@ -52,4 +54,5 @@ public:
   static bool isAlwaysShown();
   static bool isPercentageIncluded();
   static bool isGoldenExcludedForCount();
+  static bool isVanillaPercentageGoldenBest();
 };
