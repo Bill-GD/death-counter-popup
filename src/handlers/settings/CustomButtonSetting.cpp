@@ -24,7 +24,7 @@ Result<std::shared_ptr<SettingV3>> CustomButtonSetting::parse(
   matjson::Value const& json
 ) {
   const auto res = std::make_shared<CustomButtonSetting>();
-  auto root = checkJson(json, "MigrateButtonSetting");
+  auto root = checkJson(json, "CustomButtonSetting");
 
   res->init(key, modID, root);
   res->parseNameAndDescription(root);
@@ -59,7 +59,8 @@ bool CustomButtonSettingNode::init(const std::shared_ptr<CustomButtonSetting>& s
     this,
     menu_selector(CustomButtonSettingNode::onButton)
   );
-  this->getButtonMenu()->addChildAtPosition(m_button, Anchor::Center);
+  const auto innerButtonMenu = CCMenu::createWithItem(m_button);
+  this->getButtonMenu()->addChildAtPosition(innerButtonMenu, Anchor::Center);
   this->getButtonMenu()->setContentWidth(60);
   this->getButtonMenu()->updateLayout();
   this->updateState(nullptr);

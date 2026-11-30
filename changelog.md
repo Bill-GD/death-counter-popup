@@ -3,6 +3,7 @@
 ## 1.1.8
 
 - Fix persistent label font is not updated properly (add settings option for this).
+- Fix custom settings button not working.
 
 ## 1.1.7
 
