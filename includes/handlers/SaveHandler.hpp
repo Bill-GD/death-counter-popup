@@ -1,9 +1,12 @@
 #pragma once
 
 #include "Geode/Geode.hpp"
+#include "types/LevelInfo.hpp"
 #include "types/types.hpp"
 
 using namespace geode::prelude;
+
+enum class SavePathType { DIR, DATA, INFO, LINK };
 
 class SaveHandler {
   static bool shouldLoad;
@@ -11,13 +14,14 @@ class SaveHandler {
   static std::string currentLevelName;
   static std::string currentLevelID;
 
-  static asp::fs::Path getLevelPath(const std::string& levelID);
-  static bool isSaveExists(const std::string& levelID);
+  static asp::fs::Path getLevelPath(const std::string& levelID, SavePathType type);
+  static bool pathExists(const std::string& levelID, SavePathType type);
 
   static DeathCounter getSavedData(const std::string& levelID);
   static DeathCounter getLatestLinkedData();
 
-  static std::map<std::string, std::string> getLevelInfo();
+  static LevelInfo getLevelInfo();
+  static void saveCurrentLevelInfo();
 
 public:
   const static inline auto PATH = Mod::get()->getSaveDir() / "levels";
@@ -28,4 +32,6 @@ public:
   static void incrementRun(const std::string& runKey);
   static void loadSaveData();
   static void saveData();
+
+  static LevelInfoFromFileResult getLevelInfoFromFile(const std::string& levelID);
 };
