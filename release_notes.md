@@ -1,1 +1,1 @@
-- Fix checking file extension incorrectly with `asp::fs`.
+- Fix not updating count label for persistent label
