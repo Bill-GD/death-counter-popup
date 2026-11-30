@@ -2,7 +2,9 @@
 
 ## 1.1.8
 
-- Current best labels now have decimal (actual decimal value is saved & loaded), aplied to pause menu as well.
+- Add extra feature: golden new best for vanilla percentage.
+- Current best percentage label now have decimal (value is saved & loaded).
+- Add setting option for decimal pause menu percentages (both new & legacy progress).
 - Reduce current best label update frequency.
 - Fix persistent label font is not updated properly (add settings option for this).
 - Fix custom settings button not working.

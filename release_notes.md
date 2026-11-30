@@ -1,5 +1,6 @@
 - Add percentage golden new best extra feature
-- Current best labels now have decimal (decimal value is saved)
+- Current best label now have decimal (decimal value is saved)
+- Pause menu best labels decimal is toggleable in settings
 - Fix not updating count label for persistent label
 - Fix custom settings button not working
 - Only update current best label when loaded level or new best achieved
