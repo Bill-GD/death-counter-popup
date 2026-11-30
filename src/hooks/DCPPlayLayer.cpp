@@ -4,6 +4,7 @@
 #include "handlers/SaveHandler.hpp"
 #include "handlers/settings/Settings.hpp"
 #include "ui/components/RunCounterLabel.hpp"
+#include "utils/Constants.hpp"
 #include "utils/LevelUtils.hpp"
 
 using namespace geode::prelude;
@@ -99,6 +100,10 @@ void DCPPlayLayer::levelComplete() {
 
 void DCPPlayLayer::updateProgressbar() {
   PlayLayer::updateProgressbar();
+  if (Settings::isVanillaPercentageGoldenBest()) {
+    fetchVanillaPercentageScale();
+    applyGoldenBestToVanillaPercentage();
+  }
   if (Settings::bestPercentageShown()) {
     fetchBestLabel();
     updateBestPercentageLabel();
@@ -268,6 +273,28 @@ void DCPPlayLayer::updateBestPercentageLabel() {
       m_fields->currentBest
     ).c_str()
   );
+}
+
+void DCPPlayLayer::fetchVanillaPercentageScale() {
+  if (!Settings::isVanillaPercentageGoldenBest() || m_fields->percentageScaleFetched || !m_percentageLabel) {
+    return;
+  }
+  m_fields->percentageScale = m_percentageLabel->getScale();
+  m_fields->percentageScaleFetched = true;
+}
+
+void DCPPlayLayer::applyGoldenBestToVanillaPercentage() {
+  if (!Settings::isVanillaPercentageGoldenBest() || !m_fields->percentageScaleFetched || !m_percentageLabel) {
+    return;
+  }
+
+  if (getActualCurrentPercent() > m_fields->currentBest) {
+    m_percentageLabel->setFntFile("goldFont.fnt");
+    m_percentageLabel->setScale(m_fields->percentageScale + Constants::GOLD_FONT_SCALE_OFFSET);
+  } else {
+    m_percentageLabel->setFntFile("bigFont.fnt");
+    m_percentageLabel->setScale(m_fields->percentageScale);
+  }
 }
 
 // shout out to eclipse mod (i think) for figuring out timestamp is level frame count (240)

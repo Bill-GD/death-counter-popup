@@ -40,6 +40,20 @@
       "type": "bool",
       "name": "Show for Completed levels",
       "description": "The popup text will be shown even if the level is completed",
+      "default": true,
+      "enable-if": "enable"
+    },
+    "include-percentage": {
+      "type": "bool",
+      "name": "Percentage symbol in label",
+      "description": "The label includes percentage symbol.",
+      "default": false,
+      "enable-if": "enable"
+    },
+    "always-show": {
+      "type": "bool",
+      "name": "Always Present",
+      "description": "The label is always shown and disregards popup style choice. Label changes will be applied when label updates.",
       "default": false,
       "enable-if": "enable"
     },
@@ -117,20 +131,6 @@
       "max": 1,
       "enable-if": "enable"
     },
-    "include-percentage": {
-      "type": "bool",
-      "name": "Percentage symbol in label",
-      "description": "The label includes percentage symbol.",
-      "default": false,
-      "enable-if": "enable"
-    },
-    "always-show": {
-      "type": "bool",
-      "name": "Always Present",
-      "description": "The label is always shown and disregards popup style choice. Label changes will be applied when label updates.",
-      "default": false,
-      "enable-if": "enable"
-    },
     "popup-style": {
       "type": "string",
       "name": "Popup Style",
@@ -157,6 +157,12 @@
       "type": "bool",
       "name": "Show Best in Percentage",
       "description": "Show current level best in percentage label next to percentage label",
+      "default": false
+    },
+    "vanilla-percentage-golden-best": {
+      "type": "bool",
+      "name": "Golden Best for Vanilla Percentage",
+      "description": "Show the vanilla percentage in gold when it is a new best",
       "default": false
     }
   },

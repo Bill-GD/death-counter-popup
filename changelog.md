@@ -6,6 +6,7 @@
 
 ## 1.1.7
 
+- Add extra feature: golden new best percentage.
 - Fix file extension checking (me missing a big red box in migration docs).
 
 ## 1.1.6

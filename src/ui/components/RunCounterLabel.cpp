@@ -1,6 +1,7 @@
 #include "ui/components/RunCounterLabel.hpp"
 
 #include "handlers/settings/Settings.hpp"
+#include "utils/Constants.hpp"
 
 RunCounterLabel* RunCounterLabel::create(
   const std::string& runText,
@@ -19,8 +20,8 @@ RunCounterLabel* RunCounterLabel::create(
   return nullptr;
 }
 
-void RunCounterLabel::updateLabel(const std::string& runText, const std::string& countText, bool useGoldFont) {
-  const auto labelScale = Settings::getScale() + (useGoldFont ? 0.15f : 0.f);
+void RunCounterLabel::updateLabel(const std::string& runText, const std::string& countText, const bool useGoldFont) {
+  const auto labelScale = Settings::getScale() + (useGoldFont ? Constants::GOLD_FONT_SCALE_OFFSET : 0.f);
   const auto font = useGoldFont ? "goldFont.fnt" : "bigFont.fnt";
 
   m_runLabel->setText(runText);

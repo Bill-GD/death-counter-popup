@@ -23,6 +23,8 @@ class $modify(DCPPlayLayer, PlayLayer) {
 
     bool isNoclipping = false;
     CCObject* currentAttemptGameObject = nullptr;
+    float percentageScale = 1.f;
+    bool percentageScaleFetched = false;
     Fields() {}
   };
 
@@ -44,5 +46,7 @@ class $modify(DCPPlayLayer, PlayLayer) {
 
   void fetchBestLabel();
   void updateBestPercentageLabel();
+  void fetchVanillaPercentageScale();
+  void applyGoldenBestToVanillaPercentage();
   static float getActualCurrentPercent();
 };
