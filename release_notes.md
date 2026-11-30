@@ -2,3 +2,4 @@
 - Current best label now has decimal (saved)
 - Fix not updating count label for persistent label
 - Fix custom settings button not working
+- Only update current best label when loaded level or new best achieved

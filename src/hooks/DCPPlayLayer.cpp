@@ -25,6 +25,13 @@ bool DCPPlayLayer::init(GJGameLevel* level, const bool dontCreateObject) {
   if (Settings::isAlwaysShown()) {
     spawnLabel(getEmptyLabel());
   }
+  listenForSettingChanges<int>(
+    "label-precision",
+    [this](const int value) {
+      m_fields->currentBestLabelUpdated = false;
+      updateBestPercentageLabel(value);
+    }
+  );
   return res;
 }
 
@@ -252,6 +259,9 @@ void DCPPlayLayer::updateCurrentBest() {
   if (m_fields->runEndPercent > m_fields->currentBest) {
     m_fields->currentBest = m_fields->runEndPercent;
     SaveHandler::saveCurrentBest(m_fields->runEndPercent);
+
+    m_fields->currentBestLabelUpdated = false;
+    updateBestPercentageLabel();
   }
 }
 
@@ -280,18 +290,26 @@ void DCPPlayLayer::fetchBestLabel() {
   );
 }
 
-void DCPPlayLayer::updateBestPercentageLabel() {
-  if (!Settings::bestPercentageShown() || !m_percentageLabel || !m_fields->bestLabel) return;
+void DCPPlayLayer::updateBestPercentageLabel(int overridePrecision) {
+  if (
+    !Settings::bestPercentageShown() ||
+    !m_percentageLabel ||
+    !m_fields->bestLabel ||
+    m_fields->currentBestLabelUpdated
+  ) {
+    return;
+  }
 
   m_fields->bestLabel->setString(
     fmt::format(
       "/ {}%",
       LevelUtils::getKeyByPrecision(
         LevelUtils::formatPercent(m_fields->currentBest),
-        Settings::getLabelPrecision()
+        overridePrecision > -1 ? overridePrecision : Settings::getLabelPrecision()
       )
     ).c_str()
   );
+  m_fields->currentBestLabelUpdated = true;
 }
 
 void DCPPlayLayer::fetchVanillaPercentageScale() {
