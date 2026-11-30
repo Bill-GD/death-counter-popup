@@ -2,6 +2,7 @@
 
 ## 1.1.8
 
+- Current best label now has decimal (actual decimal value is saved & loaded).
 - Fix persistent label font is not updated properly (add settings option for this).
 - Fix custom settings button not working.
 

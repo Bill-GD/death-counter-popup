@@ -6,7 +6,7 @@
 
 using namespace geode::prelude;
 
-enum class SavePathType { DIR, DATA, INFO, LINK };
+enum class SavePathType { DIR, DATA, INFO, LINK, BEST };
 
 class SaveHandler {
   static bool shouldLoad;
@@ -33,5 +33,7 @@ public:
   static void loadSaveData();
   static void saveData();
 
+  static void saveCurrentBest(float percent);
+  static float getSavedCurrentBest();
   static LevelInfoFromFileResult getLevelInfoFromFile(const std::string& levelID);
 };

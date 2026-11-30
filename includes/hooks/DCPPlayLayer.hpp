@@ -17,7 +17,8 @@ class $modify(DCPPlayLayer, PlayLayer) {
     CCLabelBMFont* bestLabel = nullptr;
 
     float runStartPercent = 0;
-    int currentBest = 0;
+    float runEndPercent = 0;
+    float currentBest = 0;
 
     const float endScale = 0.65f;
 
@@ -44,6 +45,7 @@ class $modify(DCPPlayLayer, PlayLayer) {
   CCSequence* getPopupSequence(bool isParent);
   std::string getRunKey(const float& currentPercent, const float& maxClamp = 100.f);
 
+  void updateCurrentBest();
   void fetchBestLabel();
   void updateBestPercentageLabel();
   void fetchVanillaPercentageScale();

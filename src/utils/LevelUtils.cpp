@@ -26,7 +26,7 @@ GJLevelType LevelUtils::stringToLevelType(const std::string& typeString) {
 
 std::string LevelUtils::formatPercent(const float& percent, const float& maxClamp) {
   const auto clampedPercent = std::clamp(percent, 0.f, maxClamp);
-  const auto num = std::pow(10.f, Constants::MAX_PRECISION);
+  const auto num = std::pow(10.0, Constants::MAX_PRECISION);
   const auto truncated = std::trunc(clampedPercent * num) / num;
   return fmt::format("{:.{}f}", truncated, Constants::MAX_PRECISION);
 }
