@@ -4,6 +4,7 @@
 #include "handlers/DataMigrationHandler.hpp"
 #include "handlers/DeathTrackerHandler.hpp"
 #include "types/LevelInfo.hpp"
+#include "utils/Constants.hpp"
 #include "utils/FileUtils.hpp"
 #include "utils/LevelUtils.hpp"
 #include "utils/Utils.hpp"
@@ -32,6 +33,7 @@ asp::fs::Path SaveHandler::getLevelPath(const std::string& levelID, const SavePa
     case SavePathType::DATA: return PATH / levelID / "data";
     case SavePathType::INFO: return PATH / levelID / "info";
     case SavePathType::LINK: return PATH / levelID / "link";
+    case SavePathType::BEST: return PATH / levelID / "best";
     case SavePathType::DIR:
     default: return PATH / levelID;
   }
@@ -72,7 +74,7 @@ void SaveHandler::incrementRun(const std::string& runKey) {
 
 DeathCounter SaveHandler::getSavedData(const std::string& levelID) {
   if (!pathExists(levelID, SavePathType::DATA)) {
-    (void)asp::fs::createDirAll(PATH / levelID);
+    (void)asp::fs::createDirAll(getLevelPath(levelID, SavePathType::DIR));
     return {};
   }
 
@@ -177,6 +179,28 @@ void SaveHandler::saveData() {
     return;
   }
   log::info("Saved data for level '{}' (id={})", currentLevelName, currentLevelID);
+}
+
+void SaveHandler::saveCurrentBest(float percent) {
+  if (currentLevelID.empty()) return;
+  log::info("Saving new best of level {}", currentLevelID);
+  const auto success = FileUtils::tryWriteString(
+    getLevelPath(currentLevelID, SavePathType::BEST),
+    LevelUtils::formatPercent(percent)
+  );
+  log::info("Save best for level {}: {}", currentLevelID, success);
+}
+
+float SaveHandler::getSavedCurrentBest() {
+  if (currentLevelID.empty()) return 0.f;
+
+  const auto [success, percentStr] = FileUtils::tryReadString(
+    getLevelPath(currentLevelID, SavePathType::BEST)
+  );
+  if (!success) return 0.f;
+  const auto parseRes = utils::numFromString<float>(percentStr);
+  if (parseRes.isErr()) return 0.f;
+  return parseRes.unwrap();
 }
 
 LevelInfoFromFileResult SaveHandler::getLevelInfoFromFile(const std::string& levelID) {

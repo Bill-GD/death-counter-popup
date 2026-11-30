@@ -1,3 +1,4 @@
 - Add percentage golden new best extra feature
+- Current best label now has decimal (saved)
 - Fix not updating count label for persistent label
-- Fix custom settings button not working ()
+- Fix custom settings button not working
