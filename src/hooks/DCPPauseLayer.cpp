@@ -7,7 +7,7 @@
 void DCPPauseLayer::customSetup() {
   PauseLayer::customSetup();
 
-  if (Settings::bestPercentageShown()) {
+  if (Settings::isPauseMenuPercentageDecimal()) {
     const auto normalProgressNode = m_mainLayer->getChildByID("normal-progress-label");
     const auto bestLabelNode = m_mainLayer->getChildByID("best-label");
     if (!normalProgressNode && !bestLabelNode) return;

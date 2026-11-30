@@ -164,6 +164,12 @@
       "name": "Golden Best for Vanilla Percentage",
       "description": "Show the vanilla percentage in gold when it is a new best",
       "default": false
+    },
+    "pause-menu-decimal-percentage": {
+      "type": "bool",
+      "name": "Pause Menu Decimal Percentage",
+      "description": "Show saved decimal value in the pause menu percentages using Label Precision",
+      "default": true
     }
   },
   "resources": {
