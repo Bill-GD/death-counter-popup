@@ -3,6 +3,7 @@
 #include "asp/fs/fs.hpp"
 #include "handlers/DataMigrationHandler.hpp"
 #include "handlers/DeathTrackerHandler.hpp"
+#include "types/LevelInfo.hpp"
 #include "utils/FileUtils.hpp"
 #include "utils/LevelUtils.hpp"
 #include "utils/Utils.hpp"
@@ -26,12 +27,18 @@ void SaveHandler::setLevel(GJGameLevel* level) {
   currentLevelType = level->m_levelType;
 }
 
-asp::fs::Path SaveHandler::getLevelPath(const std::string& levelID) {
-  return PATH / levelID / "data";
+asp::fs::Path SaveHandler::getLevelPath(const std::string& levelID, const SavePathType type) {
+  switch (type) {
+    case SavePathType::DATA: return PATH / levelID / "data";
+    case SavePathType::INFO: return PATH / levelID / "info";
+    case SavePathType::LINK: return PATH / levelID / "link";
+    case SavePathType::DIR:
+    default: return PATH / levelID;
+  }
 }
 
-bool SaveHandler::isSaveExists(const std::string& levelID) {
-  return getLevelPath(levelID).exists();
+bool SaveHandler::pathExists(const std::string& levelID, const SavePathType type) {
+  return getLevelPath(levelID, type).exists();
 }
 
 /** @param runKey This key is the most precise variant */
@@ -64,13 +71,12 @@ void SaveHandler::incrementRun(const std::string& runKey) {
 }
 
 DeathCounter SaveHandler::getSavedData(const std::string& levelID) {
-  if (!isSaveExists(levelID)) {
-    (void)file::createDirectory(PATH / levelID);
-    FileUtils::tryWriteString(PATH / levelID / "info", currentLevelName);
+  if (!pathExists(levelID, SavePathType::DATA)) {
+    (void)asp::fs::createDirAll(PATH / levelID);
     return {};
   }
 
-  const auto [success, val] = FileUtils::tryRead(getLevelPath(levelID));
+  const auto [success, val] = FileUtils::tryRead(getLevelPath(levelID, SavePathType::DATA));
   if (!success) return {};
 
   return Utils::tryParse<DeathCounter>(val);
@@ -81,8 +87,8 @@ DeathCounter SaveHandler::getLatestLinkedData() {
 
   std::vector<std::pair<std::string, asp::SystemTime>> linkedLevelFiles = {};
   for (const auto& linkedLevelID : linkedLevels) {
-    if (!isSaveExists(linkedLevelID)) continue;
-    const auto metadataRes = getLevelPath(linkedLevelID).metadata();
+    if (!pathExists(linkedLevelID, SavePathType::DATA)) continue;
+    const auto metadataRes = getLevelPath(linkedLevelID, SavePathType::DATA).metadata();
     if (metadataRes.isErr()) {
       log::error("Couldn't read metadata of level ({})", linkedLevelID);
       continue;
@@ -108,13 +114,17 @@ DeathCounter SaveHandler::getLatestLinkedData() {
   return getSavedData(linkedLevelFiles[0].first);
 }
 
-std::map<std::string, std::string> SaveHandler::getLevelInfo() {
+LevelInfo SaveHandler::getLevelInfo() {
   if (!isLevelSet()) return {};
-  return {
-    {"id", currentLevelID},
-    {"name", currentLevelName},
-    {"type", LevelUtils::levelTypeToString(currentLevelType)},
+  return LevelInfo{
+    .id = currentLevelID,
+    .name = currentLevelName,
   };
+}
+
+void SaveHandler::saveCurrentLevelInfo() {
+  log::info("Saving info of level {}", currentLevelID);
+  FileUtils::tryWrite(getLevelPath(currentLevelID, SavePathType::INFO), matjson::Value(getLevelInfo()));
 }
 
 void SaveHandler::loadSaveData() {
@@ -125,6 +135,7 @@ void SaveHandler::loadSaveData() {
   }
 
   log::info("Loading deaths for level '{}' (id={})", currentLevelName, currentLevelID);
+  saveCurrentLevelInfo();
 
   auto otherData = getLatestLinkedData();
   if (otherData.empty()) {
@@ -154,13 +165,31 @@ void SaveHandler::saveData() {
     return;
   }
 
-  FileUtils::tryWrite(PATH / currentLevelID / "info", matjson::Value(getLevelInfo()));
+  saveCurrentLevelInfo();
   if (
-    const auto success = FileUtils::tryWrite(getLevelPath(currentLevelID), matjson::Value(deaths));
+    const auto success = FileUtils::tryWrite(
+      getLevelPath(currentLevelID, SavePathType::DATA),
+      matjson::Value(deaths)
+    );
     !success
   ) {
     log::warn("Failed to save for level '{}' (id={})", currentLevelName, currentLevelID);
     return;
   }
   log::info("Saved data for level '{}' (id={})", currentLevelName, currentLevelID);
+}
+
+LevelInfoFromFileResult SaveHandler::getLevelInfoFromFile(const std::string& levelID) {
+  if (!pathExists(levelID, SavePathType::INFO)) return LevelInfoFromFileResult{"", ""};
+
+  const auto [levelInfoSuccess, levelInfoValue] = FileUtils::tryRead(
+    getLevelPath(levelID, SavePathType::INFO)
+  );
+  if (!levelInfoSuccess) return LevelInfoFromFileResult{"", ""};
+  const auto [id, name] = Utils::tryParse<LevelInfo>(levelInfoValue);
+
+  return LevelInfoFromFileResult{
+    .id = id,
+    .name = name,
+  };
 }
