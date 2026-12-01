@@ -282,14 +282,14 @@ void DCPPlayLayer::fetchBestLabel() {
     const auto bestLabelNode = this->getChildByID("best-percentage-label");
     !bestLabelNode
   ) {
-    m_fields->bestLabel = CCLabelBMFont::create("", "bigFont.fnt");
+    m_fields->bestLabel = Label::create("", "bigFont.fnt");
     m_fields->bestLabel->setID("best-percentage-label");
     m_fields->bestLabel->setScale(m_percentageLabel->getScale());
     m_fields->bestLabel->setAnchorPoint({0.f, 0.5f});
     m_fields->bestLabel->setZOrder(m_percentageLabel->getZOrder());
     this->addChild(m_fields->bestLabel);
   } else if (m_fields->bestLabel != bestLabelNode) {
-    m_fields->bestLabel = typeinfo_cast<CCLabelBMFont*>(bestLabelNode);
+    m_fields->bestLabel = typeinfo_cast<Label*>(bestLabelNode);
   }
 
   const auto progressBarVisible = m_progressBar ? m_progressBar->isVisible() : false;
@@ -310,14 +310,14 @@ void DCPPlayLayer::updateBestPercentageLabel(const int overridePrecision) {
     return;
   }
 
-  m_fields->bestLabel->setString(
+  m_fields->bestLabel->setText(
     fmt::format(
       "/ {}%",
       LevelUtils::getKeyByPrecision(
         LevelUtils::formatPercent(m_fields->currentBest),
         overridePrecision > -1 ? overridePrecision : Settings::getLabelPrecision()
       )
-    ).c_str()
+    )
   );
   m_fields->currentBestLabelUpdated = true;
 }
