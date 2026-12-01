@@ -14,7 +14,7 @@ inline constexpr std::string_view POPUP_STYLE_FLAT = "flat";
 class $modify(DCPPlayLayer, PlayLayer) {
   struct Fields {
     RunCounterLabel* label = nullptr;
-    CCLabelBMFont* bestLabel = nullptr;
+    Label* bestLabel = nullptr;
 
     float runStartPercent = 0;
     float runEndPercent = 0;
