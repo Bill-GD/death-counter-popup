@@ -29,6 +29,7 @@ class $modify(DCPPlayLayer, PlayLayer) {
     bool percentageScaleFetched = false;
 
     bool currentBestLabelUpdated = false;
+    bool isPlatformer = false;
     Fields() {}
   };
 

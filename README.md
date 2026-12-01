@@ -13,7 +13,9 @@ The percentage can be inaccurate if the level has different end points (like end
 This mod saves run counter per level, and will use data from Death Tracker if it's enabled.
 One advantage of using alongside Death Tracker is the mod's level linking feature, which will be prioritized when loading deaths.
 
-This mod will NOT link levels (_for now, I'll implement that when I finished learning how to compose custom UI, probably by 1.2.0_), and the popup will be per level (daily/weekly, gauntlet, editor/copy, saved online levels are separated).
+This mod does NOT link levels, and the popup will be per level (daily/weekly, gauntlet, editor/copy, saved online levels are separated).
+
+This mod also has several extra features, you can find them in the mod settings.
 
 Relations:
 

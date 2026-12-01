@@ -14,6 +14,11 @@ bool DCPPlayLayer::init(GJGameLevel* level, const bool dontCreateObject) {
     SaveHandler::setLevel(level);
     SaveHandler::loadSaveData();
   }
+  m_fields->isPlatformer = level->isPlatformer();
+
+  if (m_fields->isPlatformer) {
+    return PlayLayer::init(level, dontCreateObject);
+  }
 
   const float savedBest = SaveHandler::getSavedCurrentBest();
   const int levelBest = level->m_newNormalPercent2.value();
@@ -21,27 +26,32 @@ bool DCPPlayLayer::init(GJGameLevel* level, const bool dontCreateObject) {
   SaveHandler::saveCurrentBest(m_fields->currentBest);
 
   const auto res = PlayLayer::init(level, dontCreateObject);
+
   m_fields->runStartPercent = getActualCurrentPercent();
   if (Settings::isAlwaysShown()) {
     spawnLabel(getEmptyLabel());
   }
-  listenForSettingChanges<int>(
-    "label-precision",
-    [this](const int value) {
-      m_fields->currentBestLabelUpdated = false;
-      updateBestPercentageLabel(value);
-    }
-  );
+  if (!m_fields->isPlatformer) {
+    listenForSettingChanges<int>(
+      "label-precision",
+      [this](const int value) {
+        m_fields->currentBestLabelUpdated = false;
+        updateBestPercentageLabel(value);
+      }
+    );
+  }
   return res;
 }
 
 void DCPPlayLayer::onQuit() {
-  SaveHandler::saveData();
+  if (!m_fields->isPlatformer) SaveHandler::saveData();
   PlayLayer::onQuit();
 }
 
 void DCPPlayLayer::resetLevel() {
   PlayLayer::resetLevel();
+  if (m_fields->isPlatformer) return;
+
   m_fields->isNoclipping = false;
   m_fields->runStartPercent = getActualCurrentPercent();
   m_fields->currentAttemptGameObject = nullptr;
@@ -49,7 +59,7 @@ void DCPPlayLayer::resetLevel() {
 
 void DCPPlayLayer::destroyPlayer(PlayerObject* player, GameObject* gameObject) {
   PlayLayer::destroyPlayer(player, gameObject);
-  if (this->m_level->isPlatformer()) return;
+  if (m_fields->isPlatformer) return;
 
   m_fields->currentAttemptGameObject = gameObject;
 
@@ -84,7 +94,7 @@ void DCPPlayLayer::destroyPlayer(PlayerObject* player, GameObject* gameObject) {
 }
 
 void DCPPlayLayer::levelComplete() {
-  if (this->m_level->isPlatformer()) {
+  if (m_fields->isPlatformer || m_fields->isNoclipping) {
     PlayLayer::levelComplete();
     return;
   }
@@ -97,8 +107,6 @@ void DCPPlayLayer::levelComplete() {
   if (LevelUtils::isLevelCompleted(this->m_level) && !Settings::isShownForCompleted()) shouldShow = false;
 
   PlayLayer::levelComplete();
-
-  if (m_fields->isNoclipping) return;
 
   const auto precisionRunKey = LevelUtils::getKeyByPrecision(runKey, Settings::getLabelPrecision());
   const auto runLabelStr = Settings::isPercentageIncluded()
@@ -115,6 +123,8 @@ void DCPPlayLayer::levelComplete() {
 
 void DCPPlayLayer::updateProgressbar() {
   PlayLayer::updateProgressbar();
+  if (m_fields->isPlatformer) return;
+
   if (Settings::isVanillaPercentageGoldenBest()) {
     fetchVanillaPercentageScale();
     applyGoldenBestToVanillaPercentage();
@@ -290,7 +300,7 @@ void DCPPlayLayer::fetchBestLabel() {
   );
 }
 
-void DCPPlayLayer::updateBestPercentageLabel(int overridePrecision) {
+void DCPPlayLayer::updateBestPercentageLabel(const int overridePrecision) {
   if (
     !Settings::bestPercentageShown() ||
     !m_percentageLabel ||
