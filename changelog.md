@@ -6,6 +6,7 @@
 - Current best percentage label now have decimal (value is saved & loaded).
 - Add setting option for decimal pause menu percentages (both new & legacy progress).
 - Reduce current best label update frequency.
+- Improve guard for platformer levels.
 - Fix persistent label font is not updated properly (add settings option for this).
 - Fix custom settings button not working.
 
