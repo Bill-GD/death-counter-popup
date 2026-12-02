@@ -27,10 +27,8 @@ bool DCPPlayLayer::init(GJGameLevel* level, const bool dontCreateObject) {
 
   const auto res = PlayLayer::init(level, dontCreateObject);
 
+  if (Settings::isAlwaysShown()) spawnLabel(getEmptyLabel());
   m_fields->runStartPercent = getActualCurrentPercent();
-  if (Settings::isAlwaysShown()) {
-    spawnLabel(getEmptyLabel());
-  }
   if (!m_fields->isPlatformer) {
     listenForSettingChanges<int>(
       "label-precision",
@@ -331,16 +329,14 @@ void DCPPlayLayer::fetchVanillaPercentageScale() {
 }
 
 void DCPPlayLayer::applyGoldenBestToVanillaPercentage() {
-  if (!Settings::isVanillaPercentageGoldenBest() || !m_percentageLabel || m_fields->runStartPercent > 0.f) {
-    return;
-  }
+  if (!Settings::isVanillaPercentageGoldenBest() || !m_percentageLabel) return;
 
-  if (getActualCurrentPercent() > m_fields->currentBest) {
-    m_percentageLabel->setFntFile("goldFont.fnt");
-    m_percentageLabel->setScale(m_fields->percentageScale + Constants::GOLD_FONT_SCALE_OFFSET);
-  } else {
+  if (m_fields->runStartPercent > 0 || getActualCurrentPercent() <= m_fields->currentBest) {
     m_percentageLabel->setFntFile("bigFont.fnt");
     m_percentageLabel->setScale(m_fields->percentageScale);
+  } else {
+    m_percentageLabel->setFntFile("goldFont.fnt");
+    m_percentageLabel->setScale(m_fields->percentageScale + Constants::GOLD_FONT_SCALE_OFFSET);
   }
 }
 
