@@ -28,6 +28,7 @@ bool DCPPlayLayer::init(GJGameLevel* level, const bool dontCreateObject) {
   const auto res = PlayLayer::init(level, dontCreateObject);
 
   if (Settings::isAlwaysShown()) spawnLabel(getEmptyLabel());
+  // spawnDebugLabel();
   m_fields->runStartPercent = getActualCurrentPercent();
   if (!m_fields->isPlatformer) {
     listenForSettingChanges<int>(
@@ -50,49 +51,35 @@ void DCPPlayLayer::resetLevel() {
   PlayLayer::resetLevel();
   if (m_fields->isPlatformer) return;
 
-  m_fields->isNoclipping = false;
   m_fields->runStartPercent = getActualCurrentPercent();
-  m_fields->currentAttemptGameObject = nullptr;
 }
 
 void DCPPlayLayer::destroyPlayer(PlayerObject* player, GameObject* gameObject) {
   PlayLayer::destroyPlayer(player, gameObject);
-  if (m_fields->isPlatformer) return;
+  if (m_fields->isPlatformer || !player->m_isDead) return;
 
-  m_fields->currentAttemptGameObject = gameObject;
+  const auto actualPercent = getActualCurrentPercent();
+  const auto runKey = getRunKey(actualPercent, 99.999900f);
+  m_fields->runEndPercent = actualPercent;
+  SaveHandler::incrementRun(runKey);
 
-  if (!player->m_isDead
-    && !m_fields->isNoclipping
-    && !m_levelEndAnimationStarted
-    && m_fields->currentAttemptGameObject != gameObject
-  ) {
-    m_fields->isNoclipping = true;
+  if (LevelUtils::isLevelCompleted(this->m_level) && !Settings::isShownForCompleted()) return;
+
+  const auto precisionRunKey = LevelUtils::getKeyByPrecision(runKey, Settings::getLabelPrecision());
+  const auto runLabelStr = Settings::isPercentageIncluded()
+                             ? LevelUtils::addPercentageSymbol(precisionRunKey)
+                             : precisionRunKey;
+
+  if (Settings::isAlwaysShown()) {
+    updateLabelText(precisionRunKey, runLabelStr);
+  } else {
+    spawnLabel(precisionRunKey, runLabelStr);
   }
-
-  if (player->m_isDead && !m_fields->isNoclipping) {
-    const auto actualPercent = getActualCurrentPercent();
-    const auto runKey = getRunKey(actualPercent, 99.999900f);
-    m_fields->runEndPercent = actualPercent;
-    SaveHandler::incrementRun(runKey);
-
-    if (LevelUtils::isLevelCompleted(this->m_level) && !Settings::isShownForCompleted()) return;
-
-    const auto precisionRunKey = LevelUtils::getKeyByPrecision(runKey, Settings::getLabelPrecision());
-    const auto runLabelStr = Settings::isPercentageIncluded()
-                               ? LevelUtils::addPercentageSymbol(precisionRunKey)
-                               : precisionRunKey;
-
-    if (Settings::isAlwaysShown()) {
-      updateLabelText(precisionRunKey, runLabelStr);
-    } else {
-      spawnLabel(precisionRunKey, runLabelStr);
-    }
-    updateCurrentBest();
-  }
+  updateCurrentBest();
 }
 
 void DCPPlayLayer::levelComplete() {
-  if (m_fields->isPlatformer || m_fields->isNoclipping) {
+  if (m_fields->isPlatformer) {
     PlayLayer::levelComplete();
     return;
   }
@@ -132,6 +119,37 @@ void DCPPlayLayer::updateProgressbar() {
     updateBestPercentageLabel();
   }
 }
+
+// void DCPPlayLayer::checkNoclipping(const PlayerObject* player, GameObject* gameObject) {
+//   static int calls = 0;
+//   log::info(
+//     "DCP call #{}: object={}, stored={}, dead={}, noclip={}, initObject={}",
+//     ++calls,
+//     static_cast<void*>(gameObject),
+//     static_cast<void*>(m_fields->attemptDeathObject),
+//     player->m_isDead,
+//     m_fields->isNoclipping,
+//     static_cast<void*>(m_fields->initialDeathCheckObject)
+//   );
+//
+//   if (!m_fields->initialDeathCheckObject) {
+//     m_fields->initialDeathCheckObject = gameObject;
+//     return;
+//   }
+//   if (gameObject == m_fields->initialDeathCheckObject) return;
+//   updateDebugLabel(fmt::format("noclip: {}", m_fields->isNoclipping));
+//   if (m_fields->isNoclipping) return;
+//
+//   if (!m_fields->attemptDeathObject) m_fields->attemptDeathObject = gameObject;
+//
+//   if (!player->m_isDead
+//     && !m_levelEndAnimationStarted
+//     && !m_fields->isNoclipping
+//     && gameObject != m_fields->attemptDeathObject
+//   ) {
+//     m_fields->isNoclipping = true;
+//   }
+// }
 
 void DCPPlayLayer::removeLabel() {
   if (!m_fields->label) return;
@@ -353,3 +371,20 @@ float DCPPlayLayer::getActualCurrentPercent() {
   }
   return percent;
 }
+
+// void DCPPlayLayer::spawnDebugLabel() {
+//   if (m_fields->debugLabel) return;
+//   m_fields->debugLabel = Label::create("", "bigFont.fnt");
+//   m_fields->debugLabel->setID("best-percentage-label");
+//   m_fields->debugLabel->setAnchorPoint({0.f, 0.5f});
+//   m_fields->debugLabel->setAnchorPoint({0.f, 0.f});
+//   m_fields->debugLabel->setScale(0.5f);
+//   m_fields->debugLabel->setPosition({0.f, 0.f});
+//   this->getChildByID("UILayer")->addChild(m_fields->debugLabel);
+// }
+//
+// void DCPPlayLayer::updateDebugLabel(const std::string& text) {
+//   if (!m_fields->debugLabel) return;
+//   m_fields->debugLabel->setText(text);
+//   log::info("{}", text);
+// }

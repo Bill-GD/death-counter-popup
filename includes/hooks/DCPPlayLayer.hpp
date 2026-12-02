@@ -15,6 +15,7 @@ class $modify(DCPPlayLayer, PlayLayer) {
   struct Fields {
     RunCounterLabel* label = nullptr;
     Label* bestLabel = nullptr;
+    // Label* debugLabel = nullptr;
 
     float runStartPercent = 0;
     float runEndPercent = 0;
@@ -22,8 +23,8 @@ class $modify(DCPPlayLayer, PlayLayer) {
 
     const float endScale = 0.65f;
 
-    bool isNoclipping = false;
-    CCObject* currentAttemptGameObject = nullptr;
+    // bool isNoclipping = false;
+    // CCObject* currentAttemptGameObject = nullptr;
 
     float percentageScale = 1.f;
     bool percentageScaleFetched = false;
@@ -55,4 +56,7 @@ class $modify(DCPPlayLayer, PlayLayer) {
   void fetchVanillaPercentageScale();
   void applyGoldenBestToVanillaPercentage();
   static float getActualCurrentPercent();
+
+  // void spawnDebugLabel();
+  // void updateDebugLabel(const std::string& text);
 };

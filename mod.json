@@ -156,13 +156,13 @@
     "show-best-in-percentage": {
       "type": "bool",
       "name": "Show Best in Percentage",
-      "description": "Show current level best in percentage label next to percentage label",
+      "description": "Show current level best in percentage label next to percentage label. Toggling vanilla percentage will not update this label until re-entering the level.",
       "default": false
     },
     "vanilla-percentage-golden-best": {
       "type": "bool",
-      "name": "Golden Best for Vanilla Percentage",
-      "description": "Show the vanilla percentage in gold when it is a new best",
+      "name": "Golden New Best (Vanilla Percentage)",
+      "description": "The vanilla percentage is golden when it is a new best",
       "default": false
     },
     "pause-menu-decimal-percentage": {
