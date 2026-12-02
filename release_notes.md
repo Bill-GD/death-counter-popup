@@ -1,7 +1,9 @@
 - Add percentage golden new best extra feature
 - Current best label now have decimal (decimal value is saved)
 - Pause menu best labels decimal is toggleable in settings
+- Add option for percentage symbol in label
 - Fix not updating count label for persistent label
 - Fix custom settings button not working
 - Only update current best label when loaded level or new best achieved
 - Better guard for platformer
+- Remove noclip check (megahack noclip completely bypasses `destroyPlayer`)
