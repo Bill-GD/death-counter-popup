@@ -31,6 +31,8 @@ class $modify(DCPPlayLayer, PlayLayer) {
 
     bool currentBestLabelUpdated = false;
     bool isPlatformer = false;
+
+    // int debugUpdateCount = 0;
     Fields() {}
   };
 

@@ -30,12 +30,21 @@ bool DCPPlayLayer::init(GJGameLevel* level, const bool dontCreateObject) {
   if (Settings::isAlwaysShown()) spawnLabel(getEmptyLabel());
   // spawnDebugLabel();
   m_fields->runStartPercent = getActualCurrentPercent();
+
   if (!m_fields->isPlatformer) {
     listenForSettingChanges<int>(
       "label-precision",
       [this](const int value) {
         m_fields->currentBestLabelUpdated = false;
         updateBestPercentageLabel(value);
+      }
+    );
+    listenForSettingChanges<bool>(
+      "show-best-in-percentage",
+      [this](const bool enabled) {
+        if (enabled && !m_fields->bestLabel) fetchBestLabel();
+        m_fields->currentBestLabelUpdated = false;
+        updateBestPercentageLabel();
       }
     );
   }
@@ -55,6 +64,7 @@ void DCPPlayLayer::resetLevel() {
 }
 
 void DCPPlayLayer::destroyPlayer(PlayerObject* player, GameObject* gameObject) {
+  // updateDebugLabel("death");
   PlayLayer::destroyPlayer(player, gameObject);
   if (m_fields->isPlatformer || !player->m_isDead) return;
 
@@ -110,10 +120,10 @@ void DCPPlayLayer::updateProgressbar() {
   PlayLayer::updateProgressbar();
   if (m_fields->isPlatformer) return;
 
-  if (Settings::isVanillaPercentageGoldenBest()) {
+  // if (Settings::isVanillaPercentageGoldenBest()) {
     fetchVanillaPercentageScale();
     applyGoldenBestToVanillaPercentage();
-  }
+  // }
   if (Settings::bestPercentageShown()) {
     fetchBestLabel();
     updateBestPercentageLabel();
@@ -295,7 +305,7 @@ void DCPPlayLayer::fetchBestLabel() {
   if (!Settings::bestPercentageShown() || !m_percentageLabel) return;
 
   if (
-    const auto bestLabelNode = this->getChildByID("best-percentage-label");
+    const auto bestLabelNode = getChildByID("best-percentage-label");
     !bestLabelNode
   ) {
     m_fields->bestLabel = Label::create("", "bigFont.fnt");
@@ -303,7 +313,7 @@ void DCPPlayLayer::fetchBestLabel() {
     m_fields->bestLabel->setScale(m_percentageLabel->getScale());
     m_fields->bestLabel->setAnchorPoint({0.f, 0.5f});
     m_fields->bestLabel->setZOrder(m_percentageLabel->getZOrder());
-    this->addChild(m_fields->bestLabel);
+    addChild(m_fields->bestLabel);
   } else if (m_fields->bestLabel != bestLabelNode) {
     m_fields->bestLabel = typeinfo_cast<Label*>(bestLabelNode);
   }
@@ -318,7 +328,6 @@ void DCPPlayLayer::fetchBestLabel() {
 
 void DCPPlayLayer::updateBestPercentageLabel(const int overridePrecision) {
   if (
-    !Settings::bestPercentageShown() ||
     !m_percentageLabel ||
     !m_fields->bestLabel ||
     m_fields->currentBestLabelUpdated
@@ -326,20 +335,27 @@ void DCPPlayLayer::updateBestPercentageLabel(const int overridePrecision) {
     return;
   }
 
-  m_fields->bestLabel->setText(
-    fmt::format(
-      "/ {}%",
-      LevelUtils::getKeyByPrecision(
-        LevelUtils::formatPercent(m_fields->currentBest),
-        overridePrecision > -1 ? overridePrecision : Settings::getLabelPrecision()
+  const auto shouldShow = Settings::bestPercentageShown();
+  const auto precision = overridePrecision > -1 ? overridePrecision : Settings::getLabelPrecision();
+
+  m_fields->bestLabel->setOpacity(shouldShow ? 255 : 0);
+
+  if (shouldShow) {
+    m_fields->bestLabel->setText(
+      fmt::format(
+        "/ {}%",
+        LevelUtils::getKeyByPrecision(
+          LevelUtils::formatPercent(m_fields->currentBest),
+          precision
+        )
       )
-    )
-  );
+    );
+  }
   m_fields->currentBestLabelUpdated = true;
 }
 
 void DCPPlayLayer::fetchVanillaPercentageScale() {
-  if (!Settings::isVanillaPercentageGoldenBest() || m_fields->percentageScaleFetched || !m_percentageLabel) {
+  if (m_fields->percentageScaleFetched || !m_percentageLabel) {
     return;
   }
   m_fields->percentageScale = m_percentageLabel->getScale();
@@ -347,9 +363,13 @@ void DCPPlayLayer::fetchVanillaPercentageScale() {
 }
 
 void DCPPlayLayer::applyGoldenBestToVanillaPercentage() {
-  if (!Settings::isVanillaPercentageGoldenBest() || !m_percentageLabel) return;
+  if (!m_percentageLabel) return;
 
-  if (m_fields->runStartPercent > 0 || getActualCurrentPercent() <= m_fields->currentBest) {
+  if (
+    !Settings::isVanillaPercentageGoldenBest() ||
+    m_fields->runStartPercent > 0 ||
+    getActualCurrentPercent() <= m_fields->currentBest
+  ) {
     m_percentageLabel->setFntFile("bigFont.fnt");
     m_percentageLabel->setScale(m_fields->percentageScale);
   } else {
@@ -385,6 +405,6 @@ float DCPPlayLayer::getActualCurrentPercent() {
 //
 // void DCPPlayLayer::updateDebugLabel(const std::string& text) {
 //   if (!m_fields->debugLabel) return;
-//   m_fields->debugLabel->setText(text);
+//   m_fields->debugLabel->setText(fmt::format("#{}: {}", ++m_fields->debugUpdateCount, text));
 //   log::info("{}", text);
 // }
