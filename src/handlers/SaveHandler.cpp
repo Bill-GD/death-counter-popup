@@ -13,7 +13,6 @@ using namespace geode::prelude;
 bool SaveHandler::shouldLoad{};
 std::string SaveHandler::currentLevelID{};
 std::string SaveHandler::currentLevelName{};
-GJLevelType SaveHandler::currentLevelType{};
 DeathCounter SaveHandler::deaths{};
 
 const std::string& SaveHandler::getCurrentLevelID() {
@@ -38,7 +37,6 @@ void SaveHandler::setLevel(GJGameLevel* level) {
   shouldLoad = !level->isPlatformer();
   currentLevelID = LevelUtils::getLevelID(level);
   currentLevelName = level->m_levelName;
-  currentLevelType = level->m_levelType;
 }
 
 asp::fs::Path SaveHandler::getLevelPath(const std::string& levelID, const SavePathType type) {

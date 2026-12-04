@@ -19,7 +19,7 @@ bool DCPEditLevelLayer::init(GJGameLevel* level) {
     const auto levelActionsMenu = getChildByID("level-actions-menu");
     if (!levelActionsMenu) return true;
 
-    const auto dcpButton = DCPDataViewerButton::create(0.7f);
+    const auto dcpButton = DCPDataViewerButton::create(0.575f);
     if (!dcpButton) return true;
 
     levelActionsMenu->addChild(dcpButton);

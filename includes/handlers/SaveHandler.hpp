@@ -10,7 +10,6 @@ enum class SavePathType { DIR, DATA, INFO, LINK, BEST };
 
 class SaveHandler {
   static bool shouldLoad;
-  static GJLevelType currentLevelType;
   static std::string currentLevelName;
   static std::string currentLevelID;
 
