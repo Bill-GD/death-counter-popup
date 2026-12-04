@@ -7,6 +7,8 @@
   Can enable/disable in settings. UI is required to use the linking feature.
 - Some code reorganization for UI stuff.
 
+Note: UI is not guaranteed to fully crash safe, but it should be fine.
+
 ## 1.1.8
 
 - Add extra percentage features:

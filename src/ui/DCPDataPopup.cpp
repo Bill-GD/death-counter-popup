@@ -51,12 +51,10 @@ bool DCPDataPopup::init() {
 
   const auto infoButton = InfoAlertButton::create(
     "General Data Viewer",
-    R"(Shows list of saved levels, can filter by name or ID (different from level ID).
-<cy>Play button</c>: open the level (only show the level selection for main levels).
-<cf>Link & unlink button</c>: link the data with another level.
-ID button: load the info for the current level (requires opening a level first).
-<cc>Stat button</c>: show saved data of selected level.
-<cr>Delete button</c>: delete the selected level saved data.)",
+    R"(Shows list of saved levels, can filter by name or ID (similar but different from level ID).
+<cy>ID button</cy>: load the info for the current level (requires opening a level first).
+<cy>Stat button</cy>: show saved data of selected level.
+<cy>Delete button</cy>: delete the selected level saved data.)",
     1.f
   );
 
