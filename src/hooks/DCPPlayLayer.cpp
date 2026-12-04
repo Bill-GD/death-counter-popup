@@ -16,16 +16,14 @@ bool DCPPlayLayer::init(GJGameLevel* level, const bool dontCreateObject) {
   }
   m_fields->isPlatformer = level->isPlatformer();
 
-  if (m_fields->isPlatformer) {
-    return PlayLayer::init(level, dontCreateObject);
-  }
+  const auto res = PlayLayer::init(level, dontCreateObject);
+
+  if (m_fields->isPlatformer) return res;
 
   const float savedBest = SaveHandler::getSavedCurrentBest();
   const int levelBest = level->m_newNormalPercent2.value();
   m_fields->currentBest = savedBest <= 0.f || savedBest > levelBest + 1 ? levelBest : savedBest;
   SaveHandler::saveCurrentBest(m_fields->currentBest);
-
-  const auto res = PlayLayer::init(level, dontCreateObject);
 
   if (Settings::isAlwaysShown()) spawnLabel(getEmptyLabel());
   // spawnDebugLabel();
@@ -72,7 +70,7 @@ void DCPPlayLayer::destroyPlayer(PlayerObject* player, GameObject* gameObject) {
   m_fields->runEndPercent = actualPercent;
   SaveHandler::incrementRun(runKey);
 
-    if (LevelUtils::isLevelCompleted(m_level) && !Settings::isShownForCompleted()) return;
+  if (LevelUtils::isLevelCompleted(m_level) && !Settings::isShownForCompleted()) return;
 
   const auto precisionRunKey = LevelUtils::getKeyByPrecision(runKey, Settings::getLabelPrecision());
   const auto runLabelStr = Settings::isPercentageIncluded()
@@ -119,10 +117,9 @@ void DCPPlayLayer::updateProgressbar() {
   PlayLayer::updateProgressbar();
   if (m_fields->isPlatformer) return;
 
-  // if (Settings::isVanillaPercentageGoldenBest()) {
-    fetchVanillaPercentageScale();
-    applyGoldenBestToVanillaPercentage();
-  // }
+  fetchVanillaPercentageScale();
+  applyGoldenBestToVanillaPercentage();
+
   if (Settings::bestPercentageShown()) {
     fetchBestLabel();
     updateBestPercentageLabel();
@@ -309,7 +306,7 @@ void DCPPlayLayer::fetchBestLabel() {
   ) {
     m_fields->bestLabel = Label::create("", "bigFont.fnt");
     m_fields->bestLabel->setID("best-percentage-label");
-    m_fields->bestLabel->setScale(m_percentageLabel->getScale());
+    m_fields->bestLabel->setScale(m_fields->percentageScale);
     m_fields->bestLabel->setAnchorPoint({0.f, 0.5f});
     m_fields->bestLabel->setZOrder(m_percentageLabel->getZOrder());
     addChild(m_fields->bestLabel);

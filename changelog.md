@@ -1,6 +1,6 @@
 # Changelog
 
-## 1.2.0
+## 1.2.0-beta.1
 
 - Add UI for viewing saved level data.
 - Add button to open the UI to level screens: level info, editor level info, pause menu, main level select. 

@@ -6,5 +6,5 @@ using namespace geode::prelude;
 
 #include "Geode/modify/PauseLayer.hpp"
 class $modify(DCPPauseLayer, PauseLayer) {
-  void customSetup();
+  void customSetup() override;
 };

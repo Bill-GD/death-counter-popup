@@ -36,12 +36,10 @@ void DCPPauseLayer::customSetup() {
 
     if (normalProgressLabel) {
       normalProgressLabel->setString(fmt::format("{}%", percent).c_str());
-      return;
     }
 
     if (bestLabel) {
       bestLabel->setString(fmt::format("Best: {}%", percent).c_str());
-      return;
     }
   }
 
