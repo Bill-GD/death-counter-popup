@@ -6,8 +6,9 @@
 - Add button to open the UI to level screens: level info, editor level info, pause menu, main level select. 
   Can enable/disable in settings. UI is required to use the linking feature.
 - Some code reorganization for UI stuff.
+- Move the best percentage label to below progress bar.
 
-Note: UI is not guaranteed to fully crash safe, but it should be fine.
+Note: Possibly no more level linking, a bit too much hassle.
 
 ## 1.1.8
 
