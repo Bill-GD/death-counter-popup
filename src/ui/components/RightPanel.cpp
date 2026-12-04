@@ -31,27 +31,27 @@ bool RightPanel::init(float width, float controlHeight, float infoHeight, float 
 
   const auto buttonHeight = controlHeight - 10.f;
 
-  const auto playSprite = CCSprite::createWithSpriteFrameName("GJ_playBtn2_001.png");
-  playSprite->setScale(buttonHeight / playSprite->getContentHeight());
-  const auto playButton = CCMenuItemSpriteExtra::create(
-    playSprite,
-    this,
-    menu_selector(RightPanel::onPlayButtonClicked)
-  );
-  playButton->setContentSize({buttonHeight, buttonHeight});
+  // const auto playSprite = CCSprite::createWithSpriteFrameName("GJ_playBtn2_001.png");
+  // playSprite->setScale(buttonHeight / playSprite->getContentHeight());
+  // const auto playButton = CCMenuItemSpriteExtra::create(
+  //   playSprite,
+  //   this,
+  //   menu_selector(RightPanel::onPlayButtonClicked)
+  // );
+  // playButton->setContentSize({buttonHeight, buttonHeight});
 
-  const auto linkSprite = CCSprite::createWithSpriteFrameName("gj_linkBtn_001.png");
-  const auto unlinkSprite = CCSprite::createWithSpriteFrameName("gj_linkBtnOff_001.png");
-  linkSprite->setScale(buttonHeight / linkSprite->getContentHeight());
-  unlinkSprite->setScale(buttonHeight / unlinkSprite->getContentHeight());
-  m_linkingButton = CCMenuItemToggler::create(
-    linkSprite,
-    unlinkSprite,
-    this,
-    menu_selector(RightPanel::onLinkingButtonClicked)
-  );
-  m_linkingButton->setContentSize({buttonHeight, buttonHeight});
-  m_linkingButton->toggle(false);
+  // const auto linkSprite = CCSprite::createWithSpriteFrameName("gj_linkBtn_001.png");
+  // const auto unlinkSprite = CCSprite::createWithSpriteFrameName("gj_linkBtnOff_001.png");
+  // linkSprite->setScale(buttonHeight / linkSprite->getContentHeight());
+  // unlinkSprite->setScale(buttonHeight / unlinkSprite->getContentHeight());
+  // m_linkingButton = CCMenuItemToggler::create(
+  //   linkSprite,
+  //   unlinkSprite,
+  //   this,
+  //   menu_selector(RightPanel::onLinkingButtonClicked)
+  // );
+  // m_linkingButton->setContentSize({buttonHeight, buttonHeight});
+  // m_linkingButton->toggle(false);
 
   const auto loadCurrentText = Label::create("ID", "bigFont.fnt");
   loadCurrentText->setScale(0.7f);
@@ -83,8 +83,8 @@ bool RightPanel::init(float width, float controlHeight, float infoHeight, float 
   );
   deleteButton->setContentSize({buttonHeight, buttonHeight});
 
-  controlMenu->addChild(playButton);
-  controlMenu->addChild(m_linkingButton);
+  // controlMenu->addChild(playButton);
+  // controlMenu->addChild(m_linkingButton);
   controlMenu->addChild(loadCurrentButton);
   controlMenu->addChild(statButton);
   controlMenu->addChild(deleteButton);
@@ -145,63 +145,76 @@ Fully deleted levels can't be loaded, I can't do anything about that.)",
   return true;
 }
 
-void RightPanel::onPlayButtonClicked(CCObject*) {
-  if (m_selectedLevelID.empty()) return;
+// void RightPanel::onPlayButtonClicked(CCObject*) {
+//   if (m_selectedLevelID.empty()) return;
+//
+//   const auto [id, levelType, gameLevel] = LevelUtils::getLevel(m_selectedLevelID);
+//   if (!gameLevel) {
+//     Notification::create("Could not get level, aborted", NotificationIcon::Info)->show();
+//     return;
+//   }
+//
+//   CCScene* scene;
+//   switch (levelType) {
+//     case GJLevelType::Main: {
+//       scene = LevelSelectLayer::scene(std::max(id - 1, 0));
+//       Notification::create("Remember: play once to update info.")->show();
+//       break;
+//     }
+//     case GJLevelType::Editor: {
+//       scene = EditLevelLayer::scene(gameLevel);
+//       break;
+//     }
+//     default: {
+//       scene = LevelInfoLayer::scene(gameLevel, false);
+//       break;
+//     }
+//   }
+//
+//   DCPDataPopup::closePopup();
+//   const auto ccDirector = CCDirector::sharedDirector();
+//   if (ccDirector->getRunningScene()) ccDirector->replaceScene(scene);
+//   else ccDirector->pushScene(scene);
+// }
 
-  const auto [id, levelType, gameLevel] = LevelUtils::getLevel(m_selectedLevelID);
-  if (!gameLevel) {
-    Notification::create("Could not get level, aborted", NotificationIcon::Info)->show();
-    return;
-  }
-
-  CCScene* scene;
-  switch (levelType) {
-    case GJLevelType::Main: {
-      scene = LevelSelectLayer::scene(std::max(id - 1, 0));
-      Notification::create("Remember: play once to update info.")->show();
-      break;
-    }
-    case GJLevelType::Editor: {
-      scene = EditLevelLayer::scene(gameLevel);
-      break;
-    }
-    default: {
-      scene = LevelInfoLayer::scene(gameLevel, false);
-      break;
-    }
-  }
-
-  DCPDataPopup::closePopup();
-  const auto ccDirector = CCDirector::sharedDirector();
-  if (ccDirector->getRunningScene()) ccDirector->replaceScene(scene);
-  else ccDirector->pushScene(scene);
-}
-
-void RightPanel::onLinkingButtonClicked(CCObject* sender) {
-  const auto toggle = typeinfo_cast<CCMenuItemToggler*>(sender);
-  const bool wasEnabled = toggle->isToggled(); // state is before
-
-  if (!wasEnabled && m_selectedLevelID.empty()) return;
-
-  const auto str = wasEnabled ? "" : fmt::format("Linking level: {}", m_selectedLevelID);
-  m_popupStatusLabel->setString(str.c_str());
-}
+// void RightPanel::onLinkingButtonClicked(CCObject* sender) {
+//   const auto toggle = typeinfo_cast<CCMenuItemToggler*>(sender);
+//   const bool wasEnabled = toggle->isToggled(); // state is before
+//
+//   if (!wasEnabled && m_selectedLevelID.empty()) return;
+//
+//   const auto str = wasEnabled ? "" : fmt::format("Linking level: {}", m_selectedLevelID);
+//   m_popupStatusLabel->setString(str.c_str());
+// }
 
 void RightPanel::onLoadCurrentButtonClicked(CCObject*) {
-  if (!SaveHandler::isLevelSet()) return;
+  if (!SaveHandler::isLevelSet()) {
+    m_popupStatusLabel->setText("No level loaded.");
+    return;
+  }
+  m_popupStatusLabel->setText("");
   loadLevelInfo(SaveHandler::getCurrentLevelID());
 }
 
 void RightPanel::onStatButtonClicked(CCObject*) {
-  if (m_selectedLevelID.empty()) return;
+  if (m_selectedLevelID.empty()) {
+    m_popupStatusLabel->setText("No level selected");
+    return;
+  }
 
+  m_popupStatusLabel->setText("");
   const auto popup = DCPLevelPopup::create(m_selectedLevelID);
   popup->show();
   popup->load();
 }
 
 void RightPanel::onDeleteButtonClicked(CCObject*) {
-  if (m_selectedLevelID.empty()) return;
+  if (m_selectedLevelID.empty()) {
+    m_popupStatusLabel->setText("No level selected");
+    return;
+  }
+
+  m_popupStatusLabel->setText("");
 
   createQuickPopup(
     "Confirm Delete",

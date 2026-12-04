@@ -13,7 +13,7 @@ using namespace geode::prelude;
 bool SaveHandler::shouldLoad{};
 std::string SaveHandler::currentLevelID{};
 std::string SaveHandler::currentLevelName{};
-DeathCounter SaveHandler::deaths{};
+RunCounter SaveHandler::deaths{};
 
 const std::string& SaveHandler::getCurrentLevelID() {
   return currentLevelID;
@@ -83,7 +83,7 @@ void SaveHandler::incrementRun(const std::string& runKey) {
   log::info("Logged death/run: {}x{}", runKey, deaths[runKey].count);
 }
 
-DeathCounter SaveHandler::getSavedData(const std::string& levelID) {
+RunCounter SaveHandler::getSavedData(const std::string& levelID) {
   if (!pathExists(levelID, SavePathType::DATA)) {
     (void)asp::fs::createDirAll(getLevelPath(levelID, SavePathType::DIR));
     return {};
@@ -92,10 +92,10 @@ DeathCounter SaveHandler::getSavedData(const std::string& levelID) {
   const auto [success, val] = FileUtils::tryRead(getLevelPath(levelID, SavePathType::DATA));
   if (!success) return {};
 
-  return Utils::tryParse<DeathCounter>(val);
+  return Utils::tryParse<RunCounter>(val);
 }
 
-DeathCounter SaveHandler::getLatestLinkedData() {
+RunCounter SaveHandler::getLatestLinkedData() {
   const auto linkedLevels = DeathTrackerHandler::getLinkedLevels(currentLevelID);
 
   std::vector<std::pair<std::string, asp::SystemTime>> linkedLevelFiles = {};

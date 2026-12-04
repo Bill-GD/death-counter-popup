@@ -16,14 +16,14 @@ class SaveHandler {
   static asp::fs::Path getLevelPath(const std::string& levelID, SavePathType type);
   static bool pathExists(const std::string& levelID, SavePathType type);
 
-  static DeathCounter getLatestLinkedData();
+  static RunCounter getLatestLinkedData();
 
   static LevelInfo getLevelInfo();
   static void saveCurrentLevelInfo();
 
 public:
   const static inline auto PATH = Mod::get()->getSaveDir() / "levels";
-  static DeathCounter deaths;
+  static RunCounter deaths;
 
   static const std::string& getCurrentLevelID();
 
@@ -32,7 +32,7 @@ public:
   static std::string getLinkedLevel(const std::string& levelID);
   static void setLevel(GJGameLevel* level);
   static void incrementRun(const std::string& runKey);
-  static DeathCounter getSavedData(const std::string& levelID);
+  static RunCounter getSavedData(const std::string& levelID);
   static void loadSaveData();
   static void saveData();
   static bool deleteSavedData(const std::string& levelID);
