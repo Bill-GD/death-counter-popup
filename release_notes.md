@@ -29,3 +29,4 @@
   - Use `static_cast` for UI callbacks (was `typeinfo_cast`, but type is set & won't change)
   - Add some log messages
 - Rename `DeathCounter` to `RunCounter`
+- Move best label to below progress bar, centered horizontally
