@@ -58,14 +58,25 @@ bool DCPDataPopup::init() {
     1.f
   );
 
+  const auto reloadSprite = CCSprite::createWithSpriteFrameName("GJ_getSongInfoBtn_001.png");
+  reloadSprite->setScale(0.9f);
   const auto reloadButton = CCMenuItemSpriteExtra::create(
-    CCSprite::createWithSpriteFrameName("GJ_getSongInfoBtn_001.png"),
+    reloadSprite,
     this,
     menu_selector(DCPDataPopup::onReload)
   );
 
+  const auto settingsSprite = CCSprite::createWithSpriteFrameName("GJ_optionsBtn_001.png");
+  settingsSprite->setScale(0.7f);
+  const auto settingsButton = CCMenuItemSpriteExtra::create(
+    settingsSprite,
+    this,
+    menu_selector(DCPDataPopup::onSettingsOpen)
+  );
+
   infoMenu->addChildAtPosition(infoButton, Anchor::TopRight);
   infoMenu->addChildAtPosition(reloadButton, Anchor::BottomLeft);
+  infoMenu->addChildAtPosition(settingsButton, Anchor::BottomRight);
   m_mainLayer->addChildAtPosition(infoMenu, Anchor::Center);
 
   return true;
@@ -79,6 +90,10 @@ void DCPDataPopup::onLevelSelected(const std::string& levelID) const {
 void DCPDataPopup::onReload(CCObject*) {
   m_rightPanel->unloadLevelInfo();
   m_leftPanel->loadLevelList();
+}
+
+void DCPDataPopup::onSettingsOpen(CCObject*) {
+  openSettingsPopup(Mod::get());
 }
 
 void DCPDataPopup::load() const {
