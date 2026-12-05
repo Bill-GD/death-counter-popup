@@ -23,16 +23,6 @@ bool SaveHandler::isLevelSet() {
   return !currentLevelID.empty();
 }
 
-bool SaveHandler::hasLinkedLevel(const std::string& levelID) {
-  return pathExists(levelID, SavePathType::LINK);
-}
-
-std::string SaveHandler::getLinkedLevel(const std::string& levelID) {
-  const auto [success, value] = FileUtils::tryReadString(getLevelPath(levelID, SavePathType::LINK));
-  if (!success) return "";
-  return value;
-}
-
 void SaveHandler::setLevel(GJGameLevel* level) {
   shouldLoad = !level->isPlatformer();
   currentLevelID = LevelUtils::getLevelID(level);
@@ -43,7 +33,6 @@ asp::fs::Path SaveHandler::getLevelPath(const std::string& levelID, const SavePa
   switch (type) {
     case SavePathType::DATA: return PATH / levelID / "data";
     case SavePathType::INFO: return PATH / levelID / "info";
-    case SavePathType::LINK: return PATH / levelID / "link";
     case SavePathType::BEST: return PATH / levelID / "best";
     case SavePathType::DIR:
     default: return PATH / levelID;
@@ -227,26 +216,18 @@ float SaveHandler::getSavedCurrentBest() {
 }
 
 LevelInfoFromFileResult SaveHandler::getLevelInfoFromFile(const std::string& levelID, const bool shouldLog) {
-  if (!pathExists(levelID, SavePathType::INFO)) return LevelInfoFromFileResult{"", "", ""};
+  if (!pathExists(levelID, SavePathType::INFO)) return LevelInfoFromFileResult{"", ""};
 
   const auto [levelInfoSuccess, levelInfoValue] = FileUtils::tryRead(
     getLevelPath(levelID, SavePathType::INFO),
     shouldLog
   );
-  if (!levelInfoSuccess) return LevelInfoFromFileResult{"", "", ""};
+  if (!levelInfoSuccess) return LevelInfoFromFileResult{"", ""};
   const auto [id, name] = Utils::tryParse<LevelInfo>(levelInfoValue);
-
-  if (!pathExists(levelID, SavePathType::LINK)) return LevelInfoFromFileResult{id, name, ""};
-  const auto [linkLevelSuccess, linkedLevelID] = FileUtils::tryReadString(
-    getLevelPath(levelID, SavePathType::LINK),
-    shouldLog
-  );
-  if (!linkLevelSuccess) return {.id = id, .name = name, .link = ""};
 
   return LevelInfoFromFileResult{
     .id = id,
     .name = name,
-    .link = linkedLevelID,
   };
 }
 

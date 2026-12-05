@@ -140,7 +140,7 @@ void DCPLevelPopup::load() {
     );
   }
 
-  const auto [_, name, __] = SaveHandler::getLevelInfoFromFile(m_levelID, false);
+  const auto [_, name] = SaveHandler::getLevelInfoFromFile(m_levelID, false);
   setTitle(fmt::format("Run Counter ({})", name));
   log::info("Loaded run data of {} ({})", m_levelID, name);
 

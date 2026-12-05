@@ -9,7 +9,6 @@ using OldDeathCounter = std::map<RunKey, int>;
 struct LevelInfoFromFileResult {
   std::string id;
   std::string name;
-  std::string link;
 };
 
 struct LevelTileInfo {

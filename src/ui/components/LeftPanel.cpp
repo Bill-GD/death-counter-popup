@@ -92,7 +92,7 @@ arc::Future<LeftPanel::LoadedData> LeftPanel::fetchLevelsAsync() {
       return ranges::map<LoadedData>(
         allLevelIDs,
         [](auto const& id) {
-          const auto [idStr, name, link] = SaveHandler::getLevelInfoFromFile(id, false);
+          const auto [idStr, name] = SaveHandler::getLevelInfoFromFile(id, false);
           return std::pair{id, LevelInfo{idStr, name}};
         }
       );

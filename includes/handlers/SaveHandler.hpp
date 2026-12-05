@@ -6,7 +6,7 @@
 
 using namespace geode::prelude;
 
-enum class SavePathType { DIR, DATA, INFO, LINK, BEST };
+enum class SavePathType { DIR, DATA, INFO, BEST };
 
 class SaveHandler {
   static bool shouldLoad;
@@ -28,8 +28,6 @@ public:
   static const std::string& getCurrentLevelID();
 
   static bool isLevelSet();
-  static bool hasLinkedLevel(const std::string& levelID);
-  static std::string getLinkedLevel(const std::string& levelID);
   static void setLevel(GJGameLevel* level);
   static void incrementRun(const std::string& runKey);
   static RunCounter getSavedData(const std::string& levelID);

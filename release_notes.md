@@ -1,15 +1,15 @@
 - Add data viewer popups & relevant components for popup composition
   - Data viewer popup (view list of level & general info)
     - Left side: ID list
-    - Right side: general saved info, actions (open level, link level, load current level info, open data viewer, delete)
+    - Right side: general saved info, actions (load current level info, open data viewer, delete)
     - Reload & mod settings button
-  - Level viewer popup (view runs of level & link)
+  - Level viewer popup (view runs of level)
     - List of saved runs
     - Filter runs by percentage precision & (not) from zero
   - Add button to open data popup to level info, editor level info, pause menu, main level select (has setting option to toggle)
 - Update handlers:
   - `SaveHandler`:
-    - Methods for geting path by file purpose (data, link, info, dir) & path exists checks
+    - Methods for geting path by file purpose (data, info, dir) & path exists checks
     - Method for getting saved level info
     - `getSavedData` is public
     - Save level info on level load & save
