@@ -11,6 +11,7 @@ class DCPDataPopup : public Popup {
 
   void onLevelSelected(const std::string& levelID) const;
   void onReload(CCObject*);
+  void onSettingsOpen(CCObject*);
 
 protected:
   bool init() override;
