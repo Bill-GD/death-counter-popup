@@ -84,3 +84,4 @@ jobs:
           allowUpdates: true
           generateReleaseNotes: true
           makeLatest: ${{ !contains(github.ref_name, 'beta') }}
+          prerelease: ${{ contains(github.ref_name, 'beta') }}
