@@ -2,5 +2,6 @@
 - Rename `deaths` to `runs`
 - Fix old stoi usages
 - Move save handler set level calls to outer layers (edit, main level, level info)
-  - Unset when exit
+  - Unset when exit & add check to data saving methods
   - `PlayLayer` still has a fallback for level setup & loading data, also unset on quit
+- Fix not creating level directory before saving any data

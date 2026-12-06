@@ -35,6 +35,12 @@ void SaveHandler::unsetLevel() {
   runs = {};
 }
 
+void SaveHandler::ensureDirectoryCreated() {
+  if (!pathExists(currentLevelID, SavePathType::DIR)) {
+    (void)asp::fs::createDirAll(getLevelPath(currentLevelID, SavePathType::DIR));
+  }
+}
+
 asp::fs::Path SaveHandler::getLevelPath(const std::string& levelID, const SavePathType type) {
   switch (type) {
     case SavePathType::DATA: return PATH / levelID / "data";
@@ -79,10 +85,7 @@ void SaveHandler::incrementRun(const std::string& runKey) {
 }
 
 RunCounter SaveHandler::getSavedData(const std::string& levelID) {
-  if (!pathExists(levelID, SavePathType::DATA)) {
-    (void)asp::fs::createDirAll(getLevelPath(levelID, SavePathType::DIR));
-    return {};
-  }
+  if (!pathExists(levelID, SavePathType::DATA)) return {};
 
   const auto [success, val] = FileUtils::tryRead(getLevelPath(levelID, SavePathType::DATA));
   if (!success) return {};
@@ -131,18 +134,21 @@ LevelInfo SaveHandler::getLevelInfo() {
 }
 
 void SaveHandler::saveCurrentLevelInfo() {
+  if (!isLevelSet()) return;
   log::info("Saving info of level {}", currentLevelID);
   FileUtils::tryWrite(getLevelPath(currentLevelID, SavePathType::INFO), matjson::Value(getLevelInfo()));
 }
 
 void SaveHandler::loadSaveData() {
+  if (!isLevelSet()) return;
   if (!shouldLoad) {
     log::info("This level was marked to not load, possibly platformer");
-    runs = {};
+    unsetLevel();
     return;
   }
-
   log::info("Loading deaths for level '{}' (id={})", currentLevelName, currentLevelID);
+
+  ensureDirectoryCreated();
   saveCurrentLevelInfo();
 
   auto otherData = getLatestLinkedData();
@@ -168,6 +174,7 @@ void SaveHandler::loadSaveData() {
 }
 
 void SaveHandler::saveData() {
+  if (!isLevelSet()) return;
   if (!shouldLoad) {
     log::info("This level was marked to not save, possibly platformer");
     return;
@@ -200,7 +207,7 @@ bool SaveHandler::deleteSavedData(const std::string& levelID) {
 }
 
 void SaveHandler::saveCurrentBest(float percent) {
-  if (currentLevelID.empty()) return;
+  if (!isLevelSet()) return;
   log::info("Saving new best of level {}", currentLevelID);
   const auto success = FileUtils::tryWriteString(
     getLevelPath(currentLevelID, SavePathType::BEST),
