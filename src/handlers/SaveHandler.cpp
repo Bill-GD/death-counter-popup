@@ -13,7 +13,7 @@ using namespace geode::prelude;
 bool SaveHandler::shouldLoad{};
 std::string SaveHandler::currentLevelID{};
 std::string SaveHandler::currentLevelName{};
-RunCounter SaveHandler::deaths{};
+RunCounter SaveHandler::runs{};
 
 const std::string& SaveHandler::getCurrentLevelID() {
   return currentLevelID;
@@ -53,14 +53,14 @@ void SaveHandler::incrementRun(const std::string& runKey) {
   // completion, already clamped to 100.00f -> reuse integer variant (if present)
   // only if most precise variant is missing
   if (key.starts_with("100")) {
-    if (const auto& it = deaths.find("100"); it != deaths.end()) {
+    if (const auto& it = runs.find("100"); it != runs.end()) {
       newRunDataCount = it->second.count;
     }
   }
 
   while (!key.empty()) {
-    if (!deaths.contains(key)) {
-      deaths[key] = RunData{
+    if (!runs.contains(key)) {
+      runs[key] = RunData{
         .count = newRunDataCount,
         .precision = LevelUtils::getKeyPrecision(key),
         .parent = LevelUtils::getParentKey(key),
@@ -69,7 +69,7 @@ void SaveHandler::incrementRun(const std::string& runKey) {
     deaths[key].count++;
     key = deaths[key].parent;
   }
-  log::info("Logged death/run: {}x{}", runKey, deaths[runKey].count);
+  log::info("Logged death/run: {}x{}", runKey, runs[runKey].count);
 }
 
 RunCounter SaveHandler::getSavedData(const std::string& levelID) {
@@ -132,7 +132,7 @@ void SaveHandler::saveCurrentLevelInfo() {
 void SaveHandler::loadSaveData() {
   if (!shouldLoad) {
     log::info("This level was marked to not load, possibly platformer");
-    deaths = {};
+    runs = {};
     return;
   }
 
@@ -145,13 +145,13 @@ void SaveHandler::loadSaveData() {
     otherData = DataMigrationHandler::parseOldData(DeathTrackerHandler::getSaveData(currentLevelID));
   }
 
-  deaths = getSavedData(currentLevelID);
+  runs = getSavedData(currentLevelID);
   if (otherData.empty()) return;
 
   bool changed = false;
   for (const auto& [runKey, runData] : otherData) {
-    if (!deaths.contains(runKey) || deaths[runKey].count < runData.count) {
-      deaths[runKey] = runData;
+    if (!runs.contains(runKey) || runs[runKey].count < runData.count) {
+      runs[runKey] = runData;
       changed = true;
     }
   }
@@ -171,7 +171,7 @@ void SaveHandler::saveData() {
   if (
     const auto success = FileUtils::tryWrite(
       getLevelPath(currentLevelID, SavePathType::DATA),
-      matjson::Value(deaths)
+      matjson::Value(runs)
     );
     !success
   ) {

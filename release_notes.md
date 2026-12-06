@@ -1,2 +1,3 @@
 - Port fix run sorting in level data popup (from #9)
+- Rename `deaths` to `runs`
 - Fix old stoi usages

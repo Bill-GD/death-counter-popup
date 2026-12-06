@@ -175,7 +175,7 @@ RunCounterLabel* DCPPlayLayer::getPopupLabel(const std::string& runKey, const st
 
   return RunCounterLabel::create(
     runLabelStr,
-    fmt::format("x{}", SaveHandler::deaths.at(runKey).count),
+    fmt::format("x{}", SaveHandler::runs.at(runKey).count),
     0.f,
     0.f,
     useGoldFont
@@ -194,7 +194,7 @@ void DCPPlayLayer::updateLabelText(const std::string& runKey, const std::string&
 
   m_fields->label->updateLabel(
     runLabelStr,
-    fmt::format("x{}", SaveHandler::deaths.at(runKey).count),
+    fmt::format("x{}", SaveHandler::runs.at(runKey).count),
     useGoldFont
   );
 }

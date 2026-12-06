@@ -23,7 +23,7 @@ class SaveHandler {
 
 public:
   const static inline auto PATH = Mod::get()->getSaveDir() / "levels";
-  static RunCounter deaths;
+  static RunCounter runs;
 
   static const std::string& getCurrentLevelID();
 
