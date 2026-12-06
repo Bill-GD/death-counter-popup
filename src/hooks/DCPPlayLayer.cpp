@@ -54,14 +54,15 @@ bool DCPPlayLayer::init(GJGameLevel* level, const bool dontCreateObject) {
 void DCPPlayLayer::onQuit() {
   if (!m_fields->isPlatformer) SaveHandler::saveData();
   if (SaveHandler::isLevelSet()) SaveHandler::unsetLevel();
+  m_fields->onQuitCalled = true;
   PlayLayer::onQuit();
 }
 
 void DCPPlayLayer::onExit() {
-  if (s_quitRequested) {
+  if (m_fields->quitRequested && !m_fields->onQuitCalled) {
     if (!m_fields->isPlatformer) SaveHandler::saveData();
     if (SaveHandler::isLevelSet()) SaveHandler::unsetLevel();
-    s_quitRequested = false;
+    m_fields->quitRequested = false;
   }
   PlayLayer::onExit();
 }
@@ -397,7 +398,7 @@ float DCPPlayLayer::getActualCurrentPercent() {
 }
 
 void DCPPlayLayer::markQuitRequested() {
-  s_quitRequested = true;
+  m_fields->quitRequested = true;
 }
 
 // void DCPPlayLayer::spawnDebugLabel() {

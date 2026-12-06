@@ -6,7 +6,7 @@
 - Fix internal parsing code.
 - Fix some data not saved properly when loading level for the 1st time.
 - Fix crash caused when other mods open levels their way(s).
-- Fix data not saved when opening levels from Carousel Lists mod.
+- Fix data not saved when opening levels from Carousel Lists mod (or mods with similar level exit flow).
 
 ## 1.2.0-beta.1 (05/12/2026)
 

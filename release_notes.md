@@ -5,8 +5,7 @@
   - Unset when exit & add check to data saving methods
   - `PlayLayer` still has a fallback for level setup & loading data, also unset on quit
 - Fix not creating level directory before saving any data
-- Add saving support for `km7dev.carousel-lists`
-  - The mod bypasses `PlayLayer::onQuit`
-  - Detect quit from `PauseLayer` & `EndLevelLayer` with the user flag `km7dev.carousel-lists/from-lmlp`
-  - Save data in `PlayLayer::onExit` on in this case
+- Add saving support for mods that bypass `PlayLayer::onQuit`
+  - Detect quit from `PauseLayer::onQuit` & `EndLevelLayer::onMenu`
+  - `PlayLayer::onExit` is used as replacement for `PlayLayer::onQuit` (if that one isn't called)
 - CMakeLists now takes headers in `/includes`

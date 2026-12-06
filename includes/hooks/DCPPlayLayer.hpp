@@ -33,6 +33,8 @@ class $modify(DCPPlayLayer, PlayLayer) {
     bool isPlatformer = false;
 
     // int debugUpdateCount = 0;
+    bool quitRequested = false;
+    bool onQuitCalled = false;
     Fields() {}
   };
 
@@ -60,10 +62,7 @@ class $modify(DCPPlayLayer, PlayLayer) {
   void applyGoldenBestToVanillaPercentage();
   static float getActualCurrentPercent();
 
-  static void markQuitRequested();
+  void markQuitRequested();
   // void spawnDebugLabel();
   // void updateDebugLabel(const std::string& text);
-
-private:
-  static inline bool s_quitRequested = false;
 };
