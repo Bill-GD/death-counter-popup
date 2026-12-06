@@ -8,9 +8,9 @@ else()
 endif()
 set(CMAKE_CXX_VISIBILITY_PRESET hidden)
 
-project(death-counter-popup VERSION 1.1.5)
+project(death-counter-popup VERSION 1.0.0)
 
-file(GLOB_RECURSE SOURCES CONFIGURE_DEPENDS src/*.cpp)
+file(GLOB_RECURSE SOURCES CONFIGURE_DEPENDS includes/*.hpp src/*.cpp)
 
 add_library(${PROJECT_NAME} SHARED ${SOURCES})
 

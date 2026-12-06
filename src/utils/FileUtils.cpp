@@ -8,7 +8,7 @@ bool FileUtils::tryWriteString(const asp::fs::PathView& filePath, const std::str
     if (res.isOk()) {
       return true;
     }
-    log::warn("Write failed (attempt {}): {}", i + 1, res.unwrapErr());
+    log::warn("Write failed {} (attempt {}): {}", filePath.string(), i + 1, res.unwrapErr());
   }
   return false;
 }
@@ -23,7 +23,7 @@ std::pair<bool, matjson::Value> FileUtils::tryRead(const asp::fs::PathView& file
     if (res.isOk()) {
       return {true, res.unwrap()};
     }
-    if (shouldLog) log::warn("Read {} failed (attempt {}): {}", filePath.string(), i + 1, res.unwrapErr());
+    if (shouldLog) log::warn("Read failed {} (attempt {}): {}", filePath.string(), i + 1, res.unwrapErr());
   }
   return {false, {}};
 }
@@ -34,7 +34,7 @@ std::pair<bool, std::string> FileUtils::tryReadString(const asp::fs::PathView& f
     if (res.isOk()) {
       return {true, res.unwrap()};
     }
-    if (shouldLog) log::warn("Read {} failed (attempt {}): {}", filePath.string(), i + 1, res.unwrapErr());
+    if (shouldLog) log::warn("Read failed {} (attempt {}): {}", filePath.string(), i + 1, res.unwrapErr());
   }
   return {false, ""};
 }

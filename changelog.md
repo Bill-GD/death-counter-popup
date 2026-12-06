@@ -4,8 +4,9 @@
 
 - Fix run sorting in level data popup.
 - Fix internal parsing code.
-- Fix crash caused when other mods open levels their way(s).
 - Fix some data not saved properly when loading level for the 1st time.
+- Fix crash caused when other mods open levels their way(s).
+- Fix data not saved when opening levels from Carousel Lists mod.
 
 ## 1.2.0-beta.1 (05/12/2026)
 

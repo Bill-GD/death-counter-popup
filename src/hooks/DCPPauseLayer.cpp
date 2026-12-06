@@ -2,6 +2,7 @@
 
 #include "handlers/SaveHandler.hpp"
 #include "handlers/settings/Settings.hpp"
+#include "hooks/DCPPlayLayer.hpp"
 #include "utils/LevelUtils.hpp"
 #include "ui/components/DCPDataViewerButton.hpp"
 
@@ -22,7 +23,7 @@ void DCPPauseLayer::customSetup() {
 
     const auto [labelPrefix, labelPercent] = Utils::splitOnce(sourceLabel->getString(), ' ');
     const auto percentStr = labelPercent.empty() ? labelPrefix : labelPercent;
-    const auto percentNumStr= Utils::splitOnce(percentStr, '%').first;
+    const auto percentNumStr = Utils::splitOnce(percentStr, '%').first;
     const auto parseRes = utils::numFromString<float>(percentNumStr);
     if (parseRes.isErr()) return;
 
@@ -53,4 +54,11 @@ void DCPPauseLayer::customSetup() {
     sideMenu->addChild(dcpButton);
     sideMenu->updateLayout();
   }
+}
+
+void DCPPauseLayer::onQuit(CCObject* sender) {
+  if (const auto playLayer = PlayLayer::get(); playLayer->getUserFlag("km7dev.carousel-lists/from-lmlp")) {
+    DCPPlayLayer::markQuitRequested();
+  }
+  PauseLayer::onQuit(sender);
 }

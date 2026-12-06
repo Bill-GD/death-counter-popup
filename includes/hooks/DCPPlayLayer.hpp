@@ -38,6 +38,7 @@ class $modify(DCPPlayLayer, PlayLayer) {
 
   bool init(GJGameLevel* level, bool dontCreateObject);
   void onQuit();
+  void onExit() override;
   void resetLevel() override;
   void destroyPlayer(PlayerObject* player, GameObject* gameObject) override;
   void levelComplete();
@@ -59,6 +60,10 @@ class $modify(DCPPlayLayer, PlayLayer) {
   void applyGoldenBestToVanillaPercentage();
   static float getActualCurrentPercent();
 
+  static void markQuitRequested();
   // void spawnDebugLabel();
   // void updateDebugLabel(const std::string& text);
+
+private:
+  static inline bool s_quitRequested = false;
 };
