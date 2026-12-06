@@ -230,14 +230,15 @@ std::string LevelUtils::getLevelID(GJGameLevel* level) {
 
 LevelIDParseResult LevelUtils::parseLevelID(const std::string& levelID) {
   int id = 0;
-  GJLevelType levelType = GJLevelType::Default;
+  auto levelType = GJLevelType::Default;
   bool isDaily = false;
   bool isGauntlet = false;
 
   if (!levelID.empty() && std::isdigit(levelID.at(0))) {
     if (levelID.contains('-')) {
       const auto [idStr, type] = Utils::splitOnce(levelID, '-');
-      id = std::stoi(idStr);
+      const auto parseRes = utils::numFromString<int>(idStr);
+      id = parseRes.unwrapOrDefault();
 
       if (type == "local") levelType = GJLevelType::Main;
       else if (type == "editor") levelType = GJLevelType::Editor;
@@ -247,7 +248,8 @@ LevelIDParseResult LevelUtils::parseLevelID(const std::string& levelID) {
         levelType = GJLevelType::Saved;
       }
     } else {
-      id = std::stoi(levelID);
+      const auto parseRes = utils::numFromString<int>(levelID);
+      id = parseRes.unwrapOrDefault();
       levelType = GJLevelType::Saved;
     }
   }

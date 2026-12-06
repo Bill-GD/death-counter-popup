@@ -8,7 +8,7 @@
   },
   "id": "billgd.death_counter_popup",
   "name": "Death Counter Popup",
-  "version": "v1.2.0-beta.1",
+  "version": "v1.2.0-beta.2",
   "developer": "BillGD",
   "description": "Shows a text popup of a run counter",
   "settings": {
