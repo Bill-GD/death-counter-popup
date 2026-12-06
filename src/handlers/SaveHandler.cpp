@@ -29,6 +29,12 @@ void SaveHandler::setLevel(GJGameLevel* level) {
   currentLevelName = level->m_levelName;
 }
 
+void SaveHandler::unsetLevel() {
+  currentLevelID = "";
+  currentLevelName = "";
+  runs = {};
+}
+
 asp::fs::Path SaveHandler::getLevelPath(const std::string& levelID, const SavePathType type) {
   switch (type) {
     case SavePathType::DATA: return PATH / levelID / "data";
@@ -66,8 +72,8 @@ void SaveHandler::incrementRun(const std::string& runKey) {
         .parent = LevelUtils::getParentKey(key),
       };
     }
-    deaths[key].count++;
-    key = deaths[key].parent;
+    runs[key].count++;
+    key = runs[key].parent;
   }
   log::info("Logged death/run: {}x{}", runKey, runs[runKey].count);
 }

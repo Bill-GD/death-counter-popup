@@ -1,9 +1,9 @@
 #include "hooks/DCPEditLevelLayer.hpp"
+
 #include "Geode/Geode.hpp"
 #include "handlers/SaveHandler.hpp"
 #include "handlers/settings/Settings.hpp"
 #include "ui/components/DCPDataViewerButton.hpp"
-#include "utils/LevelUtils.hpp"
 
 bool DCPEditLevelLayer::init(GJGameLevel* level) {
   if (!EditLevelLayer::init(level)) {
@@ -27,4 +27,9 @@ bool DCPEditLevelLayer::init(GJGameLevel* level) {
   }
 
   return true;
+}
+
+void DCPEditLevelLayer::onExit() {
+  if (SaveHandler::isLevelSet()) SaveHandler::unsetLevel();
+  EditLevelLayer::onExit();
 }

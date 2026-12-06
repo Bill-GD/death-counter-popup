@@ -10,7 +10,8 @@
 using namespace geode::prelude;
 
 bool DCPPlayLayer::init(GJGameLevel* level, const bool dontCreateObject) {
-  if (level->m_levelType == GJLevelType::Main) {
+  // fallback for modded layers not going through vanilla layers
+  if (!SaveHandler::isLevelSet()) {
     SaveHandler::setLevel(level);
     SaveHandler::loadSaveData();
   }
@@ -51,6 +52,7 @@ bool DCPPlayLayer::init(GJGameLevel* level, const bool dontCreateObject) {
 
 void DCPPlayLayer::onQuit() {
   if (!m_fields->isPlatformer) SaveHandler::saveData();
+  if (SaveHandler::isLevelSet()) SaveHandler::unsetLevel();
   PlayLayer::onQuit();
 }
 

@@ -29,6 +29,7 @@ public:
 
   static bool isLevelSet();
   static void setLevel(GJGameLevel* level);
+  static void unsetLevel();
   static void incrementRun(const std::string& runKey);
   static RunCounter getSavedData(const std::string& levelID);
   static void loadSaveData();

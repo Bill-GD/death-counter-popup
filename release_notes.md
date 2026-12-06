@@ -1,3 +1,6 @@
 - Port fix run sorting in level data popup (from #9)
 - Rename `deaths` to `runs`
 - Fix old stoi usages
+- Move save handler set level calls to outer layers (edit, main level, level info)
+  - Unset when exit
+  - `PlayLayer` still has a fallback for level setup & loading data, also unset on quit
