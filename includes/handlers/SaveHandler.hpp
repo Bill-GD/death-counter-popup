@@ -8,6 +8,9 @@ using namespace geode::prelude;
 
 enum class SavePathType { DIR, DATA, INFO, BEST };
 
+inline constexpr std::string_view MERGE_DATA_SOURCE_MOD = "mod";
+inline constexpr std::string_view MERGE_DATA_SOURCE_VANILLA = "vanilla";
+
 class SaveHandler {
   static bool shouldLoad;
   static std::string currentLevelName;

@@ -22,6 +22,7 @@ class Settings {
   static bool vanillaPercentageGoldenBest;
   static bool pauseMenuDecimalPercentage;
   static bool showPopupButton;
+  static std::string mergeDataSource;
 
 public:
   static void init();
@@ -44,6 +45,7 @@ public:
   static void setVanillaPercentageGoldenBest(bool value);
   static void setPauseMenuDecimalPercentage(bool value);
   static void setShowPopupButton(bool value);
+  static void setMergeDataSource(const std::string& value);
 
   static bool isEnabled();
   static bool isNewBestGolden();
@@ -61,4 +63,5 @@ public:
   static bool isVanillaPercentageGoldenBest();
   static bool isPauseMenuPercentageDecimal();
   static bool popupButtonShown();
+  static std::string getMergeDataSource();
 };

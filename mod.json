@@ -8,7 +8,7 @@
   },
   "id": "billgd.death_counter_popup",
   "name": "Death Counter Popup",
-  "version": "v1.2.0-beta.2",
+  "version": "v1.2.0-beta.3",
   "developer": "BillGD",
   "description": "Shows a text popup of a run counter",
   "settings": {
@@ -143,6 +143,14 @@
     "save-data-title": {
       "type": "title",
       "name": "Save data"
+    },
+    "merge-data-source": {
+      "type": "string",
+      "name": "Merge data from",
+      "description": "Either Death Tracker mod, or vanilla 2.2091 Tracker. Default is the mod",
+      "default": "mod",
+      "match": "[a-z]+",
+      "one-of": ["mod", "vanilla"]
     },
     "migrate-all": {
       "type": "custom:dcp-setting-button",

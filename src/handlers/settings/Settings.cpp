@@ -19,6 +19,7 @@ bool Settings::excludeGoldenForCount{};
 bool Settings::vanillaPercentageGoldenBest{};
 bool Settings::pauseMenuDecimalPercentage{};
 bool Settings::showPopupButton{};
+std::string Settings::mergeDataSource{};
 
 void Settings::init() {
   enabled = Mod::get()->getSettingValue<bool>("enable");
@@ -38,6 +39,7 @@ void Settings::init() {
   vanillaPercentageGoldenBest = Mod::get()->getSettingValue<bool>("vanilla-percentage-golden-best");
   pauseMenuDecimalPercentage = Mod::get()->getSettingValue<bool>("pause-menu-decimal-percentage");
   showPopupButton = Mod::get()->getSettingValue<bool>("show-popup-button");
+  mergeDataSource = Mod::get()->getSettingValue<std::string>("merge-data-source");
 }
 
 void Settings::addListeners() {
@@ -58,6 +60,7 @@ void Settings::addListeners() {
   listenForSettingChanges<bool>("vanilla-percentage-golden-best", setVanillaPercentageGoldenBest);
   listenForSettingChanges<bool>("pause-menu-decimal-percentage", setPauseMenuDecimalPercentage);
   listenForSettingChanges<bool>("show-popup-button", setShowPopupButton);
+  listenForSettingChanges<std::string>("merge-data-source", setMergeDataSource);
 }
 
 void Settings::setEnable(const bool value) { enabled = value; }
@@ -77,6 +80,7 @@ void Settings::setExcludeGoldenForCount(const bool value) { excludeGoldenForCoun
 void Settings::setVanillaPercentageGoldenBest(const bool value) { vanillaPercentageGoldenBest = value; }
 void Settings::setPauseMenuDecimalPercentage(const bool value) { pauseMenuDecimalPercentage = value; }
 void Settings::setShowPopupButton(bool value) { showPopupButton = value; }
+void Settings::setMergeDataSource(const std::string& value) { mergeDataSource = value; }
 
 bool Settings::isEnabled() { return enabled; }
 bool Settings::isNewBestGolden() { return goldenNewBest; }
@@ -94,3 +98,4 @@ bool Settings::isGoldenExcludedForCount() { return excludeGoldenForCount; }
 bool Settings::isVanillaPercentageGoldenBest() { return vanillaPercentageGoldenBest; }
 bool Settings::isPauseMenuPercentageDecimal() { return pauseMenuDecimalPercentage; }
 bool Settings::popupButtonShown() { return showPopupButton; }
+std::string Settings::getMergeDataSource() { return mergeDataSource; }
