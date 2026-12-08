@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.2.0-beta.3 (--/12/2026)
+
+- Add setting option to change base data source: Death Tracker mod or vanilla Tracker.
+- Re-add play button to popup, skips & notifies for dailies & weeklies (locked by demon keys).
+
 ## 1.2.0-beta.2 (06/12/2026)
 
 - Fix run sorting in level data popup.

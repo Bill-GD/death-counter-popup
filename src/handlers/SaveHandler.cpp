@@ -85,7 +85,12 @@ void SaveHandler::incrementRun(const std::string& runKey) {
   log::info("Logged death/run: {}x{}", runKey, runs[runKey].count);
 }
 
-void SaveHandler::mergeTrackerData(const std::string & levelID) {
+int SaveHandler::getRunCount(const std::string& runKey) {
+  if (runs.contains(runKey)) return runs.at(runKey).count;
+  return 0;
+}
+
+void SaveHandler::mergeTrackerData(const std::string& levelID) {
   const std::string dataSource = Settings::getMergeDataSource();
 
   if (dataSource == MERGE_DATA_SOURCE_MOD) {

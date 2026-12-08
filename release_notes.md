@@ -1,11 +1,6 @@
-- Port fix run sorting in level data popup (from #9)
-- Rename `deaths` to `runs`
-- Fix old stoi usages
-- Move save handler set level calls to outer layers (edit, main level, level info)
-  - Unset when exit & add check to data saving methods
-  - `PlayLayer` still has a fallback for level setup & loading data, also unset on quit
-- Fix not creating level directory before saving any data
-- Add saving support for mods that bypass `PlayLayer::onQuit`
-  - Detect quit from `PauseLayer::onQuit` & `EndLevelLayer::onMenu`
-  - `PlayLayer::onExit` is used as replacement for `PlayLayer::onQuit` (if that one isn't called)
-- CMakeLists now takes headers in `/includes`
+- Add setting option to change data merging source: mod or vanilla
+- Extract data merging out of `SaveHandler::loadSaveData` to a method 
+- Re-add play button to popup, skips & notifies for dailies & weeklies
+- Move `DCPDataViewerButton` from `ui/components` to `ui`
+- Remove all leading zero for decimals < 1
+- `SaveHandler::runs` is private, add method to get count of run (handles unknown run)
