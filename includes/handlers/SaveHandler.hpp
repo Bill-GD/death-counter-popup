@@ -15,26 +15,29 @@ class SaveHandler {
   static bool shouldLoad;
   static std::string currentLevelName;
   static std::string currentLevelID;
+  static RunCounter runs;
 
   static asp::fs::Path getLevelPath(const std::string& levelID, SavePathType type);
   static bool pathExists(const std::string& levelID, SavePathType type);
 
-  static RunCounter getLatestLinkedData();
+  static RunCounter getLatestLinkedData(const std::string& levelID);
 
   static LevelInfo getLevelInfo();
   static void saveCurrentLevelInfo();
+  static void ensureDirectoryCreated();
 
 public:
   const static inline auto PATH = Mod::get()->getSaveDir() / "levels";
-  static RunCounter runs;
 
   static const std::string& getCurrentLevelID();
 
   static bool isLevelSet();
   static void setLevel(GJGameLevel* level);
   static void unsetLevel();
-  static void ensureDirectoryCreated();
+
   static void incrementRun(const std::string& runKey);
+
+  static void mergeTrackerData(const std::string& levelID);
   static RunCounter getSavedData(const std::string& levelID);
   static void loadSaveData();
   static void saveData();
@@ -42,6 +45,7 @@ public:
 
   static void saveCurrentBest(float percent);
   static float getSavedCurrentBest();
+
   static LevelInfoFromFileResult getLevelInfoFromFile(const std::string& levelID, bool shouldLog = true);
   static LevelSaveDataMetadata getMetadata(const std::string& levelID);
 };

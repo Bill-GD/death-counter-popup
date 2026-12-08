@@ -1,6 +1,7 @@
 #include "handlers/SaveHandler.hpp"
 
 #include "asp/fs/fs.hpp"
+#include "handlers/settings/Settings.hpp"
 #include "handlers/DataMigrationHandler.hpp"
 #include "handlers/DeathTrackerHandler.hpp"
 #include "types/LevelInfo.hpp"
@@ -84,6 +85,35 @@ void SaveHandler::incrementRun(const std::string& runKey) {
   log::info("Logged death/run: {}x{}", runKey, runs[runKey].count);
 }
 
+void SaveHandler::mergeTrackerData(const std::string & levelID) {
+  const std::string dataSource = Settings::getMergeDataSource();
+
+  if (dataSource == MERGE_DATA_SOURCE_MOD) {
+    auto otherData = getLatestLinkedData(levelID);
+    if (otherData.empty()) {
+      // log::info("No linked level found, load from Death Tracker");
+      otherData = DataMigrationHandler::parseOldData(DeathTrackerHandler::getSaveData(currentLevelID));
+    }
+
+    if (otherData.empty()) return;
+
+    bool changed = false;
+    for (const auto& [runKey, runData] : otherData) {
+      if (!runs.contains(runKey) || runs[runKey].count < runData.count) {
+        runs[runKey] = runData;
+        changed = true;
+      }
+    }
+    if (changed) {
+      // log::info("Updated save data");
+      saveData();
+    }
+  }
+
+  // fallback or invalid
+  // TODO: fetch & parse vanilla tracker data
+}
+
 RunCounter SaveHandler::getSavedData(const std::string& levelID) {
   if (!pathExists(levelID, SavePathType::DATA)) return {};
 
@@ -93,8 +123,8 @@ RunCounter SaveHandler::getSavedData(const std::string& levelID) {
   return Utils::tryParse<RunCounter>(val);
 }
 
-RunCounter SaveHandler::getLatestLinkedData() {
-  const auto linkedLevels = DeathTrackerHandler::getLinkedLevels(currentLevelID);
+RunCounter SaveHandler::getLatestLinkedData(const std::string& levelID) {
+  const auto linkedLevels = DeathTrackerHandler::getLinkedLevels(levelID);
 
   std::vector<std::pair<std::string, asp::SystemTime>> linkedLevelFiles = {};
   for (const auto& linkedLevelID : linkedLevels) {
@@ -151,26 +181,8 @@ void SaveHandler::loadSaveData() {
   ensureDirectoryCreated();
   saveCurrentLevelInfo();
 
-  auto otherData = getLatestLinkedData();
-  if (otherData.empty()) {
-    log::info("No linked level found, load from Death Tracker");
-    otherData = DataMigrationHandler::parseOldData(DeathTrackerHandler::getSaveData(currentLevelID));
-  }
-
   runs = getSavedData(currentLevelID);
-  if (otherData.empty()) return;
-
-  bool changed = false;
-  for (const auto& [runKey, runData] : otherData) {
-    if (!runs.contains(runKey) || runs[runKey].count < runData.count) {
-      runs[runKey] = runData;
-      changed = true;
-    }
-  }
-  if (changed) {
-    log::info("Updated save data");
-    saveData();
-  }
+  mergeTrackerData(currentLevelID);
 }
 
 void SaveHandler::saveData() {
