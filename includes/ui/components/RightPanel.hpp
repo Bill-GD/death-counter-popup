@@ -10,7 +10,7 @@ class RightPanel : public CCNode {
   std::string m_selectedLevelID;
   bool m_isLinking = false;
 
-  // void onPlayButtonClicked(CCObject* sender);
+  void onPlayButtonClicked(CCObject* sender);
   // void onLinkingButtonClicked(CCObject* sender);
   void onLoadCurrentButtonClicked(CCObject*);
   void onStatButtonClicked(CCObject* sender);

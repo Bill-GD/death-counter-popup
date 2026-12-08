@@ -52,6 +52,7 @@ bool DCPDataPopup::init() {
   const auto infoButton = InfoAlertButton::create(
     "General Data Viewer",
     R"(Shows list of saved levels, can filter by name or ID (similar but different from level ID).
+<cy>Play button</c>: open the level page unless it's daily/weekly which can be locked with demon keys.
 <cy>ID button</c>: load the info for the current level (requires opening a level first).
 <cy>Stat button</c>: show saved data of selected level.
 <cy>Delete button</c>: delete the selected level saved data.)",

@@ -31,14 +31,14 @@ bool RightPanel::init(float width, float controlHeight, float infoHeight, float 
 
   const auto buttonHeight = controlHeight - 10.f;
 
-  // const auto playSprite = CCSprite::createWithSpriteFrameName("GJ_playBtn2_001.png");
-  // playSprite->setScale(buttonHeight / playSprite->getContentHeight());
-  // const auto playButton = CCMenuItemSpriteExtra::create(
-  //   playSprite,
-  //   this,
-  //   menu_selector(RightPanel::onPlayButtonClicked)
-  // );
-  // playButton->setContentSize({buttonHeight, buttonHeight});
+  const auto playSprite = CCSprite::createWithSpriteFrameName("GJ_playBtn2_001.png");
+  playSprite->setScale(buttonHeight / playSprite->getContentHeight());
+  const auto playButton = CCMenuItemSpriteExtra::create(
+    playSprite,
+    this,
+    menu_selector(RightPanel::onPlayButtonClicked)
+  );
+  playButton->setContentSize({buttonHeight, buttonHeight});
 
   // const auto linkSprite = CCSprite::createWithSpriteFrameName("gj_linkBtn_001.png");
   // const auto unlinkSprite = CCSprite::createWithSpriteFrameName("gj_linkBtnOff_001.png");
@@ -83,7 +83,7 @@ bool RightPanel::init(float width, float controlHeight, float infoHeight, float 
   );
   deleteButton->setContentSize({buttonHeight, buttonHeight});
 
-  // controlMenu->addChild(playButton);
+  controlMenu->addChild(playButton);
   // controlMenu->addChild(m_linkingButton);
   controlMenu->addChild(loadCurrentButton);
   controlMenu->addChild(statButton);
@@ -145,37 +145,41 @@ Fully deleted levels can't be loaded, I can't do anything about that.)",
   return true;
 }
 
-// void RightPanel::onPlayButtonClicked(CCObject*) {
-//   if (m_selectedLevelID.empty()) return;
-//
-//   const auto [id, levelType, gameLevel] = LevelUtils::getLevel(m_selectedLevelID);
-//   if (!gameLevel) {
-//     Notification::create("Could not get level, aborted", NotificationIcon::Info)->show();
-//     return;
-//   }
-//
-//   CCScene* scene;
-//   switch (levelType) {
-//     case GJLevelType::Main: {
-//       scene = LevelSelectLayer::scene(std::max(id - 1, 0));
-//       Notification::create("Remember: play once to update info.")->show();
-//       break;
-//     }
-//     case GJLevelType::Editor: {
-//       scene = EditLevelLayer::scene(gameLevel);
-//       break;
-//     }
-//     default: {
-//       scene = LevelInfoLayer::scene(gameLevel, false);
-//       break;
-//     }
-//   }
-//
-//   DCPDataPopup::closePopup();
-//   const auto ccDirector = CCDirector::sharedDirector();
-//   if (ccDirector->getRunningScene()) ccDirector->replaceScene(scene);
-//   else ccDirector->pushScene(scene);
-// }
+void RightPanel::onPlayButtonClicked(CCObject*) {
+  if (m_selectedLevelID.empty()) return;
+  if (m_selectedLevelID.contains("daily")) {
+    Notification::create("Daily & weekly levels can be locked, aborted", NotificationIcon::Info)->show();
+    return;
+  }
+
+  const auto [id, levelType, gameLevel] = LevelUtils::getLevel(m_selectedLevelID);
+  if (!gameLevel) {
+    Notification::create("Could not get level, aborted", NotificationIcon::Info)->show();
+    return;
+  }
+
+  CCScene* scene;
+  switch (levelType) {
+    case GJLevelType::Main: {
+      scene = LevelSelectLayer::scene(std::max(id - 1, 0));
+      Notification::create("Remember: play once to update info.")->show();
+      break;
+    }
+    case GJLevelType::Editor: {
+      scene = EditLevelLayer::scene(gameLevel);
+      break;
+    }
+    default: {
+      scene = LevelInfoLayer::scene(gameLevel, false);
+      break;
+    }
+  }
+
+  DCPDataPopup::closePopup();
+  const auto ccDirector = CCDirector::sharedDirector();
+  if (ccDirector->getRunningScene()) ccDirector->replaceScene(scene);
+  else ccDirector->pushScene(scene);
+}
 
 // void RightPanel::onLinkingButtonClicked(CCObject* sender) {
 //   const auto toggle = typeinfo_cast<CCMenuItemToggler*>(sender);
