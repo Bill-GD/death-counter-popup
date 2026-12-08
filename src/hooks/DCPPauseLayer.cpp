@@ -48,7 +48,7 @@ void DCPPauseLayer::customSetup() {
     const auto sideMenu = m_mainLayer->getChildByID("left-button-menu");
     if (!sideMenu) return;
 
-    const auto dcpButton = DCPDataViewerButton::create(0.575f);
+    const auto dcpButton = DCPDataViewerButton::create(.575f);
     if (!dcpButton) return;
 
     sideMenu->addChild(dcpButton);

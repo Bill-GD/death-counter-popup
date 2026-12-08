@@ -242,10 +242,10 @@ CCSequence* DCPPlayLayer::getPopupSequence(const bool isParent) {
   if (popupStyle == POPUP_STYLE_ANIMATED) {
     if (isParent) {
       return CCSequence::create(
-        CCEaseBackOut::create(CCScaleTo::create(0.15f, 1.25f)),
-        CCEaseBackOut::create(CCScaleTo::create(0.2f, m_fields->endScale)),
+        CCEaseBackOut::create(CCScaleTo::create(.15f, 1.25f)),
+        CCEaseBackOut::create(CCScaleTo::create(.2f, m_fields->endScale)),
         CCDelayTime::create(1.85f),
-        CCScaleTo::create(0.25f, 0.f),
+        CCScaleTo::create(.25f, 0.f),
         CCCallFunc::create(this, callfunc_selector(DCPPlayLayer::removeLabel)),
         nullptr
       );
@@ -267,9 +267,9 @@ CCSequence* DCPPlayLayer::getPopupSequence(const bool isParent) {
       );
     }
     return CCSequence::create(
-      CCFadeTo::create(0.15f, Settings::getOpacity()),
+      CCFadeTo::create(.15f, Settings::getOpacity()),
       CCDelayTime::create(1.95f),
-      CCFadeTo::create(0.4f, 0),
+      CCFadeTo::create(.4f, 0),
       nullptr
     );
   }
@@ -319,8 +319,8 @@ void DCPPlayLayer::fetchBestLabel() {
   ) {
     m_fields->bestLabel = Label::create("", "bigFont.fnt");
     m_fields->bestLabel->setID("best-percentage-label");
-    m_fields->bestLabel->setScale(m_fields->percentageScale * 0.45f);
-    m_fields->bestLabel->setAnchorPoint({0.5f, 1.f});
+    m_fields->bestLabel->setScale(m_fields->percentageScale * .45f);
+    m_fields->bestLabel->setAnchorPoint({.5f, 1.f});
     m_fields->bestLabel->setZOrder(m_percentageLabel->getZOrder());
     addChild(m_fields->bestLabel);
   } else if (m_fields->bestLabel != bestLabelNode) {
@@ -405,9 +405,9 @@ void DCPPlayLayer::markQuitRequested() {
 //   if (m_fields->debugLabel) return;
 //   m_fields->debugLabel = Label::create("", "bigFont.fnt");
 //   m_fields->debugLabel->setID("best-percentage-label");
-//   m_fields->debugLabel->setAnchorPoint({0.f, 0.5f});
+//   m_fields->debugLabel->setAnchorPoint({0.f, .5f});
 //   m_fields->debugLabel->setAnchorPoint({0.f, 0.f});
-//   m_fields->debugLabel->setScale(0.5f);
+//   m_fields->debugLabel->setScale(.5f);
 //   m_fields->debugLabel->setPosition({0.f, 0.f});
 //   this->getChildByID("UILayer")->addChild(m_fields->debugLabel);
 // }

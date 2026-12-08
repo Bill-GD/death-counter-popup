@@ -25,12 +25,12 @@ bool LevelTile::init(LevelTileInfo tileInfo, const CCSize& size, std::function<v
   setContentSize(size);
 
   const auto textClip = CCClippingNode::create();
-  textClip->setContentSize({getContentWidth() * 0.7f, getContentHeight()});
-  textClip->setAnchorPoint({0.f, 0.5f});
+  textClip->setContentSize({getContentWidth() * .7f, getContentHeight()});
+  textClip->setAnchorPoint({0.f, .5f});
 
   const auto stencil = CCScale9Sprite::create("geode.loader/GE_square01.png");
   stencil->setContentSize(textClip->getContentSize());
-  stencil->setAnchorPoint({0.f, 0.5f});
+  stencil->setAnchorPoint({0.f, .5f});
   stencil->setPosition({0.f, textClip->getContentHeight() / 2.f});
   textClip->setStencil(stencil);
 
@@ -38,22 +38,22 @@ bool LevelTile::init(LevelTileInfo tileInfo, const CCSize& size, std::function<v
     fmt::format("{}", tileInfo.name.empty() ? "N/A" : tileInfo.name),
     "bigFont.fnt"
   );
-  nameLabel->setScale(0.35f);
-  nameLabel->setAnchorPoint({0.f, 0.5f});
+  nameLabel->setScale(.35f);
+  nameLabel->setAnchorPoint({0.f, .5f});
   nameLabel->setAlignment(Label::Alignment::Left);
 
   const auto idLabel = Label::create(fmt::format("{}", tileInfo.id), "bigFont.fnt");
-  idLabel->setScale(0.3f);
+  idLabel->setScale(.3f);
   idLabel->setColor(ccColor3B{200, 200, 200});
-  idLabel->setAnchorPoint({0.f, 0.5f});
+  idLabel->setAnchorPoint({0.f, .5f});
   idLabel->setAlignment(Label::Alignment::Left);
 
   textClip->addChildAtPosition(nameLabel, Anchor::Left, {0, 5.f});
   textClip->addChildAtPosition(idLabel, Anchor::Left, {0, -5.f});
 
   const auto menu = CCMenu::create();
-  menu->setContentSize({getContentWidth() * 0.25f, getContentHeight()});
-  menu->setAnchorPoint({1.f, 0.5f});
+  menu->setContentSize({getContentWidth() * .25f, getContentHeight()});
+  menu->setAnchorPoint({1.f, .5f});
 
   const auto arrow = CCMenuItemSpriteExtra::create(
     CCSprite::createWithSpriteFrameName("GJ_arrow_01_001.png"),
@@ -61,10 +61,10 @@ bool LevelTile::init(LevelTileInfo tileInfo, const CCSize& size, std::function<v
     menu_selector(LevelTile::onLevelSelected)
   );
   arrow->setRotation(180.f);
-  arrow->setAnchorPoint({0.5f, 0.5f});
+  arrow->setAnchorPoint({.5f, .5f});
   arrow->setUserObject(CCString::create(tileInfo.id));
 
-  menu->setScale(0.55f);
+  menu->setScale(.55f);
   menu->addChildAtPosition(arrow, Anchor::Center);
 
   addChildAtPosition(textClip, Anchor::Left, {10.f, 0});

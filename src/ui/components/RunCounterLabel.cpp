@@ -32,7 +32,7 @@ void RunCounterLabel::updateLabel(const std::string& runText, const std::string&
   m_countLabel->setText(countText);
   if (Settings::isGoldenExcludedForCount() && useGoldFont) m_countLabel->setFont("bigFont.fnt");
   else m_countLabel->setFont(font);
-  m_countLabel->setScale(labelScale * 0.7f);
+  m_countLabel->setScale(labelScale * .7f);
   m_countLabel->setOpacity(Settings::getOpacity());
 
   m_countLabel->setPositionX(m_runLabel->getScaledContentWidth());
@@ -61,7 +61,7 @@ bool RunCounterLabel::init(
     return false;
   }
 
-  const auto labelScale = Settings::getScale() + (goldenNewBest ? 0.35f : 0.f);
+  const auto labelScale = Settings::getScale() + (goldenNewBest ? .35f : 0.f);
   const auto font = goldenNewBest ? "goldFont.fnt" : "bigFont.fnt";
 
   m_runLabel = Label::create(runText, font);
@@ -74,7 +74,7 @@ bool RunCounterLabel::init(
   m_countLabel->setID("count-label");
   m_countLabel->setOpacity(opacity);
   m_countLabel->setAnchorPoint({0.f, 0.f});
-  m_countLabel->setScale(labelScale * 0.7f);
+  m_countLabel->setScale(labelScale * .7f);
 
   addChild(m_runLabel);
   addChild(m_countLabel);
@@ -95,7 +95,7 @@ bool RunCounterLabel::init(
   setPosition(Settings::getLabelPosition());
   setRotation(static_cast<float>(Settings::getRotation()));
   setScale(scale);
-  setAnchorPoint({0.5f, 0.5f});
+  setAnchorPoint({.5f, .5f});
 
   return true;
 }

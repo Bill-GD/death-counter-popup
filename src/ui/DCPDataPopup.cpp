@@ -25,7 +25,7 @@ bool DCPDataPopup::init() {
   setID("all-data-viewer");
   setTitle("Run Counter Data Viewer");
 
-  setAnchorPoint({0.5f, 0.5f});
+  setAnchorPoint({.5f, .5f});
 
   const auto contentSize = m_mainLayer->getScaledContentSize();
 
@@ -36,17 +36,17 @@ bool DCPDataPopup::init() {
   constexpr float panelGap = 15.f;
 
   m_leftPanel = LeftPanel::create(leftWidth, controlHeight, panelHeight, panelGap);
-  m_leftPanel->setAnchorPoint({0.f, 0.5f});
+  m_leftPanel->setAnchorPoint({0.f, .5f});
 
   m_rightPanel = RightPanel::create(rightWidth, controlHeight, panelHeight, panelGap);
-  m_rightPanel->setAnchorPoint({1.f, 0.5f});
+  m_rightPanel->setAnchorPoint({1.f, .5f});
 
   m_mainLayer->addChildAtPosition(m_leftPanel, Anchor::Left, {10.f, -5.f});
   m_mainLayer->addChildAtPosition(m_rightPanel, Anchor::Right, {-10.f, -5.f});
   m_mainLayer->updateLayout();
 
   const auto infoMenu = CCMenu::create();
-  infoMenu->setAnchorPoint({0.5f, 0.5f});
+  infoMenu->setAnchorPoint({.5f, .5f});
   infoMenu->setContentSize(contentSize);
 
   const auto infoButton = InfoAlertButton::create(
@@ -59,7 +59,7 @@ bool DCPDataPopup::init() {
   );
 
   const auto reloadSprite = CCSprite::createWithSpriteFrameName("GJ_getSongInfoBtn_001.png");
-  reloadSprite->setScale(0.9f);
+  reloadSprite->setScale(.9f);
   const auto reloadButton = CCMenuItemSpriteExtra::create(
     reloadSprite,
     this,
@@ -67,7 +67,7 @@ bool DCPDataPopup::init() {
   );
 
   const auto settingsSprite = CCSprite::createWithSpriteFrameName("GJ_optionsBtn_001.png");
-  settingsSprite->setScale(0.7f);
+  settingsSprite->setScale(.7f);
   const auto settingsButton = CCMenuItemSpriteExtra::create(
     settingsSprite,
     this,

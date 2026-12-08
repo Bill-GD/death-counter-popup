@@ -33,7 +33,7 @@ bool PrecisionSelector::init(
   setContentSize(size);
 
   const auto leftSprite = CCSprite::createWithSpriteFrameName("edit_leftBtn_001.png");
-  leftSprite->setScale(0.75f);
+  leftSprite->setScale(.75f);
   const auto leftButton = CCMenuItemSpriteExtra::create(
     leftSprite,
     this,
@@ -41,7 +41,7 @@ bool PrecisionSelector::init(
   );
 
   const auto rightSprite = CCSprite::createWithSpriteFrameName("edit_rightBtn_001.png");
-  rightSprite->setScale(0.75f);
+  rightSprite->setScale(.75f);
   const auto rightButton = CCMenuItemSpriteExtra::create(
     rightSprite,
     this,
@@ -49,20 +49,20 @@ bool PrecisionSelector::init(
   );
 
   m_label = CCLabelBMFont::create("", "bigFont.fnt");
-  m_label->setScale(0.6f);
-  m_label->setAnchorPoint({0.5f, 0.5f});
+  m_label->setScale(.6f);
+  m_label->setAnchorPoint({.5f, .5f});
 
   const auto menu = CCMenu::create();
   menu->setContentSize(getContentSize());
 
-  leftButton->setAnchorPoint({0.f, 0.5f});
-  rightButton->setAnchorPoint({1.f, 0.5f});
+  leftButton->setAnchorPoint({0.f, .5f});
+  rightButton->setAnchorPoint({1.f, .5f});
   menu->addChildAtPosition(leftButton, Anchor::Left);
   menu->addChildAtPosition(rightButton, Anchor::Right);
   menu->addChildAtPosition(m_label, Anchor::Center);
 
-  leftButton->setAnchorPoint({0.5f, 0.5f});
-  rightButton->setAnchorPoint({0.5f, 0.5f});
+  leftButton->setAnchorPoint({.5f, .5f});
+  rightButton->setAnchorPoint({.5f, .5f});
 
   addChildAtPosition(menu, Anchor::Center);
   updateLabel();

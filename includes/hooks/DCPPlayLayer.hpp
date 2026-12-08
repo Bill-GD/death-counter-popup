@@ -21,7 +21,7 @@ class $modify(DCPPlayLayer, PlayLayer) {
     float runEndPercent = 0;
     float currentBest = 0;
 
-    const float endScale = 0.65f;
+    const float endScale = .65f;
 
     // bool isNoclipping = false;
     // CCObject* currentAttemptGameObject = nullptr;

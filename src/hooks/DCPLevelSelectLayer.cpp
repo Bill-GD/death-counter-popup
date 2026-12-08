@@ -16,7 +16,7 @@ bool DCPLevelSelectLayer::init(int page) {
     const auto infoButton = infoMenu->getChildByID("info-button");
     if (!infoButton) return true;
 
-    const auto dcpButton = DCPDataViewerButton::create(0.525f);
+    const auto dcpButton = DCPDataViewerButton::create(.525f);
     if (!dcpButton) return true;
     infoMenu->addChild(dcpButton);
 

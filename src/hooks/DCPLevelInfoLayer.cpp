@@ -27,7 +27,7 @@ bool DCPLevelInfoLayer::init(GJGameLevel* level, bool challenge) {
 
     if (!favButton || !settingsButton) return true;
 
-    const auto dcpButton = DCPDataViewerButton::create(0.75f);
+    const auto dcpButton = DCPDataViewerButton::create(.75f);
     otherMenu->addChild(dcpButton);
 
     if (LevelUtils::isModLoaded("elohmrow.death_tracker") && dtButton) {

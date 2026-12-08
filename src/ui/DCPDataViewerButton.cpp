@@ -20,11 +20,11 @@ bool DCPDataViewerButton::init(const float scale) {
 
   const auto skull = CCSprite::createWithSpriteFrameName("miniSkull_001.png");
   if (!skull) return false;
-  skull->setScale(0.6f);
+  skull->setScale(.6f);
 
   const auto text = Label::create("Popup", "bigFont.fnt");
   if (!text) return false;
-  text->setScale(0.3f);
+  text->setScale(.3f);
 
   baseSprite->addChildAtPosition(skull, Anchor::Center, {0.f, 5.f});
   baseSprite->addChildAtPosition(text, Anchor::Center, {0.f, -7.f});

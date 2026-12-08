@@ -6,5 +6,5 @@ public:
   static constexpr int MAX_PRECISION = 3;
 
   /// Scaling difference with normal font "bigFont.fnt"
-  static constexpr float GOLD_FONT_SCALE_OFFSET = 0.15f;
+  static constexpr float GOLD_FONT_SCALE_OFFSET = .15f;
 };

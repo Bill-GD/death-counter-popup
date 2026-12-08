@@ -25,48 +25,48 @@ bool DCPLevelPopup::init(const std::string& levelID) {
   setTitle("Run Counter (loading...)");
 
   const auto popupSize = m_mainLayer->getScaledContentSize();
-  const auto displayWidth = popupSize.width * 0.8f;
-  const auto selectorHeight = popupSize.height * 0.15f;
-  const auto dataHeight = popupSize.height * 0.65f;
+  const auto displayWidth = popupSize.width * .8f;
+  const auto selectorHeight = popupSize.height * .15f;
+  const auto dataHeight = popupSize.height * .65f;
 
   const auto filterArea = CCNode::create();
   filterArea->setContentSize({displayWidth, selectorHeight});
-  filterArea->setAnchorPoint({0.5f, 1.f});
+  filterArea->setAnchorPoint({.5f, 1.f});
 
   const auto precisionInputMenu = CCNode::create();
   precisionInputMenu->setContentSize({displayWidth / 2.4f, selectorHeight});
-  precisionInputMenu->setAnchorPoint({0.f, 0.5f});
+  precisionInputMenu->setAnchorPoint({0.f, .5f});
 
   const auto precisionInputLabel = CCLabelBMFont::create("Precision", "bigFont.fnt");
-  precisionInputLabel->setScale(0.5f);
-  precisionInputLabel->setAnchorPoint({0.f, 0.5f});
+  precisionInputLabel->setScale(.5f);
+  precisionInputLabel->setAnchorPoint({0.f, .5f});
 
   const auto precisionSelector = PrecisionSelector::create(
-    {displayWidth * 0.15f, selectorHeight},
+    {displayWidth * .15f, selectorHeight},
     [this](const int value) {
       m_precisionFilter = value;
 
       stopActionByTag(12346);
       const auto delaySequence = CCSequence::createWithTwoActions(
-        CCDelayTime::create(0.3f),
+        CCDelayTime::create(.3f),
         CCCallFunc::create(this, callfunc_selector(DCPLevelPopup::onPrecisionChanged))
       );
       delaySequence->setTag(12346);
       runAction(delaySequence);
     }
   );
-  precisionSelector->setAnchorPoint({1.f, 0.5f});
+  precisionSelector->setAnchorPoint({1.f, .5f});
 
   precisionInputMenu->addChildAtPosition(precisionInputLabel, Anchor::Left);
   precisionInputMenu->addChildAtPosition(precisionSelector, Anchor::Right);
 
   const auto fromZeroInputMenu = CCMenu::create();
   fromZeroInputMenu->setContentSize({displayWidth / 2.6f, selectorHeight});
-  fromZeroInputMenu->setAnchorPoint({1.f, 0.5f});
+  fromZeroInputMenu->setAnchorPoint({1.f, .5f});
 
   const auto fromZeroLabel = CCLabelBMFont::create("From Zero", "bigFont.fnt");
-  fromZeroLabel->setScale(0.5f);
-  fromZeroLabel->setAnchorPoint({1.f, 0.5f});
+  fromZeroLabel->setScale(.5f);
+  fromZeroLabel->setAnchorPoint({1.f, .5f});
 
   const auto fromZeroCheckbox = CCMenuItemToggler::createWithStandardSprites(
     this,
@@ -74,8 +74,8 @@ bool DCPLevelPopup::init(const std::string& levelID) {
     1.f
   );
   fromZeroCheckbox->setID("from-zero-toggle");
-  fromZeroCheckbox->setAnchorPoint({0.f, 0.5f});
-  fromZeroCheckbox->setScale(0.9f);
+  fromZeroCheckbox->setAnchorPoint({0.f, .5f});
+  fromZeroCheckbox->setScale(.9f);
   fromZeroCheckbox->toggle(true);
 
   fromZeroInputMenu->addChildAtPosition(fromZeroLabel, Anchor::Right);
@@ -87,7 +87,7 @@ bool DCPLevelPopup::init(const std::string& levelID) {
   const auto dataArea = CCScale9Sprite::create("GJ_square05.png");
   dataArea->setID("run-data-display");
   dataArea->setContentSize({displayWidth, dataHeight});
-  dataArea->setAnchorPoint({0.5f, 0.f});
+  dataArea->setAnchorPoint({.5f, 0.f});
 
   const auto scroll = ScrollLayer::create({displayWidth - 10.f, dataHeight - 4.f});
   scroll->setAnchorPoint({0.f, 0.f});
@@ -96,7 +96,7 @@ bool DCPLevelPopup::init(const std::string& levelID) {
   scroll->m_contentLayer->setLayout(ScrollLayer::createDefaultListLayout(5.f));
 
   const auto scrollbar = Scrollbar::create(scroll);
-  scrollbar->setAnchorPoint({1.f, 0.5f});
+  scrollbar->setAnchorPoint({1.f, .5f});
   scrollbar->setContentSize({4.f, dataHeight});
 
   dataArea->addChildAtPosition(
@@ -134,9 +134,9 @@ void DCPLevelPopup::load() {
     if (key.contains('-') && !key.starts_with('-')) {
       const auto [start, end] = Utils::splitOnce(key, '-');
       startPercent = utils::numFromString<float>(start).unwrapOrDefault();
-      endPercent = utils::numFromString<float>(end).unwrapOr(0.1f);
+      endPercent = utils::numFromString<float>(end).unwrapOr(.1f);
     } else {
-      endPercent = utils::numFromString<float>(key).unwrapOr(0.1f);
+      endPercent = utils::numFromString<float>(key).unwrapOr(.1f);
     }
 
     m_runData.push_back(
@@ -205,7 +205,7 @@ void DCPLevelPopup::displayData() const {
       "bigFont.fnt"
     );
     label->setContentSize({m_scrollLayer->getContentWidth(), 20.f});
-    label->setScale(0.75f);
+    label->setScale(.75f);
     m_scrollLayer->m_contentLayer->addChild(label);
   }
   m_scrollLayer->m_contentLayer->updateLayout();

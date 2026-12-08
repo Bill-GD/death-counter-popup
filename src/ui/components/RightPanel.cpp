@@ -22,7 +22,7 @@ bool RightPanel::init(float width, float controlHeight, float infoHeight, float 
 
   const auto controlArea = CCScale9Sprite::create("GJ_square05.png");
   controlArea->setContentSize({width, controlHeight});
-  controlArea->setAnchorPoint({0.5f, 1.f});
+  controlArea->setAnchorPoint({.5f, 1.f});
 
   const auto controlMenu = CCMenu::create();
   controlMenu->setID("level-control-menu");
@@ -54,7 +54,7 @@ bool RightPanel::init(float width, float controlHeight, float infoHeight, float 
   // m_linkingButton->toggle(false);
 
   const auto loadCurrentText = Label::create("ID", "bigFont.fnt");
-  loadCurrentText->setScale(0.7f);
+  loadCurrentText->setScale(.7f);
   const auto loadCurrentSprite = CCSprite::createWithSpriteFrameName("GJ_plainBtn_001.png");
   loadCurrentSprite->setScale(buttonHeight / loadCurrentSprite->getContentHeight());
   loadCurrentSprite->addChildAtPosition(loadCurrentText, Anchor::Center);
@@ -94,19 +94,19 @@ bool RightPanel::init(float width, float controlHeight, float infoHeight, float 
 
   const auto infoArea = CCScale9Sprite::create("GJ_square05.png");
   infoArea->setContentSize({width, infoHeight});
-  infoArea->setAnchorPoint({0.5f, 0.f});
+  infoArea->setAnchorPoint({.5f, 0.f});
 
-  const auto scroll = ScrollLayer::create({width * 0.9f, infoHeight * 0.9f});
+  const auto scroll = ScrollLayer::create({width * .9f, infoHeight * .9f});
   scroll->setAnchorPoint({0.f, 0.f});
   const auto scrollSize = scroll->getContentSize();
   scroll->m_contentLayer->setContentSize(scrollSize);
 
   const auto scrollbar = Scrollbar::create(scroll);
-  scrollbar->setAnchorPoint({1.f, 0.5f});
+  scrollbar->setAnchorPoint({1.f, .5f});
   scrollbar->setContentSize({4.f, scrollSize.height});
 
   const float textWidth = scrollSize.width - 12.f;
-  m_infoTextArea = SimpleTextArea::create("", "bigFont.fnt", 0.4f, textWidth);
+  m_infoTextArea = SimpleTextArea::create("", "bigFont.fnt", .4f, textWidth);
   m_infoTextArea->setID("level-info-label");
   m_infoTextArea->setWrappingMode(SPACE_WRAP);
   m_infoTextArea->setAnchorPoint({0.f, 1.f});
@@ -116,8 +116,8 @@ bool RightPanel::init(float width, float controlHeight, float infoHeight, float 
 
   m_popupStatusLabel = Label::create("", "bigFont.fnt");
   m_popupStatusLabel->setID("popup-status-label");
-  m_popupStatusLabel->setScale(0.5f);
-  m_popupStatusLabel->setAnchorPoint({0.5f, 1.f});
+  m_popupStatusLabel->setScale(.5f);
+  m_popupStatusLabel->setAnchorPoint({.5f, 1.f});
 
   const auto infoMenu = CCMenu::create();
   const auto infoButton = InfoAlertButton::create(

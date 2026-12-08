@@ -22,18 +22,18 @@ bool LeftPanel::init(float width, float controlHeight, float listHeight, float g
   const auto textInput = TextInput::create(width, "Search", "bigFont.fnt");
   textInput->setID("search-input");
   textInput->setContentSize({width, controlHeight});
-  textInput->setAnchorPoint({0.5f, 1.f});
+  textInput->setAnchorPoint({.5f, 1.f});
   textInput->setCallback([this](const std::string& value) { onInputChanged(value); });
 
   m_countLabel = Label::create("bigFont.fnt");
   m_countLabel->setID("level-count-label");
-  m_countLabel->setScale(0.35f);
-  m_countLabel->setAnchorPoint({0.5f, 0.5f});
+  m_countLabel->setScale(.35f);
+  m_countLabel->setAnchorPoint({.5f, .5f});
 
   const auto listArea = CCScale9Sprite::create("GJ_square05.png");
   listArea->setID("level-list");
   listArea->setContentSize({width, listHeight});
-  listArea->setAnchorPoint({0.5f, 0.f});
+  listArea->setAnchorPoint({.5f, 0.f});
 
   m_loadingSpinner = LoadingSpinner::create(controlHeight);
   m_loadingSpinner->setVisible(false);
@@ -45,7 +45,7 @@ bool LeftPanel::init(float width, float controlHeight, float listHeight, float g
   scroll->m_contentLayer->setLayout(ScrollLayer::createDefaultListLayout(5.f));
 
   const auto scrollbar = Scrollbar::create(scroll);
-  scrollbar->setAnchorPoint({1.f, 0.5f});
+  scrollbar->setAnchorPoint({1.f, .5f});
   scrollbar->setContentSize({4.f, listHeight});
 
   listArea->addChildAtPosition(
@@ -69,7 +69,7 @@ void LeftPanel::onInputChanged(const std::string& value) {
 
   stopActionByTag(12345);
   const auto delaySequence = CCSequence::createWithTwoActions(
-    CCDelayTime::create(0.3f),
+    CCDelayTime::create(.3f),
     CCCallFunc::create(this, callfunc_selector(LeftPanel::executeFiltering))
   );
   delaySequence->setTag(12345);
