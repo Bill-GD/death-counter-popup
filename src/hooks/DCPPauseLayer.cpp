@@ -4,7 +4,7 @@
 #include "handlers/settings/Settings.hpp"
 #include "hooks/DCPPlayLayer.hpp"
 #include "utils/LevelUtils.hpp"
-#include "ui/components/DCPDataViewerButton.hpp"
+#include "ui/DCPDataViewerButton.hpp"
 
 void DCPPauseLayer::customSetup() {
   PauseLayer::customSetup();

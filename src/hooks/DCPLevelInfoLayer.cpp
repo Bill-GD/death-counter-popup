@@ -3,7 +3,7 @@
 #include "Geode/Geode.hpp"
 #include "handlers/SaveHandler.hpp"
 #include "handlers/settings/Settings.hpp"
-#include "ui/components/DCPDataViewerButton.hpp"
+#include "ui/DCPDataViewerButton.hpp"
 #include "utils/LevelUtils.hpp"
 
 bool DCPLevelInfoLayer::init(GJGameLevel* level, bool challenge) {

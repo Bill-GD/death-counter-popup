@@ -1,4 +1,4 @@
-#include "ui/components/DCPDataViewerButton.hpp"
+#include "ui/DCPDataViewerButton.hpp"
 
 #include "ui/DCPDataPopup.hpp"
 

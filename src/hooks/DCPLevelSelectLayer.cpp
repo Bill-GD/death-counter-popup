@@ -2,7 +2,7 @@
 
 #include "Geode/Geode.hpp"
 #include "handlers/settings/Settings.hpp"
-#include "ui/components/DCPDataViewerButton.hpp"
+#include "ui/DCPDataViewerButton.hpp"
 
 bool DCPLevelSelectLayer::init(int page) {
   if (!LevelSelectLayer::init(page)) {
