@@ -4,13 +4,15 @@
 #include "ui/DCPDataPopup.hpp"
 
 const std::map<std::string_view, std::string> buttonTextMap = {
-  {MIGRATE_SETTING_KEY, "Migrate All"},
-  {DATA_POPUP_SETTING_KEY, "Open"}
+  {SettingKey::Migrate, "Migrate All"},
+  {SettingKey::DataPopup, "Open"},
+  {SettingKey::LogWindow, "Open"},
+  {SettingKey::DebugWindow, "Open"}
 };
 
 const std::map<std::string_view, std::function<void()>> actionMap = {
   {
-    MIGRATE_SETTING_KEY, [] {
+    SettingKey::Migrate, [] {
       if (DataMigrationHandler::migrateAll()) {
         Notification::create("Migrated all", NotificationIcon::Success)->show();
       } else {
@@ -19,10 +21,20 @@ const std::map<std::string_view, std::function<void()>> actionMap = {
     }
   },
   {
-    DATA_POPUP_SETTING_KEY, [] {
+    SettingKey::DataPopup, [] {
       const auto popup = DCPDataPopup::create();
       popup->show();
       popup->load();
+    }
+  },
+  {
+    SettingKey::LogWindow, [] {
+      Notification::create("Open log window", NotificationIcon::Success)->show();
+    }
+  },
+  {
+    SettingKey::DebugWindow, [] {
+      Notification::create("Open debug window", NotificationIcon::Success)->show();
     }
   }
 };

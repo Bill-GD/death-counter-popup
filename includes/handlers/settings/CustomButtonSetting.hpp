@@ -4,8 +4,12 @@
 
 using namespace geode::prelude;
 
-inline constexpr std::string_view MIGRATE_SETTING_KEY = "migrate-all";
-inline constexpr std::string_view DATA_POPUP_SETTING_KEY = "data-popup";
+struct SettingKey {
+  static constexpr std::string_view Migrate = "migrate-all";
+  static constexpr std::string_view DataPopup = "data-popup";
+  static constexpr std::string_view LogWindow = "log-window";
+  static constexpr std::string_view DebugWindow = "debug-window";
+}
 
 class CustomButtonSetting : public SettingV3 {
 public:

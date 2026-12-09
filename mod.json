@@ -189,6 +189,18 @@
       "name": "Pause Menu Decimal Percentage",
       "description": "Show saved decimal value in the pause menu percentages using Label Precision",
       "default": true
+    },
+    "dev-title": {
+      "type": "title",
+      "name": "Debug"
+    },
+    "log-window": {
+      "type": "custom:dcp-setting-button",
+      "name": "Show log"
+    },
+    "debug-window": {
+      "type": "custom:dcp-setting-button",
+      "name": "Show debug"
     }
   },
   "resources": {
