@@ -1,6 +1,7 @@
 #include "handlers/DeathTrackerHandler.hpp"
 
 #include "asp/fs/fs.hpp"
+#include "handlers/LogHandler.hpp"
 #include "utils/FileUtils.hpp"
 #include "utils/LevelUtils.hpp"
 #include "utils/Utils.hpp"
@@ -19,7 +20,7 @@ std::set<std::string> DeathTrackerHandler::getLinkedLevels(const std::string& le
   auto [success, val] = FileUtils::tryRead(filePath);
 
   if (!success) {
-    log::info("Failed to read DT metadata from {}", filePath);
+    LogHandler::info("Failed to read DT metadata from {}", filePath);
     return {};
   }
   // checking for keye explicitly
@@ -33,7 +34,7 @@ OldDeathCounter DeathTrackerHandler::getDeaths(const std::string& levelID) {
   auto [success, val] = FileUtils::tryRead(filePath);
 
   if (!success) {
-    log::info("Failed to read DT deaths from {}", filePath);
+    LogHandler::info("Failed to read DT deaths from {}", filePath);
     return {};
   }
 

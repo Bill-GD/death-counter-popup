@@ -2,6 +2,8 @@
 
 #include "Geode/Geode.hpp"
 
+#include "handlers/LogHandler.hpp"
+
 using namespace geode::prelude;
 
 class Utils {
@@ -12,7 +14,7 @@ public:
     if (parseRes.isOk()) {
       return parseRes.unwrap();
     }
-    log::warn("Failed to parse as '{}': {}", typeid(T).name(), parseRes.unwrapErr());
+    LogHandler::warn("Failed to parse as '{}': {}", typeid(T).name(), parseRes.unwrapErr());
     return T{};
   }
 

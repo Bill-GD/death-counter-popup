@@ -1,6 +1,7 @@
 #include "hooks/DCPPlayLayer.hpp"
 
 #include "Geode/Geode.hpp"
+#include "handlers/LogHandler.hpp"
 #include "handlers/SaveHandler.hpp"
 #include "handlers/settings/Settings.hpp"
 #include "ui/components/RunCounterLabel.hpp"
@@ -141,7 +142,7 @@ void DCPPlayLayer::updateProgressbar() {
 
 // void DCPPlayLayer::checkNoclipping(const PlayerObject* player, GameObject* gameObject) {
 //   static int calls = 0;
-//   log::info(
+//   LogHandler::info(
 //     "DCP call #{}: object={}, stored={}, dead={}, noclip={}, initObject={}",
 //     ++calls,
 //     static_cast<void*>(gameObject),
@@ -223,7 +224,7 @@ void DCPPlayLayer::spawnLabel(const std::string& runKey, const std::string& runL
   m_fields->label->getChildByID("run-label")->runAction(getPopupSequence(false));
   m_fields->label->getChildByID("count-label")->runAction(getPopupSequence(false));
 
-  log::info("Spawned label at ({}), {}°", m_fields->label->getPosition(), m_fields->label->getRotation());
+  LogHandler::info("Spawned label at ({}), {}°", m_fields->label->getPosition(), m_fields->label->getRotation());
 }
 
 void DCPPlayLayer::spawnLabel(RunCounterLabel* label) {
@@ -233,7 +234,7 @@ void DCPPlayLayer::spawnLabel(RunCounterLabel* label) {
   m_fields->label = label;
   getChildByID("UILayer")->addChild(m_fields->label);
 
-  log::info("Spawned persistent label at ({}), {}°", m_fields->label->getPosition(), m_fields->label->getRotation());
+  LogHandler::info("Spawned persistent label at ({}), {}°", m_fields->label->getPosition(), m_fields->label->getRotation());
 }
 
 CCSequence* DCPPlayLayer::getPopupSequence(const bool isParent) {
@@ -415,5 +416,5 @@ void DCPPlayLayer::markQuitRequested() {
 // void DCPPlayLayer::updateDebugLabel(const std::string& text) {
 //   if (!m_fields->debugLabel) return;
 //   m_fields->debugLabel->setText(fmt::format("#{}: {}", ++m_fields->debugUpdateCount, text));
-//   log::info("{}", text);
+//   LogHandler::info("{}", text);
 // }

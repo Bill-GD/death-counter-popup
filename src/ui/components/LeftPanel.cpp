@@ -1,5 +1,6 @@
 #include "ui/components/LeftPanel.hpp"
 
+#include "handlers/LogHandler.hpp"
 #include "handlers/SaveHandler.hpp"
 #include "ui/components/LevelTile.hpp"
 #include "utils/FileUtils.hpp"
@@ -111,7 +112,7 @@ void LeftPanel::loadLevelList() {
       filterLevels();
       m_loadingSpinner->setVisible(false);
       displayLevelList();
-      log::info("Loaded {} levels", m_filteredLevels.size());
+      LogHandler::info("Loaded {} levels", m_filteredLevels.size());
     }
   );
 }
@@ -127,7 +128,7 @@ void LeftPanel::filterLevels() {
     return;
   }
 
-  log::info("Filtering levels: input={}", m_filterInput);
+  LogHandler::info("Filtering levels: input={}", m_filterInput);
   m_filteredLevels = ranges::filter(
     m_allLevels,
     [input = m_filterInput](auto const& level) {

@@ -1,6 +1,7 @@
 #include "utils/LevelUtils.hpp"
 
 #include "cvolton.level-id-api/EditorIDs.hpp"
+#include "handlers/LogHandler.hpp"
 #include "utils/Constants.hpp"
 #include "utils/Utils.hpp"
 
@@ -311,37 +312,37 @@ bool LevelUtils::isModLoaded(const std::string& modID) {
 //       return endPortal;
 //     }
 //   }
-//   log::warn("No endwall found in level, this should not happen");
+//   LogHandler::warn("No endwall found in level, this should not happen");
 //   return nullptr;
 // }
 
 void LevelUtils::dumpLevelInfo(GJGameLevel* level) {
-  log::info("===== GJGameLevel =====");
+  LogHandler::info("===== GJGameLevel =====");
 
-  log::info("ID               : {}", level->m_levelID);
-  log::info("Name             : {}", level->m_levelName);
-  log::info("Original         : {}", level->m_originalLevel);
-  log::info("Creator          : {}", level->m_creatorName);
-  log::info("Creator ID       : {}", level->m_userID);
+  LogHandler::info("ID               : {}", level->m_levelID);
+  LogHandler::info("Name             : {}", level->m_levelName);
+  LogHandler::info("Original         : {}", level->m_originalLevel);
+  LogHandler::info("Creator          : {}", level->m_creatorName);
+  LogHandler::info("Creator ID       : {}", level->m_userID);
 
-  log::info("Attempts         : {}", level->m_attempts);
-  log::info("Jumps            : {}", level->m_jumps);
-  log::info("Clicks           : {}", level->m_clicks);
-  log::info("Normal %         : {}", level->m_normalPercent);
-  log::info("Practice %       : {}", level->m_practicePercent);
-  log::info("New Normal %     : {}", level->m_newNormalPercent2);
-  log::info("Working Time 1   : {}", level->m_workingTime);
-  log::info("Working Time 2   : {}", level->m_workingTime2);
-  log::info("Attempt Time     : {}", level->m_attemptTime);
-  // log::info("Timestamp        : {}", level->m_timestamp);
+  LogHandler::info("Attempts         : {}", level->m_attempts);
+  LogHandler::info("Jumps            : {}", level->m_jumps);
+  LogHandler::info("Clicks           : {}", level->m_clicks);
+  LogHandler::info("Normal %         : {}", level->m_normalPercent);
+  LogHandler::info("Practice %       : {}", level->m_practicePercent);
+  LogHandler::info("New Normal %     : {}", level->m_newNormalPercent2);
+  LogHandler::info("Working Time 1   : {}", level->m_workingTime);
+  LogHandler::info("Working Time 2   : {}", level->m_workingTime2);
+  LogHandler::info("Attempt Time     : {}", level->m_attemptTime);
+  // LogHandler::info("Timestamp        : {}", level->m_timestamp);
 
-  log::info("Stars            : {}", level->m_stars);
-  log::info("Orbs             : {}", level->m_orbCompletion);
-  log::info("Coins            : {}", level->m_coins);
+  LogHandler::info("Stars            : {}", level->m_stars);
+  LogHandler::info("Orbs             : {}", level->m_orbCompletion);
+  LogHandler::info("Coins            : {}", level->m_coins);
 
-  log::info("Difficulty       : {}", static_cast<int>(level->m_difficulty));
-  log::info("Level Type       : {}", levelTypeToString(level->m_levelType));
-  log::info("Length           : {}", level->m_levelLength);
+  LogHandler::info("Difficulty       : {}", static_cast<int>(level->m_difficulty));
+  LogHandler::info("Level Type       : {}", levelTypeToString(level->m_levelType));
+  LogHandler::info("Length           : {}", level->m_levelLength);
 }
 
 // void LevelUtils::dumpAttemptInfo() {
@@ -354,35 +355,35 @@ void LevelUtils::dumpLevelInfo(GJGameLevel* level) {
 //   const auto endTrigger = getLastEndTrigger(playLayer);
 //   const auto endWall = getEndWall(playLayer);
 //
-//   log::info("");
-//   log::info("======= AttemptInfo =======");
-//   log::info("level id                       : {}", levelID);
-//   log::info("level name                     : {}", level->m_levelName);
-//   log::info("player pos                     : {}", game->m_player1->getPositionX());
-//   log::info("startpos                       : {}", startPos != nullptr ? startPos->getPositionX() : 0);
-//   log::info("endTrigger                     : {}", endTrigger != nullptr ? endTrigger->getPositionX() : 0);
-//   log::info("endWall                        : {}", endWall != nullptr ? endWall->getPositionX() : 0);
-//   log::info("level time                     : {}", game->m_gameState.m_levelTime);
-//   log::info("total time                     : {}", game->m_gameState.m_totalTime);
-//   log::info("timestamp                      : {}", game->m_level->m_timestamp);
-//   log::info("level length                   : {}", game->m_levelLength);
-//   log::info(
+//   LogHandler::info("");
+//   LogHandler::info("======= AttemptInfo =======");
+//   LogHandler::info("level id                       : {}", levelID);
+//   LogHandler::info("level name                     : {}", level->m_levelName);
+//   LogHandler::info("player pos                     : {}", game->m_player1->getPositionX());
+//   LogHandler::info("startpos                       : {}", startPos != nullptr ? startPos->getPositionX() : 0);
+//   LogHandler::info("endTrigger                     : {}", endTrigger != nullptr ? endTrigger->getPositionX() : 0);
+//   LogHandler::info("endWall                        : {}", endWall != nullptr ? endWall->getPositionX() : 0);
+//   LogHandler::info("level time                     : {}", game->m_gameState.m_levelTime);
+//   LogHandler::info("total time                     : {}", game->m_gameState.m_totalTime);
+//   LogHandler::info("timestamp                      : {}", game->m_level->m_timestamp);
+//   LogHandler::info("level length                   : {}", game->m_levelLength);
+//   LogHandler::info(
 //     "currentPercent                 : {} ({})",
 //     playLayer->getCurrentPercent(),
 //     formatPercent(playLayer->getCurrentPercent())
 //   );
 //
 //   if (game->m_level->m_timestamp > 0) {
-//     log::info(
+//     LogHandler::info(
 //       "eclipse percent (timestamp > 0): {}",
 //       static_cast<float>(game->m_gameState.m_levelTime * 240.f) / game->m_level->m_timestamp * 100.f
 //     );
 //   } else {
-//     log::info(
+//     LogHandler::info(
 //       "eclipse percent                : {}",
 //       game->m_player1->getPositionX() / game->m_levelLength * 100.f
 //     );
 //   }
-//   log::info("======= AttemptInfo =======");
-//   log::info("");
+//   LogHandler::info("======= AttemptInfo =======");
+//   LogHandler::info("");
 // }

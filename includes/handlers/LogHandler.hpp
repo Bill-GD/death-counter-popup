@@ -12,7 +12,8 @@ struct LogLevel {
 
 class LogHandler {
   const static inline auto PATH = Mod::get()->getSaveDir() / "log.txt";
-
+  
+public:
   template <typename... Args>
   static void info(format::FmtStr<Args...> str, Args&&... args);
 

@@ -4,6 +4,7 @@
 #include "handlers/settings/Settings.hpp"
 #include "handlers/DataMigrationHandler.hpp"
 #include "handlers/DeathTrackerHandler.hpp"
+#include "handlers/LogHandler.hpp"
 #include "types/LevelInfo.hpp"
 #include "utils/FileUtils.hpp"
 #include "utils/LevelUtils.hpp"
@@ -82,7 +83,7 @@ void SaveHandler::incrementRun(const std::string& runKey) {
     runs[key].count++;
     key = runs[key].parent;
   }
-  log::info("Logged death/run: {}x{}", runKey, runs[runKey].count);
+  LogHandler::info("Logged death/run: {}x{}", runKey, runs[runKey].count);
 }
 
 int SaveHandler::getRunCount(const std::string& runKey) {
@@ -96,7 +97,7 @@ void SaveHandler::mergeTrackerData(const std::string& levelID) {
   if (dataSource == MERGE_DATA_SOURCE_MOD) {
     auto otherData = getLatestLinkedData(levelID);
     if (otherData.empty()) {
-      // log::info("No linked level found, load from Death Tracker");
+      // LogHandler::info("No linked level found, load from Death Tracker");
       otherData = DataMigrationHandler::parseOldData(DeathTrackerHandler::getSaveData(currentLevelID));
     }
 
@@ -110,7 +111,7 @@ void SaveHandler::mergeTrackerData(const std::string& levelID) {
       }
     }
     if (changed) {
-      // log::info("Updated save data");
+      // LogHandler::info("Updated save data");
       saveData();
     }
   }
@@ -136,7 +137,7 @@ RunCounter SaveHandler::getLatestLinkedData(const std::string& levelID) {
     if (!pathExists(linkedLevelID, SavePathType::DATA)) continue;
     const auto metadataRes = getLevelPath(linkedLevelID, SavePathType::DATA).metadata();
     if (metadataRes.isErr()) {
-      log::error("Couldn't read metadata of level ({})", linkedLevelID);
+      LogHandler::error("Couldn't read metadata of level ({})", linkedLevelID);
       continue;
     }
     linkedLevelFiles.emplace_back(
@@ -145,7 +146,7 @@ RunCounter SaveHandler::getLatestLinkedData(const std::string& levelID) {
     );
   }
 
-  log::info("Linked level file found: {}", linkedLevelFiles.size());
+  LogHandler::info("Linked level file found: {}", linkedLevelFiles.size());
   if (linkedLevelFiles.empty()) return {};
 
   std::ranges::sort(
@@ -153,7 +154,7 @@ RunCounter SaveHandler::getLatestLinkedData(const std::string& levelID) {
     [](auto const& a, auto const& b) { return a.second > b.second; }
   );
 
-  log::info(
+  LogHandler::info(
     "Got save data of last modified linked level, chosen (id={})",
     linkedLevelFiles[0].first
   );
@@ -170,18 +171,18 @@ LevelInfo SaveHandler::getLevelInfo() {
 
 void SaveHandler::saveCurrentLevelInfo() {
   if (!isLevelSet()) return;
-  log::info("Saving info of level {}", currentLevelID);
+  LogHandler::info("Saving info of level {}", currentLevelID);
   FileUtils::tryWrite(getLevelPath(currentLevelID, SavePathType::INFO), matjson::Value(getLevelInfo()));
 }
 
 void SaveHandler::loadSaveData() {
   if (!isLevelSet()) return;
   if (!shouldLoad) {
-    log::info("This level was marked to not load, possibly platformer");
+    LogHandler::info("This level was marked to not load, possibly platformer");
     unsetLevel();
     return;
   }
-  log::info("Loading deaths for level '{}' (id={})", currentLevelName, currentLevelID);
+  LogHandler::info("Loading deaths for level '{}' (id={})", currentLevelName, currentLevelID);
 
   ensureDirectoryCreated();
   saveCurrentLevelInfo();
@@ -193,7 +194,7 @@ void SaveHandler::loadSaveData() {
 void SaveHandler::saveData() {
   if (!isLevelSet()) return;
   if (!shouldLoad) {
-    log::info("This level was marked to not save, possibly platformer");
+    LogHandler::info("This level was marked to not save, possibly platformer");
     return;
   }
 
@@ -205,10 +206,10 @@ void SaveHandler::saveData() {
     );
     !success
   ) {
-    log::warn("Failed to save for level '{}' (id={})", currentLevelName, currentLevelID);
+    LogHandler::warn("Failed to save for level '{}' (id={})", currentLevelName, currentLevelID);
     return;
   }
-  log::info("Saved data for level '{}' (id={})", currentLevelName, currentLevelID);
+  LogHandler::info("Saved data for level '{}' (id={})", currentLevelName, currentLevelID);
 }
 
 bool SaveHandler::deleteSavedData(const std::string& levelID) {
@@ -216,21 +217,21 @@ bool SaveHandler::deleteSavedData(const std::string& levelID) {
   const auto path = getLevelPath(levelID, SavePathType::DIR);
   const auto success = FileUtils::tryRemoveDirectory(path);
   if (success) {
-    log::info("Deleted saved data of {}", levelID);
+    LogHandler::info("Deleted saved data of {}", levelID);
   } else {
-    log::info("Failed to delete saved data of {}", levelID);
+    LogHandler::info("Failed to delete saved data of {}", levelID);
   }
   return success;
 }
 
 void SaveHandler::saveCurrentBest(float percent) {
   if (!isLevelSet()) return;
-  log::info("Saving new best of level {}", currentLevelID);
+  LogHandler::info("Saving new best of level {}", currentLevelID);
   const auto success = FileUtils::tryWriteString(
     getLevelPath(currentLevelID, SavePathType::BEST),
     LevelUtils::formatPercent(percent)
   );
-  log::info("Save best for level {}: {}", currentLevelID, success);
+  LogHandler::info("Save best for level {}: {}", currentLevelID, success);
 }
 
 float SaveHandler::getSavedCurrentBest() {

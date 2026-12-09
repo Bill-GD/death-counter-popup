@@ -1,5 +1,6 @@
 #include "handlers/DataMigrationHandler.hpp"
 
+#include "handlers/LogHandler.hpp"
 #include "handlers/SaveHandler.hpp"
 #include "utils/FileUtils.hpp"
 #include "utils/LevelUtils.hpp"
@@ -59,22 +60,22 @@ void DataMigrationHandler::migrateLevel(const std::string& levelID) {
 
   auto [readSuccess, val] = FileUtils::tryRead(oldPath);
   if (!readSuccess) {
-    log::warn("Failed to read save data of '{}'", levelID);
+    LogHandler::warn("Failed to read save data of '{}'", levelID);
     return;
   }
 
   if (const auto res = file::createDirectory(newPath); res.isErr()) {
-    log::warn("Failed to create new directory for '{}'", levelID);
+    LogHandler::warn("Failed to create new directory for '{}'", levelID);
     return;
   }
 
   const auto oldData = Utils::tryParse<OldDeathCounter>(val);
   const auto writeSuccess = FileUtils::tryWrite(newPath / "data", parseOldData(oldData));
-  log::info("Migration of level '{}': {}", levelID, writeSuccess ? "Success" : "Fail");
+  LogHandler::info("Migration of level '{}': {}", levelID, writeSuccess ? "Success" : "Fail");
 
   const auto& backupPath = SaveHandler::PATH / "backups" / (levelID + ".json");
   if (const auto success = FileUtils::tryMove(oldPath, backupPath); !success) {
-    log::info("Move to backup failed, file will be left in place");
+    LogHandler::info("Move to backup failed, file will be left in place");
   }
 }
 
@@ -88,7 +89,7 @@ bool DataMigrationHandler::migrateAll() {
   );
 
   if (jsonFiles.empty()) {
-    log::info("No files left to migrate in '{}'", SaveHandler::PATH.string());
+    LogHandler::info("No files left to migrate in '{}'", SaveHandler::PATH.string());
     return false;
   }
 

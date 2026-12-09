@@ -1,5 +1,6 @@
 #include "ui/DCPLevelPopup.hpp"
 
+#include "handlers/LogHandler.hpp"
 #include "handlers/SaveHandler.hpp"
 #include "ui/components/PrecisionSelector.hpp"
 
@@ -162,7 +163,7 @@ void DCPLevelPopup::load() {
   loadLevelInfo();
   filterRuns();
   displayData();
-  log::info("Loaded run data of {} ({})", m_levelID, m_levelName);
+  LogHandler::info("Loaded run data of {} ({})", m_levelID, m_levelName);
 }
 
 void DCPLevelPopup::onCheckbox(CCObject* sender) {
@@ -186,7 +187,7 @@ void DCPLevelPopup::loadLevelInfo() {
 }
 
 void DCPLevelPopup::filterRuns() {
-  log::info("Filtering run data: precision={}, fromZero={}", m_precisionFilter, m_fromZeroFilter);
+  LogHandler::info("Filtering run data: precision={}, fromZero={}", m_precisionFilter, m_fromZeroFilter);
   m_filteredRunData = ranges::filter(
     m_runData,
     [this](const auto& el) {
