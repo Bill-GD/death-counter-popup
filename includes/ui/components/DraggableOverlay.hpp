@@ -4,17 +4,20 @@
 
 using namespace geode::prelude;
 
-class DraggableWindow : public CCLayer {
+class DraggableOverlay : public CCLayer {
   Label* m_transformLabel = nullptr;
+  CCPoint m_dragDistance = {0, 0};
+
+  std::string getLabelText();
+  void onClose(CCObject*);
+  bool isWithinBox(const CCPoint& other);
 
 protected:
   bool init(CCNode* content);
   bool ccTouchBegan(CCTouch* touch, CCEvent* event) override;
   void ccTouchMoved(CCTouch* touch, CCEvent* event) override;
-  void ccTouchEnded(CCTouch* touch, CCEvent* event) override;
-  void ccTouchCancelled(CCTouch* touch, CCEvent* event) override;
+  void registerWithTouchDispatcher() override;
 
 public:
-  static DraggableWindow* create(CCNode* content);
-  void update();
+  static DraggableOverlay* create(CCNode* content);
 };
