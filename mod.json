@@ -194,6 +194,12 @@
       "type": "title",
       "name": "Debug"
     },
+    "keep-own-log": {
+      "type": "bool",
+      "name": "Keep own log",
+      "description": "Write logs to an extra file separate from Geode, for in-game log window",
+      "default": false
+    },
     "log-window": {
       "type": "custom:dcp-setting-button",
       "name": "Show log"

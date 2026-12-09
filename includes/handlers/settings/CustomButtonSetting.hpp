@@ -9,7 +9,7 @@ struct SettingKey {
   static constexpr std::string_view DataPopup = "data-popup";
   static constexpr std::string_view LogWindow = "log-window";
   static constexpr std::string_view DebugWindow = "debug-window";
-}
+};
 
 class CustomButtonSetting : public SettingV3 {
 public:

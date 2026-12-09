@@ -20,6 +20,7 @@ bool Settings::vanillaPercentageGoldenBest{};
 bool Settings::pauseMenuDecimalPercentage{};
 bool Settings::showPopupButton{};
 std::string Settings::mergeDataSource{};
+bool Settings::keepOwnLog{};
 
 void Settings::init() {
   enabled = Mod::get()->getSettingValue<bool>("enable");
@@ -40,6 +41,7 @@ void Settings::init() {
   pauseMenuDecimalPercentage = Mod::get()->getSettingValue<bool>("pause-menu-decimal-percentage");
   showPopupButton = Mod::get()->getSettingValue<bool>("show-popup-button");
   mergeDataSource = Mod::get()->getSettingValue<std::string>("merge-data-source");
+  keepOwnLog = Mod::get()->getSettingValue<bool>("keep-own-log");
 }
 
 void Settings::addListeners() {
@@ -61,6 +63,7 @@ void Settings::addListeners() {
   listenForSettingChanges<bool>("pause-menu-decimal-percentage", setPauseMenuDecimalPercentage);
   listenForSettingChanges<bool>("show-popup-button", setShowPopupButton);
   listenForSettingChanges<std::string>("merge-data-source", setMergeDataSource);
+  listenForSettingChanges<bool>("keep-own-log", setKeepOwnLog);
 }
 
 void Settings::setEnable(const bool value) { enabled = value; }
@@ -81,6 +84,7 @@ void Settings::setVanillaPercentageGoldenBest(const bool value) { vanillaPercent
 void Settings::setPauseMenuDecimalPercentage(const bool value) { pauseMenuDecimalPercentage = value; }
 void Settings::setShowPopupButton(bool value) { showPopupButton = value; }
 void Settings::setMergeDataSource(const std::string& value) { mergeDataSource = value; }
+void Settings::setKeepOwnLog(const bool value) { keepOwnLog = value; }
 
 bool Settings::isEnabled() { return enabled; }
 bool Settings::isNewBestGolden() { return goldenNewBest; }
@@ -99,3 +103,4 @@ bool Settings::isVanillaPercentageGoldenBest() { return vanillaPercentageGoldenB
 bool Settings::isPauseMenuPercentageDecimal() { return pauseMenuDecimalPercentage; }
 bool Settings::popupButtonShown() { return showPopupButton; }
 std::string Settings::getMergeDataSource() { return mergeDataSource; }
+bool Settings::isKeepingOwnLog() { return keepOwnLog; }
