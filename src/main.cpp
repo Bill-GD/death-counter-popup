@@ -1,5 +1,6 @@
 #include "asp/fs/fs.hpp"
 #include "handlers/DataMigrationHandler.hpp"
+#include "handlers/LogHandler.hpp"
 #include "handlers/SaveHandler.hpp"
 #include "handlers/settings/Settings.hpp"
 
@@ -16,6 +17,8 @@ $on_game(Exiting) {
 }
 
 $on_mod(Loaded) {
+  LogHandler::init();
+
   Settings::init();
   Settings::addListeners();
 

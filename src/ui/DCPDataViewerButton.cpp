@@ -26,8 +26,8 @@ bool DCPDataViewerButton::init(const float scale) {
   if (!text) return false;
   text->setScale(.3f);
 
-  baseSprite->addChildAtPosition(skull, Anchor::Center, {0.f, 5.f});
-  baseSprite->addChildAtPosition(text, Anchor::Center, {0.f, -7.f});
+  baseSprite->addChildAtPosition(skull, Anchor::Center, {0.f, 5.5f});
+  baseSprite->addChildAtPosition(text, Anchor::Center, {0.f, -6.5f});
 
   if (!CCMenuItemSpriteExtra::init(baseSprite, nullptr, this, menu_selector(DCPDataViewerButton::onClick))) {
     return false;
