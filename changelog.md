@@ -4,6 +4,7 @@
 
 - Add setting option to change base data source: Death Tracker mod or vanilla Tracker.
 - Re-add play button to popup, skips & notifies for dailies & weeklies (locked by demon keys).
+- Add attempt count to level info in data viewer.
 
 ## 1.2.0-beta.2 (06/12/2026)
 

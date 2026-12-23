@@ -251,6 +251,7 @@ void RightPanel::loadLevelInfo(std::string levelID) {
   const auto [numID, levelType, _1, _2] = LevelUtils::parseLevelID(m_selectedLevelID);
   const auto [savedID, name] = SaveHandler::getLevelInfoFromFile(m_selectedLevelID);
   const auto [size, lastModified] = SaveHandler::getMetadata(m_selectedLevelID);
+  const auto totalAttempt = SaveHandler::getTotalRunCount(m_selectedLevelID);
 
   std::string textContent;
   if (savedID.empty()) {
@@ -260,11 +261,13 @@ void RightPanel::loadLevelInfo(std::string levelID) {
       R"(Type: {}
 ID: {}
 Name: {}
+Attempt: {}
 Size: {}
 Last data update: {})",
       LevelUtils::levelTypeToString(levelType),
       savedID.empty() ? "N/A" : savedID,
       name.empty() ? "N/A" : name,
+      totalAttempt,
       // link.empty() ? "N/A" : link,
       Utils::formatSizeString(size),
       lastModified.format("{:%H:%M:%S %Y-%m-%d}")

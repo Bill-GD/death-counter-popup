@@ -1,6 +1,7 @@
 - Add setting option to change data merging source: mod or vanilla
 - Add setting options for log & debug window
 - Add `LogHandler` wrapper for writing log to a separate file
+- Add attempt count to level info
 - Extract data merging out of `SaveHandler::loadSaveData` to a method
 - Re-add play button to popup, skips & notifies for dailies & weeklies
 - Move `DCPDataViewerButton` from `ui/components` to `ui`

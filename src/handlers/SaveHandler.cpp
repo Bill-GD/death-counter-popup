@@ -120,6 +120,16 @@ void SaveHandler::mergeTrackerData(const std::string& levelID) {
   // TODO: fetch & parse vanilla tracker data
 }
 
+int SaveHandler::getTotalRunCount(const std::string& levelID) {
+  const auto counter = getSavedData(levelID);
+  int total = 0;
+  for (const auto& [_, runData] : counter) {
+    if (runData.precision > 0) continue;
+    total += runData.count;
+  }
+  return total;
+}
+
 RunCounter SaveHandler::getSavedData(const std::string& levelID) {
   if (!pathExists(levelID, SavePathType::DATA)) return {};
 
