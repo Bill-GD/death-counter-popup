@@ -36,6 +36,8 @@ bool DCPLogOverlay::init() {
 
   m_scrollLayer->m_contentLayer->setContentWidth(scrollSize.width);
   m_scrollLayer->m_contentLayer->addChildAtPosition(m_logLabel, Anchor::BottomLeft);
+  addChildAtPosition(scrollbar, Anchor::Right, {-2.f, 0});
+  updateLayout();
 
   if (!DraggableOverlay::init({width, height}, m_scrollLayer, false)) return false;
   return true;

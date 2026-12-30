@@ -212,7 +212,7 @@ void SaveHandler::saveData() {
     getLevelPath(currentLevelID, SavePathType::DATA),
     matjson::Value(runs)
   );
-  LogHandler::warn("Save data {}: name={} id={}", success ? "succeed" : "failed", currentLevelName, currentLevelID);
+  LogHandler::info("Save data {}: name={} id={}", success ? "succeed" : "failed", currentLevelName, currentLevelID);
 }
 
 bool SaveHandler::deleteSavedData(const std::string& levelID) {

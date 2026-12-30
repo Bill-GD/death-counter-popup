@@ -91,7 +91,7 @@ bool DataMigrationHandler::migrateAll() {
   if (jsonFiles.empty()) {
     const auto relativePath = SaveHandler::PATH.lexicallyRelative(SaveHandler::BASE_PATH);
     LogHandler::info(
-      "No files left to migrate: dir='{}",
+      "No files left to migrate: dir='{}'",
       relativePath.has_value() ? relativePath.value().string() : "<none>"
     );
     return false;
