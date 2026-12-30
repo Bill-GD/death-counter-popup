@@ -14,7 +14,7 @@ void LogHandler::writeToFile(const std::string& level, const std::string& logStr
   std::ofstream file(PATH.string(), std::ios::app);
   if (!file) return;
 
-  file << asp::SystemTime::now().format("[{:%H:%M:%S %Y-%m-%d}]");
+  file << asp::SystemTime::now().format("[{:%H:%M:%S}]");
   file << " " + string::toUpper(level) + " ";
   file << logStr << std::endl;
 
@@ -28,7 +28,7 @@ void LogHandler::writeToFile(const std::string& level, const std::string& logStr
 std::string LogHandler::getLog() {
   if (!Settings::isKeepingOwnLog()) return "";
 
-  const auto [success, log] = FileUtils::tryReadString(PATH, false);
+  const auto [success, log] = FileUtils::tryReadString(PATH);
   if (!success) return "";
   return log;
 }

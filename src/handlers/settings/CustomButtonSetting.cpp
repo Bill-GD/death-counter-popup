@@ -2,6 +2,7 @@
 
 #include "handlers/DataMigrationHandler.hpp"
 #include "ui/DCPDataPopup.hpp"
+#include "ui/DCPDebugOverlay.hpp"
 #include "ui/DCPLogOverlay.hpp"
 
 const std::map<std::string_view, std::string> buttonTextMap = {
@@ -35,6 +36,8 @@ const std::map<std::string_view, std::function<void()>> actionMap = {
         logOverlay->setPosition({10.f, 10.f});
         logOverlay->loadLog();
         OverlayManager::get()->addChild(logOverlay);
+      } else {
+        exist->setPosition({10.f, 10.f});
       }
     }
   },

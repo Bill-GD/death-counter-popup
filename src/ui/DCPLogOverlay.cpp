@@ -19,7 +19,7 @@ DCPLogOverlay* DCPLogOverlay::get() {
 }
 
 bool DCPLogOverlay::init() {
-  constexpr auto width = 250, height = 100;
+  constexpr auto width = 225, height = 100;
 
   m_scrollLayer = ScrollLayer::create({width * .95f, height * .9f});
   const auto scrollSize = m_scrollLayer->getContentSize();

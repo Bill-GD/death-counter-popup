@@ -27,7 +27,8 @@ class SaveHandler {
   static void ensureDirectoryCreated();
 
 public:
-  const static inline auto PATH = Mod::get()->getSaveDir() / "levels";
+  const static inline auto BASE_PATH = Mod::get()->getSaveDir();
+  const static inline auto PATH = BASE_PATH / "levels";
 
   static const std::string& getCurrentLevelID();
 
@@ -39,7 +40,7 @@ public:
   static int getRunCount(const std::string& runKey);
 
   static void mergeTrackerData(const std::string& levelID);
-  static int getTotalRunCount(const std::string& levelID);
+static int getTotalRunCount(const std::string& levelID);
   static RunCounter getSavedData(const std::string& levelID);
   static void loadSaveData();
   static void saveData();
@@ -48,6 +49,6 @@ public:
   static void saveCurrentBest(float percent);
   static float getSavedCurrentBest();
 
-  static LevelInfoFromFileResult getLevelInfoFromFile(const std::string& levelID, bool shouldLog = true);
+  static LevelInfoFromFileResult getLevelInfoFromFile(const std::string& levelID, bool shouldLog = false);
   static LevelSaveDataMetadata getMetadata(const std::string& levelID);
 };

@@ -93,7 +93,7 @@ arc::Future<LeftPanel::LoadedData> LeftPanel::fetchLevelsAsync() {
       return ranges::map<LoadedData>(
         allLevelIDs,
         [](auto const& id) {
-          const auto [idStr, name] = SaveHandler::getLevelInfoFromFile(id, false);
+          const auto [idStr, name] = SaveHandler::getLevelInfoFromFile(id);
           return std::pair{id, LevelInfo{idStr, name}};
         }
       );
@@ -112,7 +112,7 @@ void LeftPanel::loadLevelList() {
       filterLevels();
       m_loadingSpinner->setVisible(false);
       displayLevelList();
-      LogHandler::info("Loaded {} levels", m_filteredLevels.size());
+      LogHandler::info("Loaded level list: count={}", m_filteredLevels.size());
     }
   );
 }
@@ -124,11 +124,11 @@ void LeftPanel::executeFiltering() {
 
 void LeftPanel::filterLevels() {
   if (m_filterInput.empty()) {
+    LogHandler::info("Show all: count={}", m_allLevels.size());
     m_filteredLevels = m_allLevels;
     return;
   }
 
-  LogHandler::info("Filtering levels: input={}", m_filterInput);
   m_filteredLevels = ranges::filter(
     m_allLevels,
     [input = m_filterInput](auto const& level) {
@@ -136,6 +136,7 @@ void LeftPanel::filterLevels() {
         || string::toLower(level.second.name).contains(string::toLower(input));
     }
   );
+  LogHandler::info("Filter levels: input={} found={}", m_filterInput, m_filteredLevels.size());
 }
 
 void LeftPanel::setOnSelectedCallback(const std::function<void(std::string)>& onSelected) {

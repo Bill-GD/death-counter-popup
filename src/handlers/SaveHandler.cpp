@@ -83,7 +83,7 @@ void SaveHandler::incrementRun(const std::string& runKey) {
     runs[key].count++;
     key = runs[key].parent;
   }
-  LogHandler::info("Logged death/run: {}x{}", runKey, runs[runKey].count);
+  LogHandler::info("Saved run: {}x{}", runKey, runs[runKey].count);
 }
 
 int SaveHandler::getRunCount(const std::string& runKey) {
@@ -147,7 +147,7 @@ RunCounter SaveHandler::getLatestLinkedData(const std::string& levelID) {
     if (!pathExists(linkedLevelID, SavePathType::DATA)) continue;
     const auto metadataRes = getLevelPath(linkedLevelID, SavePathType::DATA).metadata();
     if (metadataRes.isErr()) {
-      LogHandler::error("Couldn't read metadata of level ({})", linkedLevelID);
+      LogHandler::error("Read metadata failed: level={}", linkedLevelID);
       continue;
     }
     linkedLevelFiles.emplace_back(
@@ -156,7 +156,7 @@ RunCounter SaveHandler::getLatestLinkedData(const std::string& levelID) {
     );
   }
 
-  LogHandler::info("Linked level file found: {}", linkedLevelFiles.size());
+  LogHandler::info("Linked level files count: {}", linkedLevelFiles.size());
   if (linkedLevelFiles.empty()) return {};
 
   std::ranges::sort(
@@ -164,10 +164,7 @@ RunCounter SaveHandler::getLatestLinkedData(const std::string& levelID) {
     [](auto const& a, auto const& b) { return a.second > b.second; }
   );
 
-  LogHandler::info(
-    "Got save data of last modified linked level, chosen (id={})",
-    linkedLevelFiles[0].first
-  );
+  LogHandler::info("Last modified linked level: {}", linkedLevelFiles[0].first);
   return getSavedData(linkedLevelFiles[0].first);
 }
 
@@ -181,18 +178,20 @@ LevelInfo SaveHandler::getLevelInfo() {
 
 void SaveHandler::saveCurrentLevelInfo() {
   if (!isLevelSet()) return;
-  LogHandler::info("Saving info of level {}", currentLevelID);
-  FileUtils::tryWrite(getLevelPath(currentLevelID, SavePathType::INFO), matjson::Value(getLevelInfo()));
+  const auto success = FileUtils::tryWrite(
+    getLevelPath(currentLevelID, SavePathType::INFO), matjson::Value(getLevelInfo())
+  );
+  LogHandler::info("Save general info {}: level={}", success ? "succeed" : "failed", currentLevelID);
 }
 
 void SaveHandler::loadSaveData() {
   if (!isLevelSet()) return;
   if (!shouldLoad) {
-    LogHandler::info("This level was marked to not load, possibly platformer");
+    LogHandler::info("Marked to not load, possibly platformer: level={}", currentLevelID);
     unsetLevel();
     return;
   }
-  LogHandler::info("Loading deaths for level '{}' (id={})", currentLevelName, currentLevelID);
+  LogHandler::info("Loading runs: name={} id={}", currentLevelName, currentLevelID);
 
   ensureDirectoryCreated();
   saveCurrentLevelInfo();
@@ -204,44 +203,33 @@ void SaveHandler::loadSaveData() {
 void SaveHandler::saveData() {
   if (!isLevelSet()) return;
   if (!shouldLoad) {
-    LogHandler::info("This level was marked to not save, possibly platformer");
+    LogHandler::info("Marked to not save, possibly platformer: level={}", currentLevelID);
     return;
   }
 
   saveCurrentLevelInfo();
-  if (
-    const auto success = FileUtils::tryWrite(
-      getLevelPath(currentLevelID, SavePathType::DATA),
-      matjson::Value(runs)
-    );
-    !success
-  ) {
-    LogHandler::warn("Failed to save for level '{}' (id={})", currentLevelName, currentLevelID);
-    return;
-  }
-  LogHandler::info("Saved data for level '{}' (id={})", currentLevelName, currentLevelID);
+  const auto success = FileUtils::tryWrite(
+    getLevelPath(currentLevelID, SavePathType::DATA),
+    matjson::Value(runs)
+  );
+  LogHandler::warn("Save data {}: name={} id={}", success ? "succeed" : "failed", currentLevelName, currentLevelID);
 }
 
 bool SaveHandler::deleteSavedData(const std::string& levelID) {
   if (levelID.empty() || !pathExists(levelID, SavePathType::DIR)) return false;
   const auto path = getLevelPath(levelID, SavePathType::DIR);
   const auto success = FileUtils::tryRemoveDirectory(path);
-  if (success) {
-    LogHandler::info("Deleted saved data of {}", levelID);
-  } else {
-    LogHandler::info("Failed to delete saved data of {}", levelID);
-  }
+  LogHandler::info("Delete data {}: level={}", success ? "succeed" : "failed", levelID);
   return success;
 }
 
-void SaveHandler::saveCurrentBest(float percent) {
+void SaveHandler::saveCurrentBest(const float percent) {
   if (!isLevelSet()) return;
-  LogHandler::info("Saving new best of level {}", currentLevelID);
   const auto success = FileUtils::tryWriteString(
     getLevelPath(currentLevelID, SavePathType::BEST),
     LevelUtils::formatPercent(percent)
   );
-  LogHandler::info("Save best for level {}: {}", currentLevelID, success);
+  LogHandler::info("Save best: level={} success={}", currentLevelID, success);
 }
 
 float SaveHandler::getSavedCurrentBest() {

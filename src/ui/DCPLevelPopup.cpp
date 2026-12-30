@@ -163,7 +163,7 @@ void DCPLevelPopup::load() {
   loadLevelInfo();
   filterRuns();
   displayData();
-  LogHandler::info("Loaded run data of {} ({})", m_levelID, m_levelName);
+  LogHandler::info("Loaded run data: name={} id={}", m_levelName, m_levelID);
 }
 
 void DCPLevelPopup::onCheckbox(CCObject* sender) {
@@ -181,13 +181,13 @@ void DCPLevelPopup::onPrecisionChanged() {
 }
 
 void DCPLevelPopup::loadLevelInfo() {
-  const auto [_, name] = SaveHandler::getLevelInfoFromFile(m_levelID, false);
+  const auto [_, name] = SaveHandler::getLevelInfoFromFile(m_levelID);
   m_levelName = name;
   setTitle(fmt::format("Run Counter ({})", m_levelName));
 }
 
 void DCPLevelPopup::filterRuns() {
-  LogHandler::info("Filtering run data: precision={}, fromZero={}", m_precisionFilter, m_fromZeroFilter);
+  LogHandler::info("Filter run data: precision={}, fromZero={}", m_precisionFilter, m_fromZeroFilter);
   m_filteredRunData = ranges::filter(
     m_runData,
     [this](const auto& el) {

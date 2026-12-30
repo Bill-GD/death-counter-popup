@@ -60,18 +60,18 @@ void DataMigrationHandler::migrateLevel(const std::string& levelID) {
 
   auto [readSuccess, val] = FileUtils::tryRead(oldPath);
   if (!readSuccess) {
-    LogHandler::warn("Failed to read save data of '{}'", levelID);
+    LogHandler::warn("Read save data failed: level={}", levelID);
     return;
   }
 
   if (const auto res = file::createDirectory(newPath); res.isErr()) {
-    LogHandler::warn("Failed to create new directory for '{}'", levelID);
+    LogHandler::warn("Create new directory failed: level={}", levelID);
     return;
   }
 
   const auto oldData = Utils::tryParse<OldDeathCounter>(val);
   const auto writeSuccess = FileUtils::tryWrite(newPath / "data", parseOldData(oldData));
-  LogHandler::info("Migration of level '{}': {}", levelID, writeSuccess ? "Success" : "Fail");
+  LogHandler::info("Data migration {}: level={}", writeSuccess ? "succeed" : "failed", levelID);
 
   const auto& backupPath = SaveHandler::PATH / "backups" / (levelID + ".json");
   if (const auto success = FileUtils::tryMove(oldPath, backupPath); !success) {
@@ -89,7 +89,11 @@ bool DataMigrationHandler::migrateAll() {
   );
 
   if (jsonFiles.empty()) {
-    LogHandler::info("No files left to migrate in '{}'", SaveHandler::PATH.string());
+    const auto relativePath = SaveHandler::PATH.lexicallyRelative(SaveHandler::BASE_PATH);
+    LogHandler::info(
+      "No files left to migrate in '{}'",
+      relativePath.has_value() ? relativePath.value().string() : "<none>"
+    );
     return false;
   }
 

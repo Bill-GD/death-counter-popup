@@ -3,19 +3,19 @@
 #include "asp/fs/fs.hpp"
 #include "handlers/LogHandler.hpp"
 
-bool FileUtils::tryWriteString(const asp::fs::PathView& filePath, const std::string& value) {
+bool FileUtils::tryWriteString(const asp::fs::PathView& filePath, const std::string& value, const bool shouldLog) {
   for (int i = 0; i < 3; ++i) {
     auto res = file::writeString(filePath, value);
     if (res.isOk()) {
       return true;
     }
-    LogHandler::warn("Write failed {} (attempt {}): {}", filePath.string(), i + 1, res.unwrapErr());
+    if (shouldLog) LogHandler::warn("Write failed {} (attempt {}): {}", filePath.string(), i + 1, res.unwrapErr());
   }
   return false;
 }
 
-bool FileUtils::tryWrite(const asp::fs::PathView& filePath, const matjson::Value& value) {
-  return tryWriteString(filePath, value.dump(matjson::NO_INDENTATION));
+bool FileUtils::tryWrite(const asp::fs::PathView& filePath, const matjson::Value& value, const bool shouldLog) {
+  return tryWriteString(filePath, value.dump(matjson::NO_INDENTATION), shouldLog);
 }
 
 std::pair<bool, matjson::Value> FileUtils::tryRead(const asp::fs::PathView& filePath, const bool shouldLog) {

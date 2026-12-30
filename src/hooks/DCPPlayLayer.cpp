@@ -224,7 +224,7 @@ void DCPPlayLayer::spawnLabel(const std::string& runKey, const std::string& runL
   m_fields->label->getChildByID("run-label")->runAction(getPopupSequence(false));
   m_fields->label->getChildByID("count-label")->runAction(getPopupSequence(false));
 
-  LogHandler::info("Spawned label at ({}), {}°", m_fields->label->getPosition(), m_fields->label->getRotation());
+  LogHandler::info("Spawned label: ({}), {}°", m_fields->label->getPosition(), m_fields->label->getRotation());
 }
 
 void DCPPlayLayer::spawnLabel(RunCounterLabel* label) {
@@ -234,7 +234,7 @@ void DCPPlayLayer::spawnLabel(RunCounterLabel* label) {
   m_fields->label = label;
   getChildByID("UILayer")->addChild(m_fields->label);
 
-  LogHandler::info("Spawned persistent label at ({}), {}°", m_fields->label->getPosition(), m_fields->label->getRotation());
+  LogHandler::info("Spawned persistent label: ({}), {}°", m_fields->label->getPosition(), m_fields->label->getRotation());
 }
 
 CCSequence* DCPPlayLayer::getPopupSequence(const bool isParent) {
