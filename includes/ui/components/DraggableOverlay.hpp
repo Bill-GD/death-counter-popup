@@ -7,17 +7,17 @@ using namespace geode::prelude;
 class DraggableOverlay : public CCLayer {
   Label* m_transformLabel = nullptr;
   CCPoint m_dragDistance = {0, 0};
+  CCNode* m_content = nullptr;
+  bool m_dragOnContent = true;
 
   std::string getLabelText();
-  void onClose(CCObject*);
-  bool isWithinBox(const CCPoint& other);
+  bool isWithinDragArea(const CCPoint& touchPoint);
 
 protected:
-  bool init(CCNode* content);
+  bool init(const CCSize& size, CCNode* content, bool dragOnContent);
   bool ccTouchBegan(CCTouch* touch, CCEvent* event) override;
   void ccTouchMoved(CCTouch* touch, CCEvent* event) override;
   void registerWithTouchDispatcher() override;
 
-public:
-  static DraggableOverlay* create(CCNode* content);
+  virtual void onClose(CCObject*);
 };

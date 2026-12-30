@@ -1,6 +1,7 @@
 #include "handlers/LogHandler.hpp"
 
 #include "handlers/settings/Settings.hpp"
+#include "ui/DCPLogOverlay.hpp"
 #include "utils/FileUtils.hpp"
 
 void LogHandler::init() {
@@ -18,6 +19,10 @@ void LogHandler::writeToFile(const std::string& level, const std::string& logStr
   file << logStr << std::endl;
 
   file.close();
+
+  if (const auto logOverlay = DCPLogOverlay::get(); logOverlay) {
+    logOverlay->loadLog();
+  }
 }
 
 std::string LogHandler::getLog() {

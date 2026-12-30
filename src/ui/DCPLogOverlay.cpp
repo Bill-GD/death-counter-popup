@@ -1,0 +1,60 @@
+#include "ui/DCPLogOverlay.hpp"
+
+#include "handlers/LogHandler.hpp"
+
+DCPLogOverlay* DCPLogOverlay::create() {
+  const auto ret = new DCPLogOverlay();
+  if (ret->init()) {
+    ret->autorelease();
+    s_instance = ret;
+    return ret;
+  }
+  delete ret;
+  s_instance = nullptr;
+  return nullptr;
+}
+
+DCPLogOverlay* DCPLogOverlay::get() {
+  return s_instance;
+}
+
+bool DCPLogOverlay::init() {
+  constexpr auto width = 250, height = 100;
+
+  m_scrollLayer = ScrollLayer::create({width * .95f, height * .9f});
+  const auto scrollSize = m_scrollLayer->getContentSize();
+  m_scrollLayer->setAnchorPoint({.5f, .5f});
+
+  const auto scrollbar = Scrollbar::create(m_scrollLayer);
+  scrollbar->setAnchorPoint({1.f, .5f});
+  scrollbar->setContentSize({4.f, scrollSize.height});
+
+  m_logLabel = Label::create("", "chatFont.fnt");
+  m_logLabel->setID("log-label");
+  m_logLabel->setAnchorPoint({0.f, 0.f});
+  m_logLabel->setScale(m_labelScale);
+
+  m_scrollLayer->m_contentLayer->setContentWidth(scrollSize.width);
+  m_scrollLayer->m_contentLayer->addChildAtPosition(m_logLabel, Anchor::BottomLeft);
+
+  if (!DraggableOverlay::init({width, height}, m_scrollLayer, false)) return false;
+  return true;
+}
+
+void DCPLogOverlay::onClose(CCObject* object) {
+  DraggableOverlay::onClose(object);
+  s_instance = nullptr;
+}
+
+void DCPLogOverlay::loadLog() {
+  const auto logText = LogHandler::getLog();
+  m_logLabel->setText(logText);
+
+  if (m_scrollLayer) {
+    const auto scrollHeight = m_scrollLayer->getContentHeight();
+    const auto labelHeight = m_logLabel->getContentHeight();
+    const auto contentHeight = std::max(scrollHeight, labelHeight * m_labelScale);
+    m_scrollLayer->m_contentLayer->setContentHeight(contentHeight);
+    m_scrollLayer->m_contentLayer->updateLayout();
+  }
+}

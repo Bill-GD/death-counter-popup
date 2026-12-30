@@ -2,6 +2,7 @@
 
 #include "handlers/DataMigrationHandler.hpp"
 #include "ui/DCPDataPopup.hpp"
+#include "ui/DCPLogOverlay.hpp"
 
 const std::map<std::string_view, std::string> buttonTextMap = {
   {SettingKey::Migrate, "Migrate All"},
@@ -29,7 +30,12 @@ const std::map<std::string_view, std::function<void()>> actionMap = {
   },
   {
     SettingKey::LogWindow, [] {
-      Notification::create("Open log window", NotificationIcon::Success)->show();
+      if (const auto exist = DCPLogOverlay::get(); !exist) {
+        const auto logOverlay = DCPLogOverlay::create();
+        logOverlay->setPosition({10.f, 10.f});
+        logOverlay->loadLog();
+        OverlayManager::get()->addChild(logOverlay);
+      }
     }
   },
   {

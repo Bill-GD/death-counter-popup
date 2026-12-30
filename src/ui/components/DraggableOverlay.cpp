@@ -1,19 +1,21 @@
 #include "ui/components/DraggableOverlay.hpp"
 
-bool DraggableOverlay::init(CCNode* content) {
+bool DraggableOverlay::init(const CCSize& size, CCNode* content, const bool dragOnContent) {
   if (!CCLayer::init()) return false;
 
-  setAnchorPoint({.5f, .5f});
+  m_dragOnContent = dragOnContent;
+
+  setAnchorPoint({0.f, 0.f});
   setTouchEnabled(true);
   ignoreAnchorPointForPosition(false);
   scheduleUpdate();
   setZOrder(10000);
-  setContentSize({150, 100});
+  setContentSize(size + CCSize{0.f, 10.f});
 
-  const auto size = getScaledContentSize();
+  const auto scaledSize = getScaledContentSize();
 
   const auto background = CCScale9Sprite::create("GJ_square05.png");
-  background->setContentSize(size);
+  background->setContentSize(scaledSize);
   background->setOpacity(static_cast<GLubyte>(.7f * 255));
 
   m_transformLabel = Label::create(
@@ -21,7 +23,7 @@ bool DraggableOverlay::init(CCNode* content) {
     "bigFont.fnt"
   );
   m_transformLabel->setAnchorPoint({.5f, 1.f});
-  m_transformLabel->setScale(.25f);
+  m_transformLabel->setScale(.2f);
 
   const auto closeMenu = CCMenu::create();
   const auto closeSprite = CCSprite::createWithSpriteFrameName("GJ_closeBtn_001.png");
@@ -38,44 +40,52 @@ bool DraggableOverlay::init(CCNode* content) {
   addChildAtPosition(closeMenu, Anchor::TopLeft, {2.f, -2.f});
 
   if (content) {
-    const auto labelHeight = m_transformLabel->getContentHeight();
-    content->setContentSize({size.width - 2.5f, size.height - labelHeight - 2.5f});
-    addChildAtPosition(content, Anchor::Center, {0, -labelHeight});
+    m_content = content;
+    addChildAtPosition(content, Anchor::Center, {0, -5.f});
   }
 
   return true;
 }
 
-DraggableOverlay* DraggableOverlay::create(CCNode* content) {
-  const auto ret = new DraggableOverlay();
-  if (ret->init(content)) {
-    ret->autorelease();
-    return ret;
-  }
-  delete ret;
-  return nullptr;
-}
-
 std::string DraggableOverlay::getLabelText() {
   const auto size = getScaledContentSize();
   const auto position = getPosition();
-  return fmt::format("{}x{}@({},{})", size.height, size.width, std::trunc(position.x), std::trunc(position.y));
+  return fmt::format("{}x{}@({},{})", size.width, size.height, std::trunc(position.x), std::trunc(position.y));
 }
 
 void DraggableOverlay::onClose(CCObject*) {
   removeFromParent();
 }
 
-bool DraggableOverlay::isWithinBox(const CCPoint& other) {
-  const auto local = convertToNodeSpace(other);
+bool DraggableOverlay::isWithinDragArea(const CCPoint& touchPoint) {
+  const auto touch = convertToNodeSpace(touchPoint);
   const auto [width, height] = getContentSize();
-  return width > local.x && local.x > 0 && height > local.y && local.y > 0;
+
+  if (touch.x <= 0 || touch.x >= width || touch.y <= 0 || touch.y >= height) {
+    return false;
+  }
+
+  if (m_content && !m_dragOnContent) {
+    const auto pos = m_content->getPosition();
+    const auto size = m_content->getContentSize();
+
+    const auto left = pos.x - size.width * m_content->getAnchorPoint().x;
+    const auto bottom = pos.y - size.height * m_content->getAnchorPoint().y;
+
+    const bool insideContent =
+      touch.x >= left && touch.x <= left + size.width &&
+      touch.y >= bottom && touch.y <= bottom + size.height;
+
+    if (insideContent) return false;
+  }
+
+  return true;
 }
 
 bool DraggableOverlay::ccTouchBegan(CCTouch* touch, CCEvent* event) {
   const auto touchLocation = touch->getLocation();
 
-  if (!isWithinBox(touchLocation)) return false;
+  if (!isWithinDragArea(touchLocation)) return false;
 
   m_dragDistance = getPosition() - touchLocation;
   return true;

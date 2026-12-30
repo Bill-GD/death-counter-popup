@@ -8,3 +8,6 @@
 - Remove all leading zero for decimals < 1
 - `SaveHandler::runs` is private, add method to get count of run (handles unknown run)
 - Shift data viewer button sprite up a bit
+- Add draggable overlay
+  - `DCPLogOverlay`: shows mod's log & auto update when log is written
+  - `DCPDebugOverlay`: internal flags & properties
