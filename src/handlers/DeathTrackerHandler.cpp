@@ -8,6 +8,23 @@
 
 using namespace geode::prelude;
 
+std::string DeathTrackerHandler::formatUnits(const int units) {
+  const auto percent = static_cast<double>(units) / std::pow(10.0, DT_PRECISION);
+  return LevelUtils::formatPercent(static_cast<float>(percent));
+}
+
+OldDeathCounter DeathTrackerHandler::parseNewDTFormat(const DTNewRunEntries& runEntries) {
+  OldDeathCounter result{};
+  for (const auto& [startUnits, endUnits, deaths] : runEntries) {
+    const auto endPercent = formatUnits(endUnits);
+    const auto runKey = startUnits <= 0
+                          ? endPercent
+                          : formatUnits(startUnits) + "-" + endPercent;
+    result[runKey] += deaths;
+  }
+  return result;
+}
+
 bool DeathTrackerHandler::isSaveExists(const std::string& levelID) {
   const auto dirPath = PATH / levelID;
   return dirPath.exists() && (dirPath / METADATA_FILENAME).exists();
@@ -26,24 +43,59 @@ std::set<std::string> DeathTrackerHandler::getLinkedLevels(const std::string& le
   // checking for keye explicitly
   // although the value would be null matjson::Value if key doesn't exist, thus can't be parsed -> tryParse returns empty value
   if (!val.contains("LinkedLevels")) return {};
-  return Utils::tryParse<std::set<std::string>>(val["LinkedLevels"]);
+  return Utils::tryParse<std::set<std::string>>(val["LinkedLevels"]).second;
 }
 
 OldDeathCounter DeathTrackerHandler::getDeaths(const std::string& levelID) {
   const auto filePath = PATH / levelID / GENERAL_FILENAME;
-  auto [success, val] = FileUtils::tryRead(filePath);
+  auto [readSuccess , val] = FileUtils::tryRead(filePath);
 
-  if (!success) {
+  if (!readSuccess) {
     LogHandler::info("Read DT deaths failed: path={}", levelID + "/" + GENERAL_FILENAME);
     return {};
   }
 
-  // explicitly check for key
-  auto dtDeaths = val.contains("deaths") ? Utils::tryParse<OldDeathCounter>(val["deaths"]) : OldDeathCounter{};
-  const auto dtRuns = val.contains("runs") ? Utils::tryParse<OldDeathCounter>(val["runs"]) : OldDeathCounter{};
+  OldDeathCounter allRuns = {};
 
-  dtDeaths.insert(dtRuns.begin(), dtRuns.end());
-  return dtDeaths;
+  if (val.contains("deaths")) {
+    if (
+      const auto [deathParseSuccess, dtDeaths] = Utils::tryParse<OldDeathCounter>(val["deaths"]);
+      deathParseSuccess
+    ) {
+      allRuns.insert(dtDeaths.begin(), dtDeaths.end());
+      LogHandler::info("Read & parsed old DT deaths: level={}", levelID);
+    } else if (val["deaths"].contains("entries")) {
+      if (
+        const auto [success, parsed] = Utils::tryParse<DTNewRunEntries>(val["deaths"]["entries"]);
+        success
+      ) {
+        const auto parsedRun = parseNewDTFormat(parsed);
+        allRuns.insert(parsedRun.begin(), parsedRun.end());
+        LogHandler::info("Read & parsed new DT deaths: level={}", levelID);
+      }
+    }
+  }
+
+  if (val.contains("runs")) {
+    if (
+      const auto [runParseSuccess, dtRuns] = Utils::tryParse<OldDeathCounter>(val["runs"]);
+      runParseSuccess
+    ) {
+      allRuns.insert(dtRuns.begin(), dtRuns.end());
+      LogHandler::info("Read & parsed old DT deaths: level={}", levelID);
+    } else if (val["runs"].contains("entries")) {
+      if (
+        const auto [success, parsed] = Utils::tryParse<DTNewRunEntries>(val["runs"]["entries"]);
+        success
+      ) {
+        const auto parsedRun = parseNewDTFormat(parsed);
+        allRuns.insert(parsedRun.begin(), parsedRun.end());
+        LogHandler::info("Read & parsed new DT runs: level={}", levelID);
+      }
+    }
+  }
+
+  return allRuns;
 }
 
 OldDeathCounter DeathTrackerHandler::mergeDeaths(const std::set<std::string>& levelIDs) {

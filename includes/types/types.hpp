@@ -1,10 +1,12 @@
 #pragma once
 
+#include "DTRunData.hpp"
 #include "RunData.hpp"
 
 using RunKey = std::string;
 using RunCounter = std::map<RunKey, RunData>;
 using OldDeathCounter = std::map<RunKey, int>;
+using DTNewRunEntries = std::vector<DTNewRunData>;
 
 struct LevelInfoFromFileResult {
   std::string id;

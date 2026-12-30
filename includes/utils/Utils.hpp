@@ -9,13 +9,13 @@ using namespace geode::prelude;
 class Utils {
 public:
   template <typename T>
-  static T tryParse(const matjson::Value& value) {
+  static std::pair<bool, T> tryParse(const matjson::Value& value) {
     const auto parseRes = value.as<T>();
     if (parseRes.isOk()) {
-      return parseRes.unwrap();
+      return {true, parseRes.unwrap()};
     }
     LogHandler::warn("Failed to parse as '{}': {}", typeid(T).name(), parseRes.unwrapErr());
-    return T{};
+    return {false, T{}};
   }
 
   static std::pair<std::string, std::string> splitOnce(const std::string& str, const char& delimiter);

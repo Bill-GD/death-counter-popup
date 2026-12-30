@@ -11,3 +11,4 @@
 - Add draggable overlay
   - `DCPLogOverlay`: shows mod's log & auto update when log is written
   - `DCPDebugOverlay`: internal flags & properties
+- Add check & parser for new Death Tracker data format

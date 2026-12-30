@@ -9,6 +9,10 @@ class DeathTrackerHandler {
   const static inline auto PATH = Mod::get()->getSaveDir().parent().value() / "elohmrow.death_tracker" / "levels";
   static constexpr auto METADATA_FILENAME = "metadata";
   static constexpr auto GENERAL_FILENAME = "general.dt";
+  static constexpr int DT_PRECISION = 6;
+
+  static std::string formatUnits(int units);
+  static OldDeathCounter parseNewDTFormat(const DTNewRunEntries& runEntries);
 
 public:
   static bool isSaveExists(const std::string& levelID);

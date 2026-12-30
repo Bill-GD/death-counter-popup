@@ -136,7 +136,7 @@ RunCounter SaveHandler::getSavedData(const std::string& levelID) {
   const auto [success, val] = FileUtils::tryRead(getLevelPath(levelID, SavePathType::DATA));
   if (!success) return {};
 
-  return Utils::tryParse<RunCounter>(val);
+  return Utils::tryParse<RunCounter>(val).second;
 }
 
 RunCounter SaveHandler::getLatestLinkedData(const std::string& levelID) {
@@ -252,7 +252,7 @@ LevelInfoFromFileResult SaveHandler::getLevelInfoFromFile(const std::string& lev
     shouldLog
   );
   if (!levelInfoSuccess) return LevelInfoFromFileResult{"", ""};
-  const auto [id, name] = Utils::tryParse<LevelInfo>(levelInfoValue);
+  const auto [id, name] = Utils::tryParse<LevelInfo>(levelInfoValue).second;
 
   return LevelInfoFromFileResult{
     .id = id,

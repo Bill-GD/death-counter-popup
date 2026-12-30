@@ -69,7 +69,7 @@ void DataMigrationHandler::migrateLevel(const std::string& levelID) {
     return;
   }
 
-  const auto oldData = Utils::tryParse<OldDeathCounter>(val);
+  const auto [_, oldData] = Utils::tryParse<OldDeathCounter>(val);
   const auto writeSuccess = FileUtils::tryWrite(newPath / "data", parseOldData(oldData));
   LogHandler::info("Data migration {}: level={}", writeSuccess ? "succeed" : "failed", levelID);
 
@@ -91,7 +91,7 @@ bool DataMigrationHandler::migrateAll() {
   if (jsonFiles.empty()) {
     const auto relativePath = SaveHandler::PATH.lexicallyRelative(SaveHandler::BASE_PATH);
     LogHandler::info(
-      "No files left to migrate in '{}'",
+      "No files left to migrate: dir='{}",
       relativePath.has_value() ? relativePath.value().string() : "<none>"
     );
     return false;

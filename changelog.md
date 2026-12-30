@@ -6,6 +6,7 @@
 - Re-add play button to popup, skips & notifies for dailies & weeklies (locked by demon keys).
 - Add total run/attempt count to level info in data viewer.
 - Add log & debug overlay.
+- Add support for new Death Tracker data format.
 
 ## 1.2.0-beta.2 (06/12/2026)
 
