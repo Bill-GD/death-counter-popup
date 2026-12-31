@@ -6,6 +6,7 @@
 #include "handlers/DeathTrackerHandler.hpp"
 #include "handlers/LogHandler.hpp"
 #include "types/LevelInfo.hpp"
+#include "ui/DCPDebugOverlay.hpp"
 #include "utils/FileUtils.hpp"
 #include "utils/LevelUtils.hpp"
 #include "utils/Utils.hpp"
@@ -21,6 +22,14 @@ const std::string& SaveHandler::getCurrentLevelID() {
   return currentLevelID;
 }
 
+SaveHandlerLevelInfo SaveHandler::getInternalInfo() {
+  return {
+    .currentLevelName = currentLevelName,
+    .currentLevelID = currentLevelID,
+    .shouldLoad = shouldLoad
+  };
+}
+
 bool SaveHandler::isLevelSet() {
   return !currentLevelID.empty();
 }
@@ -29,12 +38,14 @@ void SaveHandler::setLevel(GJGameLevel* level) {
   shouldLoad = !level->isPlatformer();
   currentLevelID = LevelUtils::getLevelID(level);
   currentLevelName = level->m_levelName;
+  DCPDebugOverlay::updateContent();
 }
 
 void SaveHandler::unsetLevel() {
   currentLevelID = "";
   currentLevelName = "";
   runs = {};
+  DCPDebugOverlay::updateContent();
 }
 
 void SaveHandler::ensureDirectoryCreated() {
@@ -191,7 +202,7 @@ void SaveHandler::loadSaveData() {
     unsetLevel();
     return;
   }
-  LogHandler::info("Loading runs: name={} id={}", currentLevelName, currentLevelID);
+  LogHandler::info("Loading runs: name={}, id={}", currentLevelName, currentLevelID);
 
   ensureDirectoryCreated();
   saveCurrentLevelInfo();
@@ -212,7 +223,7 @@ void SaveHandler::saveData() {
     getLevelPath(currentLevelID, SavePathType::DATA),
     matjson::Value(runs)
   );
-  LogHandler::info("Save data {}: name={} id={}", success ? "succeed" : "failed", currentLevelName, currentLevelID);
+  LogHandler::info("Save data {}: name={}, id={}", success ? "succeed" : "failed", currentLevelName, currentLevelID);
 }
 
 bool SaveHandler::deleteSavedData(const std::string& levelID) {
@@ -229,7 +240,7 @@ void SaveHandler::saveCurrentBest(const float percent) {
     getLevelPath(currentLevelID, SavePathType::BEST),
     LevelUtils::formatPercent(percent)
   );
-  LogHandler::info("Save best: level={} success={}", currentLevelID, success);
+  LogHandler::info("Save best: level={}, success={}", currentLevelID, success);
 }
 
 float SaveHandler::getSavedCurrentBest() {

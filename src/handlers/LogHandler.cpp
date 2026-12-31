@@ -14,15 +14,17 @@ void LogHandler::writeToFile(const std::string& level, const std::string& logStr
   std::ofstream file(PATH.string(), std::ios::app);
   if (!file) return;
 
-  file << asp::SystemTime::now().format("[{:%H:%M:%S}]");
-  file << " " + string::toUpper(level) + " ";
-  file << logStr << std::endl;
+  const auto text = fmt::format(
+    "{} {} {}",
+    asp::SystemTime::now().format("[{:%H:%M:%S}]"),
+    string::toUpper(level),
+    logStr
+  );
 
+  file << text << std::endl;
   file.close();
 
-  if (const auto logOverlay = DCPLogOverlay::get(); logOverlay) {
-    logOverlay->loadLog();
-  }
+  DCPLogOverlay::updateLog(text);
 }
 
 std::string LogHandler::getLog() {

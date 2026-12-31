@@ -5,10 +5,13 @@
 A simple mod to add a text popup when you die, showing how many times you got that run (including runs from 0 and to 100).  
 The percentage can be inaccurate if the level has different end points (like end trigger).
 
-The data used in popup will be per level (daily/weekly, gauntlet, editor/copy, saved online levels are separated),
-and will use data from Death Tracker if it's enabled (aggregate linked levels data).
+Runs are saved separately for each level (main, daily/weekly, gauntlet, editor/copy, and online; platformers aren't tracked).
+If you use Death Tracker, your progress and linked levels are automatically merged in, always keeping your highest count for each run.
 
-This mod also has several extra features, you can find them in the mod settings.
+Extra features:
+- View and manage saved runs in an in-game popup (with optional shortcut buttons)
+- Save & show your current decimal best (under in-game percentage area & pause menu)
+- Highlight the vanilla percentage in gold on a new best
 
 Relations:
 

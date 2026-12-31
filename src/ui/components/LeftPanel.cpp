@@ -124,7 +124,6 @@ void LeftPanel::executeFiltering() {
 
 void LeftPanel::filterLevels() {
   if (m_filterInput.empty()) {
-    LogHandler::info("Show all: count={}", m_allLevels.size());
     m_filteredLevels = m_allLevels;
     return;
   }
@@ -136,7 +135,7 @@ void LeftPanel::filterLevels() {
         || string::toLower(level.second.name).contains(string::toLower(input));
     }
   );
-  LogHandler::info("Filter levels: input={} found={}", m_filterInput, m_filteredLevels.size());
+  LogHandler::info("Filter levels: input={}, found={}", m_filterInput, m_filteredLevels.size());
 }
 
 void LeftPanel::setOnSelectedCallback(const std::function<void(std::string)>& onSelected) {

@@ -12,6 +12,8 @@ class DCPLogOverlay : public DraggableOverlay {
   Label* m_logLabel = nullptr;
   ScrollLayer* m_scrollLayer = nullptr;
 
+  void updateScroll();
+
 protected:
   bool init() override;
   void onClose(CCObject*) override;
@@ -19,5 +21,6 @@ protected:
 public:
   static DCPLogOverlay* create();
   static DCPLogOverlay* get();
+  static void updateLog(const std::string& logStr);
   void loadLog();
 };

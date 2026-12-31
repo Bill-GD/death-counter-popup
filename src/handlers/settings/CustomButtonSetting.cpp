@@ -43,7 +43,14 @@ const std::map<std::string_view, std::function<void()>> actionMap = {
   },
   {
     SettingKey::DebugWindow, [] {
-      Notification::create("Open debug window", NotificationIcon::Success)->show();
+      if (const auto exist = DCPDebugOverlay::get(); !exist) {
+        const auto debugOverlay = DCPDebugOverlay::create();
+        debugOverlay->setPosition({10.f, 10.f});
+        debugOverlay->updateDebugText();
+        OverlayManager::get()->addChild(debugOverlay);
+      } else {
+        exist->setPosition({10.f, 10.f});
+      }
     }
   }
 };

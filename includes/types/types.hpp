@@ -8,6 +8,12 @@ using RunCounter = std::map<RunKey, RunData>;
 using OldDeathCounter = std::map<RunKey, int>;
 using DTNewRunEntries = std::vector<DTNewRunData>;
 
+struct SaveHandlerLevelInfo {
+  std::string currentLevelName;
+  std::string currentLevelID;
+  bool shouldLoad;
+};
+
 struct LevelInfoFromFileResult {
   std::string id;
   std::string name;

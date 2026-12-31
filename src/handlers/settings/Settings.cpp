@@ -1,5 +1,7 @@
 #include "handlers/settings/Settings.hpp"
 
+#include "ui/DCPDebugOverlay.hpp"
+
 using namespace geode::prelude;
 
 bool Settings::enabled{};
@@ -82,8 +84,8 @@ void Settings::setIncludePercentage(const bool value) { includePercentage = valu
 void Settings::setExcludeGoldenForCount(const bool value) { excludeGoldenForCount = value; }
 void Settings::setVanillaPercentageGoldenBest(const bool value) { vanillaPercentageGoldenBest = value; }
 void Settings::setPauseMenuDecimalPercentage(const bool value) { pauseMenuDecimalPercentage = value; }
-void Settings::setShowPopupButton(bool value) { showPopupButton = value; }
-void Settings::setMergeDataSource(const std::string& value) { mergeDataSource = value; }
+void Settings::setShowPopupButton(const bool value) { showPopupButton = value; }
+void Settings::setMergeDataSource(const std::string& value) { mergeDataSource = value; DCPDebugOverlay::updateContent(); }
 void Settings::setKeepOwnLog(const bool value) { keepOwnLog = value; }
 
 bool Settings::isEnabled() { return enabled; }

@@ -31,6 +31,7 @@ public:
   const static inline auto PATH = BASE_PATH / "levels";
 
   static const std::string& getCurrentLevelID();
+  static SaveHandlerLevelInfo getInternalInfo();
 
   static bool isLevelSet();
   static void setLevel(GJGameLevel* level);
@@ -40,7 +41,7 @@ public:
   static int getRunCount(const std::string& runKey);
 
   static void mergeTrackerData(const std::string& levelID);
-static int getTotalRunCount(const std::string& levelID);
+  static int getTotalRunCount(const std::string& levelID);
   static RunCounter getSavedData(const std::string& levelID);
   static void loadSaveData();
   static void saveData();

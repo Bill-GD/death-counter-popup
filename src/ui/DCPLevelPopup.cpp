@@ -163,7 +163,7 @@ void DCPLevelPopup::load() {
   loadLevelInfo();
   filterRuns();
   displayData();
-  LogHandler::info("Loaded run data: name={} id={}", m_levelName, m_levelID);
+  LogHandler::info("Loaded run data: name={}, id={}", m_levelName, m_levelID);
 }
 
 void DCPLevelPopup::onCheckbox(CCObject* sender) {
