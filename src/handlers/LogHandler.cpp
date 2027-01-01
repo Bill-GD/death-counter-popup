@@ -5,6 +5,7 @@
 #include "utils/FileUtils.hpp"
 
 void LogHandler::init() {
+  if (!Settings::isKeepingOwnLog()) return;
   FileUtils::tryWriteString(PATH, "");
 }
 

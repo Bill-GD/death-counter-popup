@@ -18,10 +18,10 @@ $on_game(Exiting) {
 }
 
 $on_mod(Loaded) {
-  LogHandler::init();
-
   Settings::init();
   Settings::addListeners();
+
+  LogHandler::init();
 
   if (!LevelUtils::isModLoaded("elohmrow.death_tracker") && Settings::getMergeDataSource() == MERGE_DATA_SOURCE_MOD) {
     Notification::create("Death Tracker mod not loaded, update settings to use vanilla", NotificationIcon::Warning)->show();

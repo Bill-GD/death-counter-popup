@@ -1,6 +1,7 @@
 #pragma once
 
 #include "Geode/Geode.hpp"
+#include "settings/Settings.hpp"
 
 using namespace geode::prelude;
 
@@ -17,19 +18,19 @@ public:
   template<typename ...Args>
   static void info(format::FmtStr<Args...> fmtStr, Args && ...args) {
     log::info(fmtStr, std::forward<Args>(args)...);
-    writeToFile(std::string(LogLevel::Info), fmt::format(fmtStr, std::forward<Args>(args)...));
+    if (Settings::isKeepingOwnLog()) writeToFile(std::string(LogLevel::Info), fmt::format(fmtStr, std::forward<Args>(args)...));
   }
 
   template <typename... Args>
   static void warn(format::FmtStr<Args...> fmtStr, Args&&... args) {
     log::warn(fmtStr, std::forward<Args>(args)...);
-    writeToFile(std::string(LogLevel::Warn), fmt::format(fmtStr, std::forward<Args>(args)...));
+    if (Settings::isKeepingOwnLog()) writeToFile(std::string(LogLevel::Warn), fmt::format(fmtStr, std::forward<Args>(args)...));
   }
 
   template <typename... Args>
   static void error(format::FmtStr<Args...> fmtStr, Args&&... args) {
     log::error(fmtStr, std::forward<Args>(args)...);
-    writeToFile(std::string(LogLevel::Error), fmt::format(fmtStr, std::forward<Args>(args)...));
+    if (Settings::isKeepingOwnLog()) writeToFile(std::string(LogLevel::Error), fmt::format(fmtStr, std::forward<Args>(args)...));
   }
 
   static void init();
