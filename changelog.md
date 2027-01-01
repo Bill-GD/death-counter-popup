@@ -1,6 +1,6 @@
 # Changelog
 
-## 1.2.0-beta.3 (--/12/2026)
+## 1.2.0-beta.3 (01/01/2027)
 
 - Add support for new Death Tracker data format.
 - Add support for vanilla tracker data.

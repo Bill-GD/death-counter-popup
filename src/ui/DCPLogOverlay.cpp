@@ -63,13 +63,19 @@ void DCPLogOverlay::updateScroll() {
 
 void DCPLogOverlay::updateLog(const std::string& logStr) {
   if (!s_instance) return;
-  const auto currentText = s_instance->m_logLabel->getText();
-  s_instance->m_logLabel->setText(currentText + logStr + "\n");
+  s_instance->m_logText += logStr + '\n';
+  s_instance->m_logLabel->setText(s_instance->m_logText);
   s_instance->updateScroll();
 }
 
 void DCPLogOverlay::loadLog() {
-  const auto logText = LogHandler::getLog();
-  m_logLabel->setText(logText);
+  if (!Settings::isKeepingOwnLog()) {
+    m_logText.clear();
+    m_logLabel->setText("Enable \"Keep own log\" in mod settings to record logs.");
+    updateScroll();
+    return;
+  }
+  m_logText = LogHandler::getLog();
+  m_logLabel->setText(m_logText);
   updateScroll();
 }
