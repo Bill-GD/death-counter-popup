@@ -13,6 +13,13 @@ class DeathTrackerHandler {
 
   static std::string formatUnits(int units);
   static OldDeathCounter parseNewDTFormat(const DTNewRunEntries& runEntries);
+  static void mergeRuns(OldDeathCounter& target, const OldDeathCounter& source);
+  static void parseSection(
+    const matjson::Value& data,
+    const std::string& propName,
+    const std::string& levelID,
+    OldDeathCounter& target
+  );
 
 public:
   static bool isSaveExists(const std::string& levelID);

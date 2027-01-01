@@ -289,7 +289,7 @@ FetchSavedLevelResult LevelUtils::getLevel(const std::string& id) {
       break;
     }
   }
-  return {idNum, levelType, level};
+  return {.id = idNum, .type = levelType, .level = level};
 }
 
 bool LevelUtils::isModLoaded(const std::string& modID) {

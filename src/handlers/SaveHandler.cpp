@@ -131,7 +131,7 @@ OldDeathCounter SaveHandler::parseVanillaDeathCount(const std::string& deathStr)
 
   OldDeathCounter res = {};
   for (int i = 0; i < tokens.size(); i += 2) {
-    res[tokens.at(i)] = utils::numFromString<int>(tokens.at(i + 1)).unwrapOrDefault();
+    res[tokens.at(i)] += utils::numFromString<int>(tokens.at(i + 1)).unwrapOrDefault();
   }
 
   return res;
@@ -148,8 +148,12 @@ OldDeathCounter SaveHandler::parseVanillaRunCount(const std::string& runStr) {
 
   OldDeathCounter res = {};
   for (int i = 0; i < tokens.size(); i += 3) {
-    const auto runKey = fmt::format("{}-{}", tokens.at(i), tokens.at(i + 1));
-    res[runKey] = utils::numFromString<int>(tokens.at(i + 2)).unwrapOrDefault();
+    if (tokens.at(i) == "0") {
+      res[tokens.at(i + 1)] += utils::numFromString<int>(tokens.at(i + 2)).unwrapOrDefault();
+    } else {
+      const auto runKey = fmt::format("{}-{}", tokens.at(i), tokens.at(i + 1));
+      res[runKey] += utils::numFromString<int>(tokens.at(i + 2)).unwrapOrDefault();
+    }
   }
 
   return res;
@@ -164,15 +168,18 @@ void SaveHandler::mergeTrackerData(const std::string& levelID) {
   if (dataSource == MERGE_DATA_SOURCE_MOD) {
     otherData = getLatestLinkedData(levelID);
     if (otherData.empty()) {
-      otherData = DataMigrationHandler::parseOldData(DeathTrackerHandler::getSaveData(currentLevelID));
+      otherData = DataMigrationHandler::parseOldData(DeathTrackerHandler::getSaveData(levelID));
     }
-  } else {
+  } else if (const auto res = LevelUtils::getLevel(levelID); res.level) {
     // vanilla, fallback or invalid
-    const auto res = LevelUtils::getLevel(levelID);
     auto totalVanillaCounter = parseVanillaDeathCount(res.level->m_deathsPerPercent);
-    const auto vanillaRunCounter = parseVanillaRunCount(res.level->m_startPosDeathCounts);
 
-    totalVanillaCounter.insert(vanillaRunCounter.begin(), vanillaRunCounter.end());
+    for (
+      const auto vanillaRunCounter = parseVanillaRunCount(res.level->m_startPosDeathCounts);
+      const auto& [key, count] : vanillaRunCounter
+    ) {
+      totalVanillaCounter[key] += count;
+    }
     otherData = DataMigrationHandler::parseOldData(totalVanillaCounter);
   }
 
@@ -247,7 +254,7 @@ void SaveHandler::saveCurrentLevelInfo() {
   const auto success = FileUtils::tryWrite(
     getLevelPath(currentLevelID, SavePathType::INFO), matjson::Value(getLevelInfo())
   );
-  LogHandler::info("Save general info {}: level={}", success ? "succeed" : "failed", currentLevelID);
+  LogHandler::info("Save general info {}: level={}", success ? "succeeded" : "failed", currentLevelID);
 }
 
 void SaveHandler::loadSaveData() {
@@ -278,14 +285,14 @@ void SaveHandler::saveData() {
     getLevelPath(currentLevelID, SavePathType::DATA),
     matjson::Value(runs)
   );
-  LogHandler::info("Save data {}: name={}, id={}", success ? "succeed" : "failed", currentLevelName, currentLevelID);
+  LogHandler::info("Save data {}: name={}, id={}", success ? "succeeded" : "failed", currentLevelName, currentLevelID);
 }
 
 bool SaveHandler::deleteSavedData(const std::string& levelID) {
   if (levelID.empty() || !pathExists(levelID, SavePathType::DIR)) return false;
   const auto path = getLevelPath(levelID, SavePathType::DIR);
   const auto success = FileUtils::tryRemoveDirectory(path);
-  LogHandler::info("Delete data {}: level={}", success ? "succeed" : "failed", levelID);
+  LogHandler::info("Delete data {}: level={}", success ? "succeeded" : "failed", levelID);
   return success;
 }
 

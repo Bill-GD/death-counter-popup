@@ -71,7 +71,7 @@ void DataMigrationHandler::migrateLevel(const std::string& levelID) {
 
   const auto [_, oldData] = Utils::tryParse<OldDeathCounter>(val);
   const auto writeSuccess = FileUtils::tryWrite(newPath / "data", parseOldData(oldData));
-  LogHandler::info("Data migration {}: level={}", writeSuccess ? "succeed" : "failed", levelID);
+  LogHandler::info("Data migration {}: level={}", writeSuccess ? "succeeded" : "failed", levelID);
 
   const auto& backupPath = SaveHandler::PATH / "backups" / (levelID + ".json");
   if (const auto success = FileUtils::tryMove(oldPath, backupPath); !success) {
