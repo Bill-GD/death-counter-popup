@@ -1,8 +1,14 @@
 #include "ui/DCPLogOverlay.hpp"
 
 #include "handlers/LogHandler.hpp"
+#include "handlers/settings/Settings.hpp"
+
+DCPLogOverlay::~DCPLogOverlay() {
+  if (s_instance == this) s_instance = nullptr;
+}
 
 DCPLogOverlay* DCPLogOverlay::create() {
+  if (s_instance) return nullptr;
   const auto ret = new DCPLogOverlay();
   if (ret->init()) {
     ret->autorelease();
@@ -10,7 +16,6 @@ DCPLogOverlay* DCPLogOverlay::create() {
     return ret;
   }
   delete ret;
-  s_instance = nullptr;
   return nullptr;
 }
 
@@ -43,7 +48,7 @@ bool DCPLogOverlay::init() {
 }
 
 void DCPLogOverlay::onClose(CCObject* object) {
-  s_instance = nullptr;
+  if (s_instance == this) s_instance = nullptr;
   DraggableOverlay::onClose(object);
 }
 

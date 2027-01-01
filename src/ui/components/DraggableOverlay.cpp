@@ -8,7 +8,6 @@ bool DraggableOverlay::init(const CCSize& size, CCNode* content, const bool drag
   setAnchorPoint({0.f, 0.f});
   setTouchEnabled(true);
   ignoreAnchorPointForPosition(false);
-  scheduleUpdate();
   setZOrder(10000);
   setContentSize(size + CCSize{0.f, 10.f});
 

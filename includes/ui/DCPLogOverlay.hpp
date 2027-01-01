@@ -15,6 +15,7 @@ class DCPLogOverlay : public DraggableOverlay {
   void updateScroll();
 
 protected:
+  ~DCPLogOverlay() override;
   bool init() override;
   void onClose(CCObject*) override;
 

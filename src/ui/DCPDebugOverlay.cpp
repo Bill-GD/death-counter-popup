@@ -4,7 +4,12 @@
 #include "handlers/SaveHandler.hpp"
 #include "handlers/settings/Settings.hpp"
 
+DCPDebugOverlay::~DCPDebugOverlay() {
+  if (s_instance == this) s_instance = nullptr;
+}
+
 DCPDebugOverlay* DCPDebugOverlay::create() {
+  if (s_instance) return nullptr;
   const auto ret = new DCPDebugOverlay();
   if (ret->init()) {
     ret->autorelease();
@@ -12,7 +17,6 @@ DCPDebugOverlay* DCPDebugOverlay::create() {
     return ret;
   }
   delete ret;
-  s_instance = nullptr;
   return nullptr;
 }
 
@@ -45,7 +49,7 @@ bool DCPDebugOverlay::init() {
 }
 
 void DCPDebugOverlay::onClose(CCObject* object) {
-  s_instance = nullptr;
+  if (s_instance == this) s_instance = nullptr;
   DraggableOverlay::onClose(object);
 }
 

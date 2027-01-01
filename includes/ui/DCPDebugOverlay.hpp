@@ -13,6 +13,7 @@ class DCPDebugOverlay : public DraggableOverlay {
   ScrollLayer* m_scrollLayer = nullptr;
 
 protected:
+  ~DCPDebugOverlay() override;
   bool init() override;
   void onClose(CCObject*) override;
 
