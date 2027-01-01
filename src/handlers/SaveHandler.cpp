@@ -102,6 +102,24 @@ int SaveHandler::getRunCount(const std::string& runKey) {
   return 0;
 }
 
+SaveRunStats SaveHandler::getRunStats(const std::string& levelID) {
+  const auto counter = getSavedData(levelID);
+
+  int totalRunCount = 0;
+  int completions = 0;
+
+  for (const auto& [runKey, runData] : counter) {
+    if (runData.precision > 0) continue;
+    if (runKey == "100") completions = runData.count;
+    totalRunCount += runData.count;
+  }
+
+  return {
+    .attempts = totalRunCount,
+    .completions = completions
+  };
+}
+
 void SaveHandler::mergeTrackerData(const std::string& levelID) {
   const std::string dataSource = Settings::getMergeDataSource();
 
@@ -129,16 +147,6 @@ void SaveHandler::mergeTrackerData(const std::string& levelID) {
 
   // fallback or invalid
   // TODO: fetch & parse vanilla tracker data
-}
-
-int SaveHandler::getTotalRunCount(const std::string& levelID) {
-  const auto counter = getSavedData(levelID);
-  int total = 0;
-  for (const auto& [_, runData] : counter) {
-    if (runData.precision > 0) continue;
-    total += runData.count;
-  }
-  return total;
 }
 
 RunCounter SaveHandler::getSavedData(const std::string& levelID) {

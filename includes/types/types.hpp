@@ -50,3 +50,8 @@ struct KeyedRunData {
   int precision = 0;
   std::string parent;
 };
+
+struct SaveRunStats {
+  int attempts;
+  int completions;
+};

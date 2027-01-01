@@ -82,7 +82,7 @@ OldDeathCounter DeathTrackerHandler::getDeaths(const std::string& levelID) {
       runParseSuccess
     ) {
       allRuns.insert(dtRuns.begin(), dtRuns.end());
-      LogHandler::info("Read & parsed old DT deaths: level={}", levelID);
+      LogHandler::info("Read & parsed old DT runs: level={}", levelID);
     } else if (val["runs"].contains("entries")) {
       if (
         const auto [success, parsed] = Utils::tryParse<DTNewRunEntries>(val["runs"]["entries"]);

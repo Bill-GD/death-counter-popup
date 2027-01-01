@@ -40,8 +40,9 @@ public:
   static void incrementRun(const std::string& runKey);
   static int getRunCount(const std::string& runKey);
 
+  static SaveRunStats getRunStats(const std::string& levelID);
+
   static void mergeTrackerData(const std::string& levelID);
-  static int getTotalRunCount(const std::string& levelID);
   static RunCounter getSavedData(const std::string& levelID);
   static void loadSaveData();
   static void saveData();

@@ -147,10 +147,6 @@ Fully deleted levels can't be loaded, I can't do anything about that.)",
 
 void RightPanel::onPlayButtonClicked(CCObject*) {
   if (m_selectedLevelID.empty()) return;
-  if (m_selectedLevelID.contains("daily")) {
-    Notification::create("Daily & weekly levels can be locked, aborted", NotificationIcon::Info)->show();
-    return;
-  }
 
   const auto [id, levelType, gameLevel] = LevelUtils::getLevel(m_selectedLevelID);
   if (!gameLevel) {
@@ -170,6 +166,10 @@ void RightPanel::onPlayButtonClicked(CCObject*) {
       break;
     }
     default: {
+      if (m_selectedLevelID.contains("daily") && gameLevel->m_newNormalPercent2.value() < 100) {
+        Notification::create("Daily/weekly level not completed", NotificationIcon::Info)->show();
+        return;
+      }
       scene = LevelInfoLayer::scene(gameLevel, false);
       break;
     }
@@ -251,7 +251,7 @@ void RightPanel::loadLevelInfo(std::string levelID) {
   const auto [numID, levelType, _1, _2] = LevelUtils::parseLevelID(m_selectedLevelID);
   const auto [savedID, name] = SaveHandler::getLevelInfoFromFile(m_selectedLevelID);
   const auto [size, lastModified] = SaveHandler::getMetadata(m_selectedLevelID);
-  const auto totalAttempt = SaveHandler::getTotalRunCount(m_selectedLevelID);
+  const auto [attempts, completions] = SaveHandler::getRunStats(m_selectedLevelID);
 
   std::string textContent;
   if (savedID.empty()) {
@@ -262,12 +262,14 @@ void RightPanel::loadLevelInfo(std::string levelID) {
 ID: {}
 Name: {}
 Attempt: {}
+Completions: {}
 Size: {}
 Last data update: {})",
       LevelUtils::levelTypeToString(levelType),
       savedID.empty() ? "N/A" : savedID,
       name.empty() ? "N/A" : name,
-      totalAttempt,
+      attempts,
+      completions,
       // link.empty() ? "N/A" : link,
       Utils::formatSizeString(size),
       lastModified.format("{:%H:%M:%S %Y-%m-%d}")
