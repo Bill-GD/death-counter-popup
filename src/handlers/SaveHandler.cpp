@@ -120,41 +120,88 @@ SaveRunStats SaveHandler::getRunStats(const std::string& levelID) {
   };
 }
 
-void SaveHandler::mergeTrackerData(const std::string& levelID) {
-  const std::string dataSource = Settings::getMergeDataSource();
+OldDeathCounter SaveHandler::parseVanillaDeathCount(const std::string& deathStr) {
+  // format: <percent_int>,<count> -> repeat & separated by comma
+  const auto tokens = string::split(deathStr, ",");
 
-  if (dataSource == MERGE_DATA_SOURCE_MOD) {
-    auto otherData = getLatestLinkedData(levelID);
-    if (otherData.empty()) {
-      // LogHandler::info("No linked level found, load from Death Tracker");
-      otherData = DataMigrationHandler::parseOldData(DeathTrackerHandler::getSaveData(currentLevelID));
-    }
-
-    if (otherData.empty()) return;
-
-    bool changed = false;
-    for (const auto& [runKey, runData] : otherData) {
-      if (!runs.contains(runKey) || runs[runKey].count < runData.count) {
-        runs[runKey] = runData;
-        changed = true;
-      }
-    }
-    if (changed) {
-      // LogHandler::info("Updated save data");
-      saveData();
-    }
+  if (tokens.size() % 2 != 0) {
+    LogHandler::warn("Invalid vanilla death counter data");
+    return {};
   }
 
-  // fallback or invalid
-  // TODO: fetch & parse vanilla tracker data
+  OldDeathCounter res = {};
+  for (int i = 0; i < tokens.size(); i += 2) {
+    res[tokens.at(i)] = utils::numFromString<int>(tokens.at(i + 1)).unwrapOrDefault();
+  }
+
+  return res;
+}
+
+OldDeathCounter SaveHandler::parseVanillaRunCount(const std::string& runStr) {
+  // format: <start_percent_int>,<end_percent_int>,<count> -> repeat & separated by comma
+  const auto tokens = string::split(runStr, ",");
+
+  if (tokens.size() % 3 != 0) {
+    LogHandler::warn("Invalid vanilla run counter data");
+    return {};
+  }
+
+  OldDeathCounter res = {};
+  for (int i = 0; i < tokens.size(); i += 3) {
+    const auto runKey = fmt::format("{}-{}", tokens.at(i), tokens.at(i + 1));
+    res[runKey] = utils::numFromString<int>(tokens.at(i + 2)).unwrapOrDefault();
+  }
+
+  return res;
+}
+
+void SaveHandler::mergeTrackerData(const std::string& levelID) {
+  const std::string dataSource = Settings::getMergeDataSource();
+  LogHandler::info("Merge tracker data: level={}, source={}", levelID, dataSource);
+
+  RunCounter otherData;
+
+  if (dataSource == MERGE_DATA_SOURCE_MOD) {
+    otherData = getLatestLinkedData(levelID);
+    if (otherData.empty()) {
+      otherData = DataMigrationHandler::parseOldData(DeathTrackerHandler::getSaveData(currentLevelID));
+    }
+  } else {
+    // vanilla, fallback or invalid
+    const auto res = LevelUtils::getLevel(levelID);
+    auto totalVanillaCounter = parseVanillaDeathCount(res.level->m_deathsPerPercent);
+    const auto vanillaRunCounter = parseVanillaRunCount(res.level->m_startPosDeathCounts);
+
+    totalVanillaCounter.insert(vanillaRunCounter.begin(), vanillaRunCounter.end());
+    otherData = DataMigrationHandler::parseOldData(totalVanillaCounter);
+  }
+
+  // merge
+  if (otherData.empty()) return;
+
+  bool changed = false;
+  for (const auto& [runKey, runData] : otherData) {
+    if (!runs.contains(runKey) || runs[runKey].count < runData.count) {
+      runs[runKey] = runData;
+      changed = true;
+    }
+  }
+  if (changed) saveData();
 }
 
 RunCounter SaveHandler::getSavedData(const std::string& levelID) {
-  if (!pathExists(levelID, SavePathType::DATA)) return {};
+  if (!pathExists(levelID, SavePathType::DATA)) {
+    LogHandler::warn("Data save file not found: level={}", levelID);
+    return {};
+  }
 
   const auto [success, val] = FileUtils::tryRead(getLevelPath(levelID, SavePathType::DATA));
-  if (!success) return {};
+  if (!success) {
+    LogHandler::warn("Read saved data failed: level={}", levelID);
+    return {};
+  }
 
+  LogHandler::info("Load own mod data: level={}", levelID);
   return Utils::tryParse<RunCounter>(val).second;
 }
 

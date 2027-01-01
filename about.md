@@ -11,7 +11,7 @@ If you use Death Tracker, your progress and linked levels are automatically merg
 Extra features:
 - View and manage saved runs in an in-game popup (with optional shortcut buttons)
 - Save & show your current decimal best (under in-game percentage area & pause menu)
-- Highlight the vanilla percentage in gold on a new best
+- Vanilla percentage is golden on a new best run (including <cy>decimal</c> best)
 
 Relations:
 

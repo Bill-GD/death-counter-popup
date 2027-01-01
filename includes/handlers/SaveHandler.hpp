@@ -26,6 +26,9 @@ class SaveHandler {
   static void saveCurrentLevelInfo();
   static void ensureDirectoryCreated();
 
+  static OldDeathCounter parseVanillaDeathCount(const std::string& deathStr);
+  static OldDeathCounter parseVanillaRunCount(const std::string& runStr);
+
 public:
   const static inline auto BASE_PATH = Mod::get()->getSaveDir();
   const static inline auto PATH = BASE_PATH / "levels";

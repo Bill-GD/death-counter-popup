@@ -1,14 +1,16 @@
-- Add setting option to change data merging source: mod or vanilla
-- Add setting options for log & debug window
-- Add `LogHandler` wrapper for writing log to a separate file
-- Add run stats (attempts, completions) to level info
 - Extract data merging out of `SaveHandler::loadSaveData` to a method
+- Add setting option to change data merging source: mod or vanilla
+  - Warn when mod not loaded & is set to merge from mod
+- Add check & parser for new Death Tracker data format
+- Add `LogHandler` wrapper for writing log to a separate file
+- Add setting options for log & debug window
+- Add draggable overlay
+  - `DCPLogOverlay`: shows mod's log & auto update when log is written
+  - `DCPDebugOverlay`: some internal flags & properties
+- Add run stats (attempts, completions) to level info
 - Re-add play button to popup, skips & notifies for incomplete dailies & weeklies
 - Move `DCPDataViewerButton` from `ui/components` to `ui`
 - Remove all leading zero for decimals < 1
 - `SaveHandler::runs` is private, add method to get count of run (handles unknown run)
 - Shift data viewer button sprite up a bit
-- Add draggable overlay
-  - `DCPLogOverlay`: shows mod's log & auto update when log is written
-  - `DCPDebugOverlay`: some internal flags & properties
-- Add check & parser for new Death Tracker data format
+- Update mod description

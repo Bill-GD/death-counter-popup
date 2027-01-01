@@ -147,7 +147,7 @@
     "merge-data-source": {
       "type": "string",
       "name": "Merge data from",
-      "description": "Either Death Tracker mod, or vanilla 2.2091 Tracker. Default is the mod",
+      "description": "Either Death Tracker mod, or vanilla 2.2091 Tracker. Default is the mod (the mod merge from vanilla by default as well). Select vanilla to skip data from the mod.",
       "default": "mod",
       "match": "[a-z]+",
       "one-of": ["mod", "vanilla"]

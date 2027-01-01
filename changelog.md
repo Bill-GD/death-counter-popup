@@ -2,11 +2,13 @@
 
 ## 1.2.0-beta.3 (--/12/2026)
 
+- Add support for new Death Tracker data format.
+- Add support for vanilla tracker data.
 - Add setting option to change base data source: Death Tracker mod or vanilla Tracker.
 - Re-add play button to popup, skips & notifies for incomplete dailies & weeklies (locked by demon keys).
-- Add total run/attempt count to level info in data viewer.
+- Add level run stats to level info in data viewer.
 - Add log & debug overlay.
-- Add support for new Death Tracker data format.
+- Update mod description.
 
 ## 1.2.0-beta.2 (06/12/2026)
 
