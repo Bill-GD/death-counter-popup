@@ -48,7 +48,7 @@ bool DCPLevelInfoLayer::init(GJGameLevel* level, bool challenge) {
   return true;
 }
 
-void DCPLevelInfoLayer::onExit() {
+void DCPLevelInfoLayer::onBack(CCObject* sender) {
   if (SaveHandler::isLevelSet()) SaveHandler::unsetLevel();
-  LevelInfoLayer::onExit();
+  LevelInfoLayer::onBack(sender);
 }

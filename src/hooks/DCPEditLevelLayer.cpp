@@ -29,7 +29,7 @@ bool DCPEditLevelLayer::init(GJGameLevel* level) {
   return true;
 }
 
-void DCPEditLevelLayer::onExit() {
+void DCPEditLevelLayer::onBack(CCObject* sender) {
   if (SaveHandler::isLevelSet()) SaveHandler::unsetLevel();
-  EditLevelLayer::onExit();
+  EditLevelLayer::onBack(sender);
 }

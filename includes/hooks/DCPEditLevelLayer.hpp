@@ -7,5 +7,5 @@ using namespace geode::prelude;
 #include "Geode/modify/EditLevelLayer.hpp"
 class $modify(DCPEditLevelLayer, EditLevelLayer) {
   bool init(GJGameLevel* level);
-  void onExit() override;
+  void onBack(CCObject* sender);
 };
