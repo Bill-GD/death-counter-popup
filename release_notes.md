@@ -14,3 +14,4 @@
 - `SaveHandler::runs` is private, add method to get count of run (handles unknown run)
 - Shift data viewer button sprite up a bit
 - Update mod description
+- Main levels data is now loaded when scrolled to in `LevelSelectLayer` 
