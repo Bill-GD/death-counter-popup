@@ -208,7 +208,7 @@ float LevelUtils::getCurrentBest(GJGameLevel* level) {
 
   const auto levelBest = static_cast<float>(std::max(level->m_normalPercent.value(), level->m_newNormalPercent2.value()));
   const float savedBest = SaveHandler::getSavedCurrentBest(getLevelID(level));
-  return savedBest <= 0.f || savedBest > levelBest + 1 || levelBest > savedBest
+  return savedBest <= 0.f || savedBest >= levelBest + 1 || levelBest > savedBest
            ? levelBest
            : savedBest;
 }

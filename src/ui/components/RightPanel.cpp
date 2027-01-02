@@ -262,7 +262,7 @@ void RightPanel::loadLevelInfo(std::string levelID) {
 ID: {}
 Name: {}
 Attempt: {}
-Saved best: {}
+Saved best: {}%
 Completions: {}
 Size: {}
 Last data update: {})",

@@ -24,7 +24,13 @@ bool Settings::showPopupButton{};
 std::string Settings::mergeDataSource{};
 bool Settings::keepOwnLog{};
 
+void Settings::migrateSettings() {
+  migrateSetting<bool>("pause-menu-decimal-percentage", "menu-progress-decimal-percentage");
+}
+
 void Settings::init() {
+  migrateSettings();
+
   enabled = Mod::get()->getSettingValue<bool>("enable");
   goldenNewBest = Mod::get()->getSettingValue<bool>("gold-new-best");
   showForCompleted = Mod::get()->getSettingValue<bool>("show-for-completed");
@@ -87,7 +93,6 @@ void Settings::setMenuDecimalPercentage(const bool value) { menuDecimalPercentag
 void Settings::setShowPopupButton(const bool value) { showPopupButton = value; }
 void Settings::setMergeDataSource(const std::string& value) { mergeDataSource = value; DCPDebugOverlay::updateContent(); }
 void Settings::setKeepOwnLog(const bool value) { keepOwnLog = value; }
-
 bool Settings::isEnabled() { return enabled; }
 bool Settings::isNewBestGolden() { return goldenNewBest; }
 bool Settings::isShownForCompleted() { return showForCompleted; }

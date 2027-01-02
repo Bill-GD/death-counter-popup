@@ -1,11 +1,11 @@
 #include "hooks/DCPLevelPage.hpp"
 
 #include "Geode/Geode.hpp"
-#include "handlers/SaveHandler.hpp"
+#include "handlers/settings/Settings.hpp"
 #include "utils/LevelUtils.hpp"
 
 bool DCPLevelPage::init(GJGameLevel* level) {
-  LevelPage::init(level);
+  if (!LevelPage::init(level)) return false;
   updateNormalProgressLabel(level);
   return true;
 }

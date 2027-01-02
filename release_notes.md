@@ -18,3 +18,4 @@
 - Main levels data is now loaded when scrolled to in `LevelSelectLayer`
 - Fix main levels best percentage not showing correct value
 - Fix crash from not freeing settings listeners
+- Add method for migrating settings values

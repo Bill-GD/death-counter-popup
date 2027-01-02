@@ -25,6 +25,21 @@ class Settings {
   static std::string mergeDataSource;
   static bool keepOwnLog;
 
+  template <typename T>
+  static void migrateSetting(const std::string_view oldKey, const std::string_view newKey) {
+    if (
+      auto& savedSettings = Mod::get()->getSavedSettingsData();
+      !savedSettings.contains(newKey) && savedSettings.contains(oldKey)
+    ) {
+      if (const auto oldVal = savedSettings[oldKey].as<T>(); oldVal.isOk()) {
+        Mod::get()->setSettingValue<T>(newKey, oldVal.unwrap());
+      }
+      savedSettings.erase(oldKey);
+    }
+  }
+
+  static void migrateSettings();
+
 public:
   static void init();
   static void addListeners();
