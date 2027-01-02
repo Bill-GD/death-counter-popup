@@ -23,9 +23,6 @@ $on_mod(Loaded) {
 
   LogHandler::init();
 
-  if (!LevelUtils::isModLoaded("elohmrow.death_tracker") && Settings::getMergeDataSource() == MERGE_DATA_SOURCE_MOD) {
-    Notification::create("Death Tracker mod not loaded, update settings to use vanilla", NotificationIcon::Warning)->show();
-  }
   // const auto dataSourceValue = LevelUtils::isModLoaded("elohmrow.death_tracker")
   //                                ? MERGE_DATA_SOURCE_MOD.data()
   //                                : MERGE_DATA_SOURCE_VANILLA.data();
@@ -33,4 +30,13 @@ $on_mod(Loaded) {
   // Mod::get()->setSettingValue<std::string>("merge-data-source", dataSourceValue);
 
   DataMigrationHandler::migrateAll();
+}
+
+$on_game(ModsLoaded) {
+  if (!LevelUtils::isModLoaded("elohmrow.death_tracker") && Settings::getMergeDataSource() == MERGE_DATA_SOURCE_MOD) {
+    Notification::create(
+      "Death Tracker mod not loaded, update settings to use vanilla",
+      NotificationIcon::Warning
+    )->show();
+  }
 }
