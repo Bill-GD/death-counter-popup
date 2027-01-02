@@ -12,7 +12,7 @@ using namespace geode::prelude;
 
 bool DCPPlayLayer::init(GJGameLevel* level, const bool dontCreateObject) {
   // fallback for modded layers not going through vanilla layers
-  if (!SaveHandler::isLevelSet()) {
+  if (!SaveHandler::isLevelSet(LevelUtils::getLevelID(level))) {
     SaveHandler::setLevel(level);
     SaveHandler::loadSaveData();
   }
@@ -30,31 +30,29 @@ bool DCPPlayLayer::init(GJGameLevel* level, const bool dontCreateObject) {
   if (Settings::isAlwaysShown()) spawnLabel(getEmptyLabel());
   m_fields->runStartPercent = getActualCurrentPercent();
 
-  if (!m_fields->isPlatformer) {
-    m_fields->precisionListener = SettingChangedEventV3(Mod::get(), "label-precision").listen(
-      [this](const std::shared_ptr<SettingV3>& setting) {
-        if (const auto intSetting = typeinfo_pointer_cast<IntSettingV3>(setting)) {
-          m_fields->currentBestLabelUpdated = false;
-          updateBestPercentageLabel(static_cast<int>(intSetting->getValue()));
-        }
+  m_fields->precisionListener = SettingChangedEventV3(Mod::get(), "label-precision").listen(
+    [this](const std::shared_ptr<SettingV3>& setting) {
+      if (const auto intSetting = typeinfo_pointer_cast<IntSettingV3>(setting)) {
+        m_fields->currentBestLabelUpdated = false;
+        updateBestPercentageLabel(static_cast<int>(intSetting->getValue()));
       }
-    );
-    m_fields->showBestListener = SettingChangedEventV3(Mod::get(), "show-best-in-percentage").listen(
-      [this](const std::shared_ptr<SettingV3>& setting) {
-        if (const auto boolSetting = typeinfo_pointer_cast<BoolSettingV3>(setting)) {
-          if (boolSetting->getValue() && !m_fields->bestLabel) fetchBestLabel();
-          m_fields->currentBestLabelUpdated = false;
-          updateBestPercentageLabel();
-        }
+    }
+  );
+  m_fields->showBestListener = SettingChangedEventV3(Mod::get(), "show-best-in-percentage").listen(
+    [this](const std::shared_ptr<SettingV3>& setting) {
+      if (const auto boolSetting = typeinfo_pointer_cast<BoolSettingV3>(setting)) {
+        if (boolSetting->getValue() && !m_fields->bestLabel) fetchBestLabel();
+        m_fields->currentBestLabelUpdated = false;
+        updateBestPercentageLabel();
       }
-    );
-  }
+    }
+  );
   return res;
 }
 
 void DCPPlayLayer::onQuit() {
   if (!m_fields->isPlatformer) SaveHandler::saveData();
-  if (SaveHandler::isLevelSet()) SaveHandler::unsetLevel();
+  //if (SaveHandler::isLevelSet()) SaveHandler::unsetLevel();
   m_fields->onQuitCalled = true;
   PlayLayer::onQuit();
 }
@@ -62,7 +60,7 @@ void DCPPlayLayer::onQuit() {
 void DCPPlayLayer::onExit() {
   if (m_fields->quitRequested && !m_fields->onQuitCalled) {
     if (!m_fields->isPlatformer) SaveHandler::saveData();
-    if (SaveHandler::isLevelSet()) SaveHandler::unsetLevel();
+    //if (SaveHandler::isLevelSet()) SaveHandler::unsetLevel();
     m_fields->quitRequested = false;
   }
   PlayLayer::onExit();

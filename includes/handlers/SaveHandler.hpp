@@ -36,7 +36,7 @@ public:
   static const std::string& getCurrentLevelID();
   static SaveHandlerLevelInfo getInternalInfo();
 
-  static bool isLevelSet();
+  static bool isLevelSet(const std::string& current = "");
   static void setLevel(GJGameLevel* level);
   static void unsetLevel();
 

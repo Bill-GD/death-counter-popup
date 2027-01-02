@@ -11,8 +11,8 @@ bool DCPLevelInfoLayer::init(GJGameLevel* level, bool challenge) {
     return false;
   }
 
-  SaveHandler::setLevel(level);
-  if (level->m_levelType != GJLevelType::Main) {
+  if (!SaveHandler::isLevelSet(LevelUtils::getLevelID(level))) {
+    SaveHandler::setLevel(level);
     SaveHandler::loadSaveData();
   }
 
@@ -57,10 +57,7 @@ bool DCPLevelInfoLayer::init(GJGameLevel* level, bool challenge) {
       LevelUtils::formatPercent(currentBest),
       Settings::getLabelPrecision()
     );
-
-    if (normalProgressLabel) {
-      normalProgressLabel->setString(fmt::format("{}%", percent).c_str());
-    }
+    normalProgressLabel->setString(fmt::format("{}%", percent).c_str());
   }
 
   return true;

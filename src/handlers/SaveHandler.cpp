@@ -30,8 +30,8 @@ SaveHandlerLevelInfo SaveHandler::getInternalInfo() {
   };
 }
 
-bool SaveHandler::isLevelSet() {
-  return !currentLevelID.empty();
+bool SaveHandler::isLevelSet(const std::string& current) {
+  return !currentLevelID.empty() && (current.empty() || currentLevelID == current);
 }
 
 void SaveHandler::setLevel(GJGameLevel* level) {

@@ -8,13 +8,15 @@ using namespace geode::prelude;
 class $modify(DCPLevelSelectLayer, LevelSelectLayer) {
   struct Fields {
     int lastPage = -1;
+    bool initialized = false;
   };
 
   bool init(int page);
+  void keyBackClicked() override;
   void onBack(CCObject* sender);
   void onExit() override;
   void scrollLayerMoved(CCPoint position) override;
 
 private:
-  void loadCurrentPageSave();
+  void loadPageSave(int page);
 };
