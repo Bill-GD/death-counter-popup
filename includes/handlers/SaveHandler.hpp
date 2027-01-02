@@ -52,7 +52,7 @@ public:
   static bool deleteSavedData(const std::string& levelID);
 
   static void saveCurrentBest(float percent);
-  static float getSavedCurrentBest();
+  static float getSavedCurrentBest(const std::string& levelID);
 
   static LevelInfoFromFileResult getLevelInfoFromFile(const std::string& levelID, bool shouldLog = false);
   static LevelSaveDataMetadata getMetadata(const std::string& levelID);

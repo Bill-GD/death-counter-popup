@@ -2,6 +2,7 @@
 
 #include "cvolton.level-id-api/EditorIDs.hpp"
 #include "handlers/LogHandler.hpp"
+#include "handlers/SaveHandler.hpp"
 #include "utils/Constants.hpp"
 #include "utils/Utils.hpp"
 
@@ -200,6 +201,16 @@ bool LevelUtils::isGauntletLevel(const GJGameLevel* level) {
 
 bool LevelUtils::isDailyLevel(GJGameLevel* level) {
   return level->m_dailyID > 0;
+}
+
+float LevelUtils::getCurrentBest(GJGameLevel* level) {
+  if (!level) return 0.f;
+
+  const auto levelBest = static_cast<float>(std::max(level->m_normalPercent.value(), level->m_newNormalPercent2.value()));
+  const float savedBest = SaveHandler::getSavedCurrentBest(getLevelID(level));
+  return savedBest <= 0.f || savedBest > levelBest + 1 || levelBest > savedBest
+           ? levelBest
+           : savedBest;
 }
 
 std::string LevelUtils::getLevelID(GJGameLevel* level) {

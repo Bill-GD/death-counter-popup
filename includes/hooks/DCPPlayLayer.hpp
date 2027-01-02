@@ -35,6 +35,9 @@ class $modify(DCPPlayLayer, PlayLayer) {
     // int debugUpdateCount = 0;
     bool quitRequested = false;
     bool onQuitCalled = false;
+
+    ListenerHandle precisionListener;
+    ListenerHandle showBestListener;
     Fields() {}
   };
 

@@ -305,11 +305,11 @@ void SaveHandler::saveCurrentBest(const float percent) {
   LogHandler::info("Save best: level={}, success={}", currentLevelID, success);
 }
 
-float SaveHandler::getSavedCurrentBest() {
-  if (currentLevelID.empty()) return 0.f;
+float SaveHandler::getSavedCurrentBest(const std::string& levelID) {
+  if (levelID.empty()) return 0.f;
 
   const auto [success, percentStr] = FileUtils::tryReadString(
-    getLevelPath(currentLevelID, SavePathType::BEST)
+    getLevelPath(levelID, SavePathType::BEST)
   );
   if (!success) return 0.f;
   const auto parseRes = utils::numFromString<float>(percentStr);

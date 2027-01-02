@@ -18,34 +18,34 @@ bool DCPPlayLayer::init(GJGameLevel* level, const bool dontCreateObject) {
   }
 
   m_fields->isPlatformer = level->isPlatformer();
+  if (!m_fields->isPlatformer) {
+    m_fields->currentBest = LevelUtils::getCurrentBest(level);
+    SaveHandler::saveCurrentBest(m_fields->currentBest);
+  }
 
   const auto res = PlayLayer::init(level, dontCreateObject);
 
   if (m_fields->isPlatformer) return res;
 
-  const float savedBest = SaveHandler::getSavedCurrentBest();
-  const int levelBest = level->m_newNormalPercent2.value();
-  m_fields->currentBest = savedBest <= 0.f || savedBest > levelBest + 1 ? levelBest : savedBest;
-  SaveHandler::saveCurrentBest(m_fields->currentBest);
-
   if (Settings::isAlwaysShown()) spawnLabel(getEmptyLabel());
-  // spawnDebugLabel();
   m_fields->runStartPercent = getActualCurrentPercent();
 
   if (!m_fields->isPlatformer) {
-    listenForSettingChanges<int>(
-      "label-precision",
-      [this](const int value) {
-        m_fields->currentBestLabelUpdated = false;
-        updateBestPercentageLabel(value);
+    m_fields->precisionListener = SettingChangedEventV3(Mod::get(), "label-precision").listen(
+      [this](const std::shared_ptr<SettingV3>& setting) {
+        if (const auto intSetting = typeinfo_pointer_cast<IntSettingV3>(setting)) {
+          m_fields->currentBestLabelUpdated = false;
+          updateBestPercentageLabel(static_cast<int>(intSetting->getValue()));
+        }
       }
     );
-    listenForSettingChanges<bool>(
-      "show-best-in-percentage",
-      [this](const bool enabled) {
-        if (enabled && !m_fields->bestLabel) fetchBestLabel();
-        m_fields->currentBestLabelUpdated = false;
-        updateBestPercentageLabel();
+    m_fields->showBestListener = SettingChangedEventV3(Mod::get(), "show-best-in-percentage").listen(
+      [this](const std::shared_ptr<SettingV3>& setting) {
+        if (const auto boolSetting = typeinfo_pointer_cast<BoolSettingV3>(setting)) {
+          if (boolSetting->getValue() && !m_fields->bestLabel) fetchBestLabel();
+          m_fields->currentBestLabelUpdated = false;
+          updateBestPercentageLabel();
+        }
       }
     );
   }
@@ -234,7 +234,9 @@ void DCPPlayLayer::spawnLabel(RunCounterLabel* label) {
   m_fields->label = label;
   getChildByID("UILayer")->addChild(m_fields->label);
 
-  LogHandler::info("Spawned persistent label: ({}), {}°", m_fields->label->getPosition(), m_fields->label->getRotation());
+  LogHandler::info(
+    "Spawned persistent label: ({}), {}°", m_fields->label->getPosition(), m_fields->label->getRotation()
+  );
 }
 
 CCSequence* DCPPlayLayer::getPopupSequence(const bool isParent) {

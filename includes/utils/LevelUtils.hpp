@@ -24,6 +24,7 @@ public:
   static bool isLevelCompleted(GJGameLevel* level);
   static bool isGauntletLevel(const GJGameLevel* level);
   static bool isDailyLevel(GJGameLevel* level);
+  static float getCurrentBest(GJGameLevel* level);
 
   static std::string getLevelID(GJGameLevel* level);
   static LevelIDParseResult parseLevelID(const std::string& levelID);
