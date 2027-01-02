@@ -42,9 +42,10 @@ void SaveHandler::setLevel(GJGameLevel* level) {
 }
 
 void SaveHandler::unsetLevel() {
-  currentLevelID = "";
-  currentLevelName = "";
-  runs = {};
+  shouldLoad = false;
+  currentLevelID.clear();
+  currentLevelName.clear();
+  runs.clear();
   DCPDebugOverlay::updateContent();
 }
 
@@ -302,7 +303,7 @@ void SaveHandler::saveCurrentBest(const float percent) {
     getLevelPath(currentLevelID, SavePathType::BEST),
     LevelUtils::formatPercent(percent)
   );
-  LogHandler::info("Save best: level={}, success={}", currentLevelID, success);
+  LogHandler::info("Save best: best={}, level={}, success={}", percent, currentLevelID, success);
 }
 
 float SaveHandler::getSavedCurrentBest(const std::string& levelID) {

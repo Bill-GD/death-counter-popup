@@ -262,6 +262,7 @@ void RightPanel::loadLevelInfo(std::string levelID) {
 ID: {}
 Name: {}
 Attempt: {}
+Saved best: {}
 Completions: {}
 Size: {}
 Last data update: {})",
@@ -269,6 +270,7 @@ Last data update: {})",
       savedID.empty() ? "N/A" : savedID,
       name.empty() ? "N/A" : name,
       attempts,
+      SaveHandler::getSavedCurrentBest(levelID),
       completions,
       // link.empty() ? "N/A" : link,
       Utils::formatSizeString(size),
@@ -289,7 +291,7 @@ Last data update: {})",
 }
 
 void RightPanel::unloadLevelInfo() {
-  m_selectedLevelID = "";
+  m_selectedLevelID.clear();
   m_infoTextArea->setText("");
   if (m_scrollLayer) {
     m_scrollLayer->scrollToTop();

@@ -60,17 +60,18 @@ void DCPDebugOverlay::updateContent() {
 
 void DCPDebugOverlay::updateDebugText() {
   const auto [currentLevelName, currentLevelID, shouldLoad] = SaveHandler::getInternalInfo();
-  const auto mergeDataSource = Settings::getMergeDataSource();
 
   const auto textContent = fmt::format(
     R"(level name: {}
 level id: {}
 load level: {}
-merge source: {})",
+merge source: {}
+precision level: {})",
     currentLevelName,
     currentLevelID,
     shouldLoad,
-    mergeDataSource
+    Settings::getMergeDataSource(),
+    Settings::getLabelPrecision()
   );
 
   m_debugLabel->setText(textContent);

@@ -7,7 +7,7 @@
 - Add draggable overlay
   - `DCPLogOverlay`: shows mod's log & auto update when log is written
   - `DCPDebugOverlay`: some internal flags & properties
-- Add run stats (attempts, completions) to level info
+- Add run stats (attempts, completions, best) to level info
 - Re-add play button to popup, skips & notifies for incomplete dailies & weeklies
 - Move `DCPDataViewerButton` from `ui/components` to `ui`
 - Remove all leading zero for decimals < 1

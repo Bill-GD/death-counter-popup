@@ -71,7 +71,7 @@ void Settings::addListeners() {
 void Settings::setEnable(const bool value) { enabled = value; }
 void Settings::setGoldenNewBest(const bool value) { goldenNewBest = value; }
 void Settings::setShowForCompleted(const bool value) { showForCompleted = value; }
-void Settings::setLabelPrecision(const int value) { labelPrecision = value; }
+void Settings::setLabelPrecision(const int value) { labelPrecision = value; DCPDebugOverlay::updateContent(); }
 void Settings::setLabelXPos(const int value) { labelXPos = value; }
 void Settings::setLabelYPos(const int value) { labelYPos = value; }
 void Settings::setRotation(const int value) { rotation = value; }
