@@ -9,27 +9,19 @@
 void DCPPauseLayer::customSetup() {
   PauseLayer::customSetup();
 
-  if (Settings::isPauseMenuPercentageDecimal()) {
+  if (Settings::isMenuPercentageDecimal()) {
     const auto normalProgressNode = m_mainLayer->getChildByID("normal-progress-label");
     const auto bestLabelNode = m_mainLayer->getChildByID("best-label");
     if (!normalProgressNode && !bestLabelNode) return;
 
     const auto normalProgressLabel = typeinfo_cast<CCLabelBMFont*>(normalProgressNode);
     const auto bestLabel = typeinfo_cast<CCLabelBMFont*>(bestLabelNode);
-    const auto sourceLabel = normalProgressLabel ? normalProgressLabel : bestLabel;
-    if (!sourceLabel) return;
+    if (!normalProgressLabel && !bestLabel) return;
 
-    const float savedBest = SaveHandler::getSavedCurrentBest();
+    const auto playLayer = PlayLayer::get();
+    if (!playLayer || !playLayer->m_level) return;
 
-    const auto [labelPrefix, labelPercent] = Utils::splitOnce(sourceLabel->getString(), ' ');
-    const auto percentStr = labelPercent.empty() ? labelPrefix : labelPercent;
-    const auto percentNumStr = Utils::splitOnce(percentStr, '%').first;
-    const auto parseRes = utils::numFromString<float>(percentNumStr);
-    if (parseRes.isErr()) return;
-
-    const float levelBest = parseRes.unwrap();
-    const auto currentBest = savedBest <= 0.f || savedBest > levelBest + 1 ? levelBest : savedBest;
-
+    const auto currentBest = LevelUtils::getCurrentBest(playLayer->m_level);
     const auto percent = LevelUtils::getKeyByPrecision(
       LevelUtils::formatPercent(currentBest),
       Settings::getLabelPrecision()

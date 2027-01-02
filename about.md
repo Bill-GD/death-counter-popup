@@ -9,8 +9,8 @@ Runs are saved separately for each level (main, daily/weekly, gauntlet, editor/c
 If you use Death Tracker, your progress and linked levels are automatically merged in, always keeping your highest count for each run.
 
 Extra features:
-- View and manage saved runs in an in-game popup (with optional shortcut buttons)
-- Save & show your current decimal best (under in-game percentage area & pause menu)
+- View and manage saved runs in an <cy>optional</c> in-game popup (with optional shortcut buttons)
+- Save & show your current decimal best in various menus
 - Vanilla percentage is golden on a new best run (including <cy>decimal</c> best)
 
 Relations:

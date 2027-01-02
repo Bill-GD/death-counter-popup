@@ -20,7 +20,7 @@ class Settings {
   static bool includePercentage;
   static bool excludeGoldenForCount;
   static bool vanillaPercentageGoldenBest;
-  static bool pauseMenuDecimalPercentage;
+  static bool menuDecimalPercentage;
   static bool showPopupButton;
   static std::string mergeDataSource;
   static bool keepOwnLog;
@@ -44,7 +44,7 @@ public:
   static void setIncludePercentage(bool value);
   static void setExcludeGoldenForCount(bool value);
   static void setVanillaPercentageGoldenBest(bool value);
-  static void setPauseMenuDecimalPercentage(bool value);
+  static void setMenuDecimalPercentage(bool value);
   static void setShowPopupButton(bool value);
   static void setMergeDataSource(const std::string& value);
   static void setKeepOwnLog(bool value);
@@ -63,7 +63,7 @@ public:
   static bool isPercentageIncluded();
   static bool isGoldenExcludedForCount();
   static bool isVanillaPercentageGoldenBest();
-  static bool isPauseMenuPercentageDecimal();
+  static bool isMenuPercentageDecimal();
   static bool popupButtonShown();
   static std::string getMergeDataSource();
   static bool isKeepingOwnLog();

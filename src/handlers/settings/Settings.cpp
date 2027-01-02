@@ -19,7 +19,7 @@ bool Settings::alwaysShow{};
 bool Settings::includePercentage{};
 bool Settings::excludeGoldenForCount{};
 bool Settings::vanillaPercentageGoldenBest{};
-bool Settings::pauseMenuDecimalPercentage{};
+bool Settings::menuDecimalPercentage{};
 bool Settings::showPopupButton{};
 std::string Settings::mergeDataSource{};
 bool Settings::keepOwnLog{};
@@ -40,7 +40,7 @@ void Settings::init() {
   includePercentage = Mod::get()->getSettingValue<bool>("include-percentage");
   excludeGoldenForCount = Mod::get()->getSettingValue<bool>("exclude-golden-for-count");
   vanillaPercentageGoldenBest = Mod::get()->getSettingValue<bool>("vanilla-percentage-golden-best");
-  pauseMenuDecimalPercentage = Mod::get()->getSettingValue<bool>("pause-menu-decimal-percentage");
+  menuDecimalPercentage = Mod::get()->getSettingValue<bool>("menu-progress-decimal-percentage");
   showPopupButton = Mod::get()->getSettingValue<bool>("show-popup-button");
   mergeDataSource = Mod::get()->getSettingValue<std::string>("merge-data-source");
   keepOwnLog = Mod::get()->getSettingValue<bool>("keep-own-log");
@@ -62,7 +62,7 @@ void Settings::addListeners() {
   listenForSettingChanges<bool>("include-percentage", setIncludePercentage);
   listenForSettingChanges<bool>("exclude-golden-for-count", setExcludeGoldenForCount);
   listenForSettingChanges<bool>("vanilla-percentage-golden-best", setVanillaPercentageGoldenBest);
-  listenForSettingChanges<bool>("pause-menu-decimal-percentage", setPauseMenuDecimalPercentage);
+  listenForSettingChanges<bool>("menu-progress-decimal-percentage", setMenuDecimalPercentage);
   listenForSettingChanges<bool>("show-popup-button", setShowPopupButton);
   listenForSettingChanges<std::string>("merge-data-source", setMergeDataSource);
   listenForSettingChanges<bool>("keep-own-log", setKeepOwnLog);
@@ -83,7 +83,7 @@ void Settings::setAlwaysShow(const bool value) { alwaysShow = value; }
 void Settings::setIncludePercentage(const bool value) { includePercentage = value; }
 void Settings::setExcludeGoldenForCount(const bool value) { excludeGoldenForCount = value; }
 void Settings::setVanillaPercentageGoldenBest(const bool value) { vanillaPercentageGoldenBest = value; }
-void Settings::setPauseMenuDecimalPercentage(const bool value) { pauseMenuDecimalPercentage = value; }
+void Settings::setMenuDecimalPercentage(const bool value) { menuDecimalPercentage = value; }
 void Settings::setShowPopupButton(const bool value) { showPopupButton = value; }
 void Settings::setMergeDataSource(const std::string& value) { mergeDataSource = value; DCPDebugOverlay::updateContent(); }
 void Settings::setKeepOwnLog(const bool value) { keepOwnLog = value; }
@@ -102,7 +102,7 @@ bool Settings::isAlwaysShown() { return alwaysShow; }
 bool Settings::isPercentageIncluded() { return includePercentage; }
 bool Settings::isGoldenExcludedForCount() { return excludeGoldenForCount; }
 bool Settings::isVanillaPercentageGoldenBest() { return vanillaPercentageGoldenBest; }
-bool Settings::isPauseMenuPercentageDecimal() { return pauseMenuDecimalPercentage; }
+bool Settings::isMenuPercentageDecimal() { return menuDecimalPercentage; }
 bool Settings::popupButtonShown() { return showPopupButton; }
 std::string Settings::getMergeDataSource() { return mergeDataSource; }
 bool Settings::isKeepingOwnLog() { return keepOwnLog; }

@@ -45,6 +45,24 @@ bool DCPLevelInfoLayer::init(GJGameLevel* level, bool challenge) {
     otherMenu->updateLayout();
   }
 
+  if (Settings::isMenuPercentageDecimal()) {
+    const auto normalProgressNode = getChildByID("normal-mode-percentage");
+    if (!normalProgressNode) return true;
+
+    const auto normalProgressLabel = typeinfo_cast<CCLabelBMFont*>(normalProgressNode);
+    if (!normalProgressLabel) return true;
+
+    const auto currentBest = LevelUtils::getCurrentBest(level);
+    const auto percent = LevelUtils::getKeyByPrecision(
+      LevelUtils::formatPercent(currentBest),
+      Settings::getLabelPrecision()
+    );
+
+    if (normalProgressLabel) {
+      normalProgressLabel->setString(fmt::format("{}%", percent).c_str());
+    }
+  }
+
   return true;
 }
 

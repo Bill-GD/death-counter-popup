@@ -8,12 +8,13 @@
   - `DCPLogOverlay`: shows mod's log & auto update when log is written
   - `DCPDebugOverlay`: some internal flags & properties
 - Add run stats (attempts, completions, best) to level info
+- Add decimal best to more menus
 - Re-add play button to popup, skips & notifies for incomplete dailies & weeklies
 - Move `DCPDataViewerButton` from `ui/components` to `ui`
 - Remove all leading zero for decimals < 1
 - `SaveHandler::runs` is private, add method to get count of run (handles unknown run)
 - Shift data viewer button sprite up a bit
-- Update mod description
+- Update mod description & README
 - Main levels data is now loaded when scrolled to in `LevelSelectLayer`
 - Fix main levels best percentage not showing correct value
 - Fix crash from not freeing settings listeners
